@@ -3,67 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sri Sai Online Services - Links</title>
+  <title>Sri Sai Online Services | Rampur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f9;
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      margin: 0;
       padding: 20px;
-      box-sizing: border-box;
+      background: linear-gradient(-45deg, #ff512f, #dd2476, #1e3c72, #00c6ff, #00b09b);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
     }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .card {
-      background: #ffffff;
-      padding: 30px 20px;
-      border-radius: 16px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      text-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       width: 100%;
-      max-width: 360px;
+      max-width: 390px;
+      padding: 34px 26px 26px;
+      text-align: center;
+      animation: fadeUp 0.6s ease-out;
     }
-    h2 {
-      margin-top: 0;
-      color: #222;
-      font-size: 22px;
+
+    .brand-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e3c72, #00c6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 20px rgba(30, 60, 114, 0.35);
     }
-    p {
-      color: #666;
-      font-size: 14px;
-      margin-bottom: 24px;
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      color: #141e30;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      line-height: 1.25;
     }
+
+    .brand-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 4px 12px;
+      background: #eef3fb;
+      color: #1e3c72;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: #5c677d;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 18px 0 22px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .btn {
-      display: block;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       text-decoration: none;
-      color: #fff;
-      font-weight: bold;
-      font-size: 16px;
-      padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      transition: opacity 0.2s;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      letter-spacing: 0.3px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
     .btn:active {
-      opacity: 0.85;
+      transform: scale(0.97);
     }
+
     .btn-web {
-      background: #0066cc;
+      background: linear-gradient(135deg, #0061ff, #00c6ff);
+      box-shadow: 0 8px 20px rgba(0, 97, 255, 0.32);
     }
-    .btn-wa {
-      background: #25D366;
-      margin-bottom: 0;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h2>Sri Sai Online Services</h2>
-    <p>Choose an option below to connect:</p>
-    <a class="btn btn-web" href="https://srisaionline.github.io/">Visit Website</a>
-    <a class="btn btn-wa" href="https://wa.me/message/G5FO55D766ERH1">Chat on WhatsApp</a>
-  </div>
-</body>
-</html>
+
+    .btn-web:hover {
+      box-shadow: 0 12px 24px rgba(0, 97, 255, 0
