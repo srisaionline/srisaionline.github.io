@@ -19,40 +19,63 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      background: linear-gradient(-45deg, #ff512f, #dd2476, #1e3c72, #00c6ff, #00b09b);
-      background-size: 400% 400%;
-      animation: gradientMove 12s ease infinite;
+      background-color: #fdf6f8;
+      overflow: hidden;
+      position: relative;
     }
 
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    /* Floral Animation Container */
+    #floral-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
     }
 
-    @keyframes fadeUp {
-      from {
+    .petal {
+      position: absolute;
+      top: -60px;
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
         opacity: 0;
-        transform: translateY(20px);
       }
-      to {
-        opacity: 1;
-        transform: translateY(0);
+      10% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(50vh) translateX(35px) rotate(180deg);
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(115vh) translateX(-25px) rotate(360deg);
+        opacity: 0;
       }
     }
 
+    /* Main Brand Card */
     .card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(235, 190, 205, 0.6);
       border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 18px 45px rgba(130, 60, 85, 0.14);
       width: 100%;
       max-width: 390px;
       padding: 34px 26px 26px;
       text-align: center;
-      animation: fadeUp 0.6s ease-out;
     }
 
     .brand-badge {
@@ -60,7 +83,7 @@
       height: 68px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #1e3c72, #00c6ff);
+      background: linear-gradient(135deg, #c2185b, #f06292);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -68,13 +91,13 @@
       font-size: 24px;
       font-weight: 800;
       letter-spacing: 1px;
-      box-shadow: 0 8px 20px rgba(30, 60, 114, 0.35);
+      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.28);
     }
 
     .brand-name {
       font-size: 21px;
       font-weight: 800;
-      color: #141e30;
+      color: #1f1a24;
       letter-spacing: 0.3px;
       text-transform: uppercase;
       line-height: 1.25;
@@ -85,9 +108,9 @@
       align-items: center;
       gap: 5px;
       margin-top: 8px;
-      padding: 4px 12px;
-      background: #eef3fb;
-      color: #1e3c72;
+      padding: 4px 14px;
+      background: #fce4ec;
+      color: #ad1457;
       font-size: 13px;
       font-weight: 700;
       border-radius: 20px;
@@ -96,7 +119,7 @@
     }
 
     .subtitle {
-      color: #5c677d;
+      color: #6b5e68;
       font-size: 13px;
       font-weight: 500;
       margin: 18px 0 22px;
@@ -109,7 +132,6 @@
     }
 
     .btn {
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -121,7 +143,6 @@
       padding: 16px 20px;
       border-radius: 14px;
       letter-spacing: 0.3px;
-      overflow: hidden;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -141,9 +162,135 @@
     }
 
     .btn-web {
-      background: linear-gradient(135deg, #0061ff, #00c6ff);
-      box-shadow: 0 8px 20px rgba(0, 97, 255, 0.32);
+      background: linear-gradient(135deg, #1a56db, #3b82f6);
+      box-shadow: 0 8px 18px rgba(26, 86, 219, 0.28);
     }
 
-    .btn-web:hover {
-      box-shadow: 0 12px 24px rgba(0, 97, 255, 0
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a, #25D366);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #ead6dd, transparent);
+      margin: 26px 0 18px;
+    }
+
+    .contact-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #1f1a24;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: #fdf2f5;
+      border: 1px solid #f3d1dc;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-box:hover {
+      background: #fce4ec;
+      transform: translateY(-1px);
+    }
+
+    .contact-box svg {
+      width: 18px;
+      height: 18px;
+      fill: #c2185b;
+    }
+
+    .footer-reg {
+      margin-top: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #84747e;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-reg span {
+      color: #ad1457;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Floral Background -->
+  <div id="floral-bg"></div>
+
+  <!-- Brand Card with Data & Buttons -->
+  <div class="card">
+    <div class="brand-badge">SS</div>
+    <h1 class="brand-name">Sri Sai Online Services</h1>
+    <div class="brand-location">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      Rampur
+    </div>
+
+    <p class="subtitle">Tap an option below to connect with us</p>
+
+    <div class="btn-group">
+      <a class="btn btn-web" href="https://srisaionline.github.io/">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        Visit Official Website
+      </a>
+
+      <a class="btn btn-wa" href="https://wa.me/message/G5FO55D766ERH1">
+        <svg viewBox="0 0 24 24">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.07c-.24.69-1.42 1.32-1.96 1.4-.5.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.47.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.03.96.3.15.49.22.57.35.07.12.07.72-.17 1.41z"/>
+        </svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <a class="contact-box" href="tel:+918247709435">
+      <svg viewBox="0 0 24 24">
+        <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+      Ph: 8247709435
+    </a>
+
+    <div class="footer-reg">
+      &copy; 2026 <span>Sri Sai&reg;</span> &bull; All Rights Reserved
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('floral-bg');
+    const colors = ['#f48fb1', '#f06292', '#ce93d8', '#ffab91', '#f8bbd0'];
+    const totalPetals = 24;
+
+    for (let i = 0; i < totalPetals; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const size = Math.random() * 18 + 16;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.width = size + 'px';
+      petal.style.height = size + 'px';
+      petal.style.animationDuration = (Math.random() * 6 + 7) + 's';
+      petal.style.animationDelay = (Math.random() * 8) + 's';
+
+      petal.innerHTML = `
+        <svg viewBox="0 0 32 32" width="${size}" height="${size}" fill="${color}">
+          <path d="M16 2 C21 8, 28 14, 16 30 C4 14, 11 8, 16 2 Z"/>
+        </svg>
+      `;
+      container.appendChild(petal);
+    }
+  </script>
+
+</body>
+</html>
