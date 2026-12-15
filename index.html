@@ -4,15 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101e39">
-<title>Self-Service Print • Powered by Sri Sai Print Service</title>
+<title>Sri Sai Print Service • Self-Service Printing</title>
+<!-- Standard UMD Firebase & PDF.js scripts (works both online and when opened locally) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--navy:#101e39;--navy2:#1b3158;--mint:#0ab68b;--mint-dark:#078e6e;--slate:#6b7890;--line:#e5eaf2;--bg:#f5f7fb;--ink:#17243c;--danger:#d7354c}
 *{box-sizing:border-box}html{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.52;cursor:not-allowed}
 .top{background:linear-gradient(125deg,#101c34 0%,#233f6b 100%);color:white;padding:22px 20px 86px}
 .top-inner{max-width:670px;margin:auto;display:flex;align-items:center;gap:13px}
 .brandmark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#ffffff1c;color:#63edc3;font-size:25px;flex:none}
-.eyebrow{font-size:10px;font-weight:850;letter-spacing:2.5px;color:#74dbc1}
-.brandname{font-size:21px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:2px;color:#74dbc1;text-transform:uppercase}
+.brandname{font-size:21px;font-weight:800;letter-spacing:-.7px;line-height:1.25;margin-top:2px}
 .branddesc{font-size:12px;color:#c0d0ec;margin-top:3px}
 .container{width:min(100% - 30px,670px);margin:-64px auto 50px;position:relative}
 .surface{background:white;border:1px solid #e9eef6;border-radius:22px;box-shadow:0 18px 50px #1b315817;overflow:hidden}
@@ -27,14 +31,25 @@
 .section-title{display:flex;align-items:center;gap:11px;margin-bottom:12px}
 .num{background:#e7f8f3;color:#07856b;font-size:11px;font-weight:850;border-radius:9px;min-width:28px;height:28px;display:grid;place-items:center}
 .section-title h2{margin:0;font-size:15px;font-weight:780}
-.upload{border:2px dashed #becde0;background:#f9fbfe;border-radius:16px;padding:25px 18px;text-align:center;transition:.2s}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mode-tab{padding:11px 10px;border:1.5px solid #cdd7e6;background:#f9fbfe;color:#213f6f;border-radius:12px;font-size:13px;font-weight:800;text-align:center}
+.mode-tab.active{background:#101e39;color:white;border-color:#101e39;box-shadow:0 4px 12px #101e3924}
+.upload{border:2px dashed #becde0;background:#f9fbfe;border-radius:16px;padding:22px 18px;text-align:center;transition:.2s}
 .upload.dragging{border-color:var(--mint);background:#ebfff9}
-.upload-icon{margin:0 auto 10px;width:56px;height:56px;border-radius:16px;background:#eaf1fc;display:grid;place-items:center;font-size:27px}
+.upload-icon{margin:0 auto 10px;width:52px;height:52px;border-radius:15px;background:#eaf1fc;display:grid;place-items:center;font-size:24px}
 .upload strong{display:block;font-size:14px}
-.upload p{color:var(--slate);font-size:12px;line-height:1.5;margin:7px 0 17px}
+.upload p{color:var(--slate);font-size:12px;line-height:1.5;margin:6px 0 15px}
 .choose-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
 .smallbtn{border-radius:10px;border:1px solid #cdd7e6;background:white;color:#213f6f;padding:10px 15px;font-size:12px;font-weight:800}
 .smallbtn.camera{background:#edf8f5;border-color:#bfe7dc;color:#07836b}
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.id-slot{border:2px dashed #becde0;background:#f9fbfe;border-radius:14px;padding:15px 12px;text-align:center}
+.id-slot.has-file{border-style:solid;border-color:#0ab68b;background:#f2fcf9}
+.id-slot.editing{border-color:#245aa2;box-shadow:0 0 0 3px #245aa220}
+.id-slot h3{margin:0 0 4px;font-size:13px;color:var(--navy)}
+.id-slot p{margin:0 0 10px;font-size:11px;color:var(--slate)}
+.id-slot .choose-row{gap:6px}
+.id-slot .smallbtn{padding:8px 10px;font-size:11px}
 .selected{display:none;background:#f1f8ff;border:1px solid #d9e7fa;border-radius:12px;align-items:center;gap:10px;padding:13px;margin-top:12px}
 .selected.show{display:flex}
 .fileicon{width:35px;height:35px;display:grid;place-items:center;background:white;border-radius:9px;font-size:17px;flex:none}
@@ -57,10 +72,22 @@
 .scan-style>span{font-size:11px;color:#c6d8ef;font-weight:800;margin-right:3px}
 .scan-style button{border:1px solid #ffffff38;background:#ffffff0d;color:#e6eefb;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:750}
 .scan-style button.active{background:#d8fff1;color:#075a49;border-color:#8de7c8}
-.crop-help{text-align:center;color:#c4d6ec;font-size:11px;margin:12px 5px;line-height:1.55}
 .crop-mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 2px 10px}
 .crop-mode-row .smallbtn{background:#ffffff12;color:#e7f1ff;border-color:#ffffff3b;flex:1 1 auto}
 .crop-mode-row .smallbtn.active{background:#d8fff1;color:#075a49;border-color:#8de7c8}
+
+/* Live Final Print Output Preview Box (Images, ID Cards, and PDFs) */
+.output-preview-box{display:none;margin-top:16px;padding:15px;border-radius:16px;background:#eef3fa;border:1px solid #d4dfee;text-align:center}
+.output-preview-box.show{display:block}
+.output-preview-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;text-align:left}
+.output-preview-head strong{font-size:13px;color:var(--navy);display:block}
+.output-preview-head span{font-size:11px;color:var(--slate)}
+.output-canvas-wrap{background:#cfd8e6;padding:12px;border-radius:12px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#outputPreviewCanvas{max-width:100%;max-height:420px;height:auto;background:white;box-shadow:0 8px 24px #101e3926;border-radius:4px}
+.pdf-nav{display:none;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.pdf-nav.show{display:flex}
+.pdf-nav span{font-size:12px;font-weight:750;color:var(--navy)}
+
 .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .opt-card{border:1px solid var(--line);background:#fafbfd;padding:12px;border-radius:12px}
 .opt-card label{display:block;font-size:11px;font-weight:800;color:var(--slate);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
@@ -84,8 +111,6 @@
 .pinbox label{display:block;font-size:12px;font-weight:800;color:#174d41;margin-bottom:7px}
 .pinbox input{width:100%;height:56px;border:1.5px solid #8fc8b4;background:#fff;border-radius:12px;padding:0 15px;outline:0;font-size:19px;font-weight:750;letter-spacing:2px}
 .pinbox input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #0ab68b20}
-.pinbox input::placeholder{color:#9aa8b1;font-size:15px;font-weight:500;letter-spacing:0}
-.pinbox .detail{font-size:11px;margin-top:10px;color:#54776e}
 .submit{width:100%;height:55px;border:0;border-radius:13px;background:linear-gradient(95deg,#0ba980,#10c79a);color:white;font-size:15px;font-weight:850;box-shadow:0 6px 18px #0ab68b31}
 .submit:active{transform:translateY(1px)}
 .notebox{display:flex;gap:9px;align-items:flex-start;color:#718099;font-size:11px;line-height:1.5;margin:13px 3px 0}
@@ -128,7 +153,7 @@
 .camera-caption{font-size:12px;line-height:1.5;color:#66758b;margin-top:5px}
 #cameraVideo{display:block;width:100%;max-height:62vh;min-height:200px;object-fit:contain;background:#09101d;border-radius:12px}
 .camera-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}
-@media(max-width:520px){.top{padding-top:19px}.brandname{font-size:18px}.container{width:calc(100% - 20px)}.intro{padding:22px 20px 20px}.intro h1{font-size:23px}.formbody{padding:21px 17px 25px}.options-grid{grid-template-columns:1fr}.order-id strong{font-size:18px}}
+@media(max-width:520px){.top{padding-top:19px}.brandname{font-size:18px}.container{width:calc(100% - 20px)}.intro{padding:22px 20px 20px}.intro h1{font-size:23px}.formbody{padding:21px 17px 25px}.options-grid,.id-grid{grid-template-columns:1fr}.order-id strong{font-size:18px}}
 </style>
 </head>
 <body>
@@ -136,9 +161,9 @@
   <div class="top-inner">
     <div class="brandmark">▣</div>
     <div>
-      <div class="eyebrow">SELF SERVICE PRINTING</div>
-      <div class="brandname" id="shopBrandName">Loading Shop...</div>
-      <div class="branddesc" id="shopBrandDesc">Capture • Scan • Crop or Full Image • Pay at counter or UPI</div>
+      <div class="eyebrow">SRI SAI PRINT SERVICE</div>
+      <div class="brandname" id="shopBrandName">Sri Sai Online Services</div>
+      <div class="branddesc" id="shopBrandDesc">Document, Photo &amp; ID Card (Front + Back) Printing</div>
     </div>
   </div>
 </header>
@@ -165,38 +190,74 @@
         <div class="detail">Required only when PIN protection is switched ON by the shop admin.</div>
       </div>
 
-      <!-- Step 01: Document -->
+      <!-- Step 01: Document or ID Card -->
       <div class="section">
-        <div class="section-title"><span class="num">01</span><h2>Choose your document</h2></div>
-        <div class="upload" id="dropzone">
-          <div class="upload-icon">▧</div>
-          <strong>Upload an image or PDF</strong>
-          <p>JPG, PNG, WEBP or PDF • Up to <span id="limit">20</span> MB<br>Take a picture of a document or choose an existing file.</p>
-          <div class="choose-row">
-            <button class="smallbtn" type="button" id="browseBtn">Browse files</button>
-            <button class="smallbtn camera" type="button" id="cameraBtn">📷 Capture photo</button>
-          </div>
-        </div>
-        <input id="browseInput" type="file" accept="image/jpeg,image/png,image/webp,.pdf,application/pdf" hidden>
-        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+        <div class="section-title"><span class="num">01</span><h2>Choose print type &amp; file</h2></div>
 
-        <div class="selected" id="selected">
-          <div class="fileicon" id="fileIcon">▧</div>
-          <div class="filetext">
-            <div class="filename" id="fileName"></div>
-            <div class="filemeta" id="fileMeta"></div>
-          </div>
-          <button class="replace" id="replaceBtn" type="button">Change</button>
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="tabNormalMode">📄 Document / Photo</button>
+          <button type="button" class="mode-tab" id="tabIdMode">🪪 ID Card (Front &amp; Back)</button>
         </div>
 
+        <!-- NORMAL DOCUMENT / PHOTO UPLOAD -->
+        <div id="normalUploadArea">
+          <div class="upload" id="dropzone">
+            <div class="upload-icon">▧</div>
+            <strong>Upload an image or PDF</strong>
+            <p>JPG, PNG, WEBP or PDF • Up to <span id="limit">50</span> MB<br>Take a picture of a document or choose an existing file.</p>
+            <div class="choose-row">
+              <button class="smallbtn" type="button" id="browseBtn">Browse files</button>
+              <button class="smallbtn camera" type="button" id="cameraBtn">📷 Capture photo</button>
+            </div>
+          </div>
+          <input id="browseInput" type="file" accept="image/jpeg,image/png,image/webp,.pdf,application/pdf" hidden>
+          <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+
+          <div class="selected" id="selected">
+            <div class="fileicon" id="fileIcon">▧</div>
+            <div class="filetext">
+              <div class="filename" id="fileName"></div>
+              <div class="filemeta" id="fileMeta"></div>
+            </div>
+            <button class="replace" id="replaceBtn" type="button">Change</button>
+          </div>
+        </div>
+
+        <!-- ID CARD (FRONT + BACK) UPLOAD -->
+        <div id="idUploadArea" class="hidden">
+          <div class="id-grid">
+            <div class="id-slot" id="idFrontSlot">
+              <h3>1. ID Card Front</h3>
+              <p id="idFrontMeta">8.5 cm × 5.5 cm (Left)</p>
+              <div class="choose-row">
+                <button class="smallbtn" type="button" id="idFrontBrowse">Browse</button>
+                <button class="smallbtn camera" type="button" id="idFrontCam">📷 Capture</button>
+              </div>
+              <button class="replace hidden" type="button" id="idFrontEditBtn" style="margin-top:8px">Crop / Edit Front</button>
+            </div>
+            <div class="id-slot" id="idBackSlot">
+              <h3>2. ID Card Back</h3>
+              <p id="idBackMeta">8.5 cm × 5.5 cm (Right)</p>
+              <div class="choose-row">
+                <button class="smallbtn" type="button" id="idBackBrowse">Browse</button>
+                <button class="smallbtn camera" type="button" id="idBackCam">📷 Capture</button>
+              </div>
+              <button class="replace hidden" type="button" id="idBackEditBtn" style="margin-top:8px">Crop / Edit Back</button>
+            </div>
+          </div>
+          <input id="idFrontInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <input id="idBackInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+
+        <!-- CROP & SCAN FILTER EDITOR (Used for Normal Image & ID Card Front/Back) -->
         <div class="crop-zone" id="cropZone">
           <div class="crop-head">
-            <div>Scan, crop, or print full image
-              <div class="hint" id="cropModeHint">Choose Full Image to print without cropping, or adjust corners to straighten.</div>
+            <div><span id="cropEditorTitle">Scan, crop, or print full image</span>
+              <div class="hint" id="cropModeHint">Adjust corners or select Full Image, then check the live output preview below.</div>
             </div>
-            <div class="orientation" aria-label="A4 page orientation">
+            <div class="orientation" id="orientControl" aria-label="A4 page orientation">
               <button type="button" class="active" data-orient="portrait">A4 Portrait</button>
-              <button type="button" data-orient="landscape">A4 Landscape</button>
+              <button type="button" class="landscape" data-orient="landscape">A4 Landscape</button>
             </div>
           </div>
           <div class="crop-mode-row">
@@ -206,12 +267,29 @@
           </div>
           <div class="stage-wrap"><canvas id="preview" width="720" height="480"></canvas></div>
           <div class="crop-actions"><button type="button" class="smallbtn" id="resetCrop">Reset crop</button><span id="cropStatus">Crop area ready</span></div>
-          <div class="scan-style"><span>Scan style</span>
+          <div class="scan-style"><span>Output filter</span>
             <button type="button" data-scan="color">Original color</button>
             <button type="button" class="active" data-scan="enhanced">Enhanced scan</button>
             <button type="button" data-scan="bw">Black &amp; white</button>
           </div>
-          <div class="crop-help">Select "Full Image (Do Not Crop)" to print your entire photo with zero edges cut off.</div>
+        </div>
+
+        <!-- LIVE FINAL PRINT OUTPUT PREVIEW (For Images, ID Cards, AND PDFs) -->
+        <div class="output-preview-box" id="outputPreviewBox">
+          <div class="output-preview-head">
+            <div>
+              <strong id="outputPreviewTitle">Final A4 Print Output Preview</strong>
+              <span id="outputPreviewSub">This is exactly how your page will print</span>
+            </div>
+          </div>
+          <div class="output-canvas-wrap">
+            <canvas id="outputPreviewCanvas" width="827" height="1169"></canvas>
+          </div>
+          <div class="pdf-nav" id="pdfNavControls">
+            <button type="button" class="smallbtn" id="pdfPrevBtn">← Prev Page</button>
+            <span id="pdfPageIndicator">Page 1 of 1</span>
+            <button type="button" class="smallbtn" id="pdfNextBtn">Next Page →</button>
+          </div>
         </div>
       </div>
 
@@ -246,7 +324,7 @@
             <button type="button" id="plus" aria-label="Increase copies">+</button>
           </div>
         </div>
-        <div class="detail" id="estimate" aria-live="polite">Choose a document to see the amount.</div>
+        <div class="detail" id="estimate" aria-live="polite">Choose a document or ID card to see the amount.</div>
       </div>
 
       <button id="submit" class="submit" type="button" disabled>Connecting to shop…</button>
@@ -289,61 +367,85 @@
     <div class="service-note" id="upiNote"></div>
   </section>
 
-  <!-- Locked SaaS Attribution Footer -->
   <div class="footer">Powered by <span>Sri Sai Print Service</span> • Multi-Shop Cloud Print System</div>
 </main>
 
 <div class="camera-modal" id="cameraModal" role="dialog" aria-modal="true">
   <div class="camera-card">
-    <div class="camera-modal-head"><div><strong>Capture document photo</strong><div class="camera-caption">Keep the document flat, bright and fully inside the frame.</div></div><button type="button" id="cameraClose">✕</button></div>
+    <div class="camera-modal-head"><div><strong id="cameraTitle">Capture photo</strong><div class="camera-caption">Keep the document or ID card flat, bright and fully inside the frame.</div></div><button type="button" id="cameraClose">✕</button></div>
     <video id="cameraVideo" autoplay playsinline muted></video>
-    <div id="cameraMessage" class="camera-caption">Position the document, then press Capture photo.</div>
+    <div id="cameraMessage" class="camera-caption">Position inside view, then press Capture photo.</div>
     <div class="camera-actions"><button type="button" class="smallbtn" id="cameraCancel">Cancel</button><button type="button" class="smallbtn camera" id="capturePhoto">📸 Capture photo</button></div>
   </div>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyB4lxvpaVEOnXDfCpdbHKrP85k1Cd7a3VA",
-  authDomain: "srisai-print-saas.firebaseapp.com",
-  projectId: "srisai-print-saas",
-  storageBucket: "srisai-print-saas.firebasestorage.app",
-  messagingSenderId: "275093315424",
-  appId: "1:275093315424:web:69ad2e609233a582048805",
-  measurementId: "G-T2XPHVMLFM"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
+<script>
 (() => {
   'use strict';
+
+  // Configure PDF.js worker
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  // Initialize Firebase via standard compat global (no ES module CORS failure on local disk)
+  const firebaseConfig = {
+    apiKey: "AIzaSyB4lxvpaVEOnXDfCpdbHKrP85k1Cd7a3VA",
+    authDomain: "srisai-print-saas.firebaseapp.com",
+    projectId: "srisai-print-saas",
+    storageBucket: "srisai-print-saas.firebasestorage.app",
+    messagingSenderId: "275093315424",
+    appId: "1:275093315424:web:69ad2e609233a582048805",
+    measurementId: "G-T2XPHVMLFM"
+  };
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
   const $=id=>document.getElementById(id);
   const urlParams = new URLSearchParams(window.location.search);
   const SHOP_ID = (urlParams.get('shop') || 'srisai-rampur').trim().toLowerCase();
 
   let shopProfile = null;
   let API_ROOT = '';
-  let config = {pin_required:true, max_copies:25, max_file_mb:20, duplex_enabled:false};
+  let config = {pin_required:true, max_copies:25, max_file_mb:50, duplex_enabled:false};
+
+  // App Mode: 'normal' (Document/Photo) or 'idcard' (Front & Back)
+  let appMode = 'normal';
+
+  // Normal mode state
   let file=null, image=null, documentPages=null, quoteSequence=0, orientation='portrait', scanMode='enhanced';
+  let cropRect=null, cropQuad=null, cropDrag=null, cropMode='nocrop';
+
+  // PDF Preview state
+  let pdfDocObj = null, pdfCurrentPage = 1, pdfTotalPages = 0;
+
+  // ID Card mode state (separate front & back crop states)
+  let activeIdSide = 'front'; // 'front' or 'back'
+  const idSides = {
+    front: { file:null, image:null, cropMode:'perspective', cropRect:null, cropQuad:null },
+    back:  { file:null, image:null, cropMode:'perspective', cropRect:null, cropQuad:null }
+  };
+
   let colorMode='bw', duplexMode='0';
-  let cropRect=null, cropQuad=null, cropDrag=null, cropMode='perspective';
-  let estimateSequence=0, estimateTimer=null, audioContext=null, cameraStream=null, lastOrderAmount=0;
+  let estimateSequence=0, estimateTimer=null, audioContext=null, cameraStream=null, cameraTarget='normal', lastOrderAmount=0;
+  let outputRenderTimer = null;
 
   const preview=$('preview'), ctx=preview.getContext('2d',{alpha:false});
+  const outCanvas=$('outputPreviewCanvas'), outCtx=outCanvas.getContext('2d',{alpha:false});
   const price=val=>'₹'+Number(val).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
   const err=msg=>{const box=$('error');box.textContent=msg;box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'nearest'});};
   const clearError=()=>{$('error').classList.remove('show');$('error').textContent='';};
   const ngrokHeaders = () => API_ROOT ? {'ngrok-skip-browser-warning':'1'} : {};
   const apiPath = path => API_ROOT + path;
 
+  // ============================================================================
+  // CLOUD SHOP PROFILE & SERVER CONFIG
+  // ============================================================================
+
   async function loadShopFromCloud() {
     try {
-      const snap = await getDoc(doc(db, 'shops', SHOP_ID));
-      if (!snap.exists()) {
+      const snap = await db.collection('shops').doc(SHOP_ID).get();
+      if (!snap.exists) {
         $('shopBrandName').textContent = 'Shop Not Found';
         err(`Shop ID "${SHOP_ID}" is not registered. Please scan a valid shop QR code.`);
         $('submit').textContent = 'Shop Not Registered';
@@ -352,7 +454,7 @@ const db = getFirestore(app);
       shopProfile = snap.data();
 
       const name = shopProfile.shop_name || 'Xerox & Print Center';
-      document.title = `${name} • Self-Service Print`;
+      document.title = `${name} • Sri Sai Print Service`;
       $('shopBrandName').textContent = name;
       $('serviceHeading').textContent = `Contact or Pay ${name}`;
 
@@ -427,12 +529,12 @@ const db = getFirestore(app);
       config=await response.json();
       const directPrint = config.direct_print === true;
       $('introPrintMode').textContent = directPrint
-        ? 'Upload a photo or PDF from your phone. Direct Print is ON: orders print automatically.'
-        : 'Upload a photo or PDF from your phone. Staff will release your order at the counter.';
+        ? 'Upload a document, photo, or ID card. Direct Print is ON: orders print automatically.'
+        : 'Upload a document, photo, or ID card. Staff will release your order at the counter.';
       $('queueModeNote').textContent = directPrint
         ? 'Direct Print is ON. Your document prints automatically once sent.'
         : 'Direct Print is OFF. Show your Order ID at the counter to release printing.';
-      $('limit').textContent=config.max_file_mb;
+      $('limit').textContent=config.max_file_mb || 50;
       $('copies').max=config.max_copies;
 
       $('duplexCard').style.display = config.duplex_enabled ? 'block' : 'none';
@@ -459,6 +561,62 @@ const db = getFirestore(app);
     }
   }
 
+  // ============================================================================
+  // MODE TABS: NORMAL DOCUMENT/PHOTO VS ID CARD (FRONT & BACK)
+  // ============================================================================
+
+  function switchAppMode(mode) {
+    appMode = mode;
+    clearError();
+    $('tabNormalMode').classList.toggle('active', mode === 'normal');
+    $('tabIdMode').classList.toggle('active', mode === 'idcard');
+    $('normalUploadArea').classList.toggle('hidden', mode !== 'normal');
+    $('idUploadArea').classList.toggle('hidden', mode !== 'idcard');
+    $('orientControl').classList.toggle('hidden', mode === 'idcard');
+
+    if (mode === 'normal') {
+      orientation = image && image.naturalWidth > image.naturalHeight ? 'landscape' : 'portrait';
+      if (image) {
+        $('cropEditorTitle').textContent = 'Scan, crop, or print full image';
+        $('cropZone').classList.add('show');
+        setCropModeUI(cropMode);
+        paint();
+        scheduleOutputPreview();
+      } else if (pdfDocObj) {
+        $('cropZone').classList.remove('show');
+        renderPdfPreviewPage(pdfCurrentPage);
+      } else {
+        $('cropZone').classList.remove('show');
+        $('outputPreviewBox').classList.remove('show');
+      }
+    } else {
+      // ID Card Mode is always A4 Portrait top-aligned
+      orientation = 'portrait';
+      const activeObj = idSides[activeIdSide];
+      if (activeObj.image) {
+        editIdSide(activeIdSide);
+      } else if (idSides.front.image) {
+        editIdSide('front');
+      } else if (idSides.back.image) {
+        editIdSide('back');
+      } else {
+        $('cropZone').classList.remove('show');
+        $('outputPreviewBox').classList.remove('show');
+      }
+      if (idSides.front.image || idSides.back.image) {
+        scheduleOutputPreview();
+      }
+    }
+    updateEstimate();
+  }
+
+  $('tabNormalMode').onclick = () => switchAppMode('normal');
+  $('tabIdMode').onclick = () => switchAppMode('idcard');
+
+  // ============================================================================
+  // PRINT OPTIONS & COPIES
+  // ============================================================================
+
   document.querySelectorAll('[data-color]').forEach(btn=>btn.addEventListener('click',()=>{
     colorMode=btn.dataset.color;
     document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('active',x===btn));
@@ -475,22 +633,25 @@ const db = getFirestore(app);
   $('plus').addEventListener('click',()=>setCopies(numCopies()+1));
   $('copies').addEventListener('change',()=>setCopies($('copies').value));
   $('copies').addEventListener('input',()=>updateEstimate());
-  $('browseBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
-  $('replaceBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
-  $('browseInput').onchange=e=>choose(e.target.files[0]);
-
-  const dz=$('dropzone');
-  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dragging');});
-  dz.addEventListener('dragleave',()=>dz.classList.remove('dragging'));
-  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dragging');choose(e.dataTransfer.files[0]);});
 
   function updateEstimate(){
     const seq=++estimateSequence;
     clearTimeout(estimateTimer);
-    if(!file){$('unitPrice').textContent='₹—';$('estimate').textContent='Choose a document to see your amount.';return;}
-    if(!documentPages){$('unitPrice').textContent='₹—';$('estimate').textContent='Checking document…';return;}
-    const pages=documentPages, copies=numCopies();
-    const isPdf = file.name.toLowerCase().endsWith('.pdf');
+    let pages = null, isPdf = false;
+    if (appMode === 'normal') {
+      if (!file) {$('unitPrice').textContent='₹—';$('estimate').textContent='Choose a document to see your amount.';return;}
+      if (!documentPages) {$('unitPrice').textContent='₹—';$('estimate').textContent='Checking document…';return;}
+      pages = documentPages;
+      isPdf = file.name.toLowerCase().endsWith('.pdf');
+    } else {
+      if (!idSides.front.image && !idSides.back.image) {
+        $('unitPrice').textContent='₹—';$('estimate').textContent='Upload Front and Back of your ID card.';return;
+      }
+      pages = 1; // Combined onto 1 A4 sheet
+      isPdf = false;
+    }
+
+    const copies=numCopies();
     $('unitPrice').textContent='Calculating…';
     $('estimate').textContent='';
     estimateTimer=setTimeout(async()=>{
@@ -512,32 +673,45 @@ const db = getFirestore(app);
     },120);
   }
 
-  function unlockSuccessSound(){
-    try{
-      const AudioClass=window.AudioContext||window.webkitAudioContext;
-      if(!AudioClass)return;
-      if(!audioContext)audioContext=new AudioClass();
-      if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
-    }catch(_e){}
-  }
-  function playSuccessSound(){
-    try{
-      if(!audioContext)return;
-      const t=audioContext.currentTime+.02;
-      [[660,0,.14],[830,.14,.14],[1047,.28,.25]].forEach(([hz,offset,duration])=>{
-        const tone=audioContext.createOscillator(),gain=audioContext.createGain();
-        tone.type='sine';tone.frequency.value=hz;
-        gain.gain.setValueAtTime(.001,t+offset);
-        gain.gain.exponentialRampToValueAtTime(.09,t+offset+.025);
-        gain.gain.exponentialRampToValueAtTime(.001,t+offset+duration);
-        tone.connect(gain);gain.connect(audioContext.destination);
-        tone.start(t+offset);tone.stop(t+offset+duration+.02);
-      });
-    }catch(_e){}
-  }
+  // ============================================================================
+  // NORMAL DOCUMENT & PDF UPLOAD + PDF.JS LIVE PREVIEW
+  // ============================================================================
 
-  async function inspectPdf(input){
+  $('browseBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
+  $('replaceBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
+  $('browseInput').onchange=e=>chooseNormalFile(e.target.files[0]);
+
+  const dz=$('dropzone');
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dragging');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('dragging'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dragging');chooseNormalFile(e.dataTransfer.files[0]);});
+
+  async function loadPdfForPreviewAndQuote(input){
     const token=++quoteSequence;
+    pdfDocObj = null;
+    $('pdfNavControls').classList.remove('show');
+
+    // Render visual PDF preview via PDF.js in browser
+    if (window.pdfjsLib) {
+      try {
+        const arrayBuf = await input.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({data: arrayBuf});
+        const pdf = await loadingTask.promise;
+        if (token !== quoteSequence || file !== input) return;
+        pdfDocObj = pdf;
+        pdfTotalPages = pdf.numPages;
+        pdfCurrentPage = 1;
+        documentPages = pdf.numPages;
+        $('fileMeta').textContent=(file.size/1024/1024).toFixed(2)+' MB · PDF · '+documentPages+' pages';
+        if (pdfTotalPages > 1) $('pdfNavControls').classList.add('show');
+        await renderPdfPreviewPage(1);
+        updateEstimate();
+      } catch (pdfErr) {
+        console.warn('PDF.js preview fallback to server quote:', pdfErr);
+      }
+    }
+
+    // Also verify page count with shop server
     try{
       const fd=new FormData();
       fd.append('document',input,input.name);
@@ -553,33 +727,67 @@ const db = getFirestore(app);
       updateEstimate();
     }catch(e){
       if(token!==quoteSequence||file!==input)return;
-      documentPages=null;
-      $('estimate').textContent='Unable to preview amount. PC will calculate on upload.';
-      $('unitPrice').textContent='₹—';
+      if (!documentPages) {
+        $('estimate').textContent='Unable to preview amount. PC will calculate on upload.';
+        $('unitPrice').textContent='₹—';
+      }
     }
   }
 
-  function choose(input){
+  async function renderPdfPreviewPage(pageNum) {
+    if (!pdfDocObj) return;
+    pdfCurrentPage = clamp(pageNum, 1, pdfTotalPages);
+    $('pdfPageIndicator').textContent = `Page ${pdfCurrentPage} of ${pdfTotalPages}`;
+    $('pdfPrevBtn').disabled = pdfCurrentPage <= 1;
+    $('pdfNextBtn').disabled = pdfCurrentPage >= pdfTotalPages;
+
+    const page = await pdfDocObj.getPage(pdfCurrentPage);
+    const viewport = page.getViewport({scale: 1.5});
+    outCanvas.width = viewport.width;
+    outCanvas.height = viewport.height;
+    await page.render({canvasContext: outCtx, viewport}).promise;
+
+    $('outputPreviewTitle').textContent = `PDF Document Preview (Page ${pdfCurrentPage} of ${pdfTotalPages})`;
+    $('outputPreviewSub').textContent = 'Verify all pages before sending to print queue';
+    $('outputPreviewBox').classList.add('show');
+  }
+
+  $('pdfPrevBtn').onclick = () => renderPdfPreviewPage(pdfCurrentPage - 1);
+  $('pdfNextBtn').onclick = () => renderPdfPreviewPage(pdfCurrentPage + 1);
+
+  function chooseNormalFile(input){
     clearError();if(!input)return;
     const ext=(input.name||'').toLowerCase().split('.').pop();
     if(!['pdf','jpg','jpeg','png','webp'].includes(ext)&&!(input.type||'').startsWith('image/')){err('Choose a PDF, JPG, PNG or WEBP image.');return;}
-    if(input.size>config.max_file_mb*1024*1024){err(`File exceeds ${config.max_file_mb} MB.`);return;}
+    const maxMb = config.max_file_mb || 50;
+    if(input.size>maxMb*1024*1024){err(`File exceeds ${maxMb} MB.`);return;}
     if(input.size===0){err('This document is empty.');return;}
     const isPdf=ext==='pdf';
     if(image && image.src && image.src.startsWith('blob:'))URL.revokeObjectURL(image.src);
-    ++quoteSequence;file=input;image=null;cropRect=null;cropQuad=null;documentPages=isPdf?null:1;
+    ++quoteSequence;file=input;image=null;pdfDocObj=null;cropRect=null;cropQuad=null;documentPages=isPdf?null:1;
     $('selected').classList.add('show');$('fileName').textContent=file.name;
     $('fileMeta').textContent=(file.size/1024/1024).toFixed(2)+' MB · '+(isPdf?'PDF document':'Image — A4 scan or full uncropped print ready');
     $('fileIcon').textContent=isPdf?'▤':'▧';
     $('cropZone').classList.remove('show');
-    if(isPdf){inspectPdf(input);paint();}else{
+    $('outputPreviewBox').classList.remove('show');
+    $('pdfNavControls').classList.remove('show');
+
+    if(isPdf){
+      loadPdfForPreviewAndQuote(input);
+    }else{
       const img=new Image();const blobURL=URL.createObjectURL(input);
       img.onload=()=>{
         if(file!==input){URL.revokeObjectURL(blobURL);return;}
-        image=img;orientation=img.naturalWidth>img.naturalHeight?'landscape':'portrait';scanMode='enhanced';
+        image=img;
+        orientation=img.naturalWidth>img.naturalHeight?'landscape':'portrait';
+        scanMode='enhanced';
         document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('active',x.dataset.orient===orientation));
         document.querySelectorAll('[data-scan]').forEach(x=>x.classList.toggle('active',x.dataset.scan===scanMode));
-        $('cropZone').classList.add('show');initializeCrop();paint();
+        $('cropEditorTitle').textContent = 'Scan, crop, or print full image';
+        $('cropZone').classList.add('show');
+        initializeCrop('nocrop');
+        paint();
+        scheduleOutputPreview();
       };
       img.onerror=()=>{URL.revokeObjectURL(blobURL);file=null;$('selected').classList.remove('show');err('Could not open image.');};
       img.src=blobURL;
@@ -587,16 +795,97 @@ const db = getFirestore(app);
     updateEstimate();
   }
 
-  // Document Crop, Perspective Straighten, and Do-Not-Crop Canvas Logic
+  // ============================================================================
+  // ID CARD (FRONT & BACK) HANDLERS
+  // ============================================================================
+
+  $('idFrontBrowse').onclick = () => {$('idFrontInput').value=''; $('idFrontInput').click();};
+  $('idBackBrowse').onclick  = () => {$('idBackInput').value='';  $('idBackInput').click();};
+  $('idFrontInput').onchange  = e => chooseIdCardSide('front', e.target.files[0]);
+  $('idBackInput').onchange   = e => chooseIdCardSide('back',  e.target.files[0]);
+  $('idFrontEditBtn').onclick = () => editIdSide('front');
+  $('idBackEditBtn').onclick  = () => editIdSide('back');
+
+  function chooseIdCardSide(side, input) {
+    clearError(); if (!input) return;
+    const ext=(input.name||'').toLowerCase().split('.').pop();
+    if(!['jpg','jpeg','png','webp'].includes(ext)&&!(input.type||'').startsWith('image/')){err('Choose a JPG, PNG or WEBP photo for ID card.');return;}
+    const maxMb = config.max_file_mb || 50;
+    if(input.size>maxMb*1024*1024){err(`Image exceeds ${maxMb} MB.`);return;}
+
+    const slot = idSides[side];
+    if (slot.image && slot.image.src && slot.image.src.startsWith('blob:')) URL.revokeObjectURL(slot.image.src);
+    const img = new Image();
+    const blobURL = URL.createObjectURL(input);
+    img.onload = () => {
+      slot.file = input;
+      slot.image = img;
+      slot.cropRect = null;
+      slot.cropQuad = null;
+      slot.cropMode = 'perspective';
+
+      $(side === 'front' ? 'idFrontSlot' : 'idBackSlot').classList.add('has-file');
+      $(side === 'front' ? 'idFrontMeta' : 'idBackMeta').textContent = `✓ ${input.name.slice(0, 22)}`;
+      $(side === 'front' ? 'idFrontEditBtn' : 'idBackEditBtn').classList.remove('hidden');
+
+      editIdSide(side);
+      updateEstimate();
+    };
+    img.onerror = () => { URL.revokeObjectURL(blobURL); err('Could not open ID card image.'); };
+    img.src = blobURL;
+  }
+
+  function editIdSide(side) {
+    activeIdSide = side;
+    $('idFrontSlot').classList.toggle('editing', side === 'front');
+    $('idBackSlot').classList.toggle('editing', side === 'back');
+
+    const slot = idSides[side];
+    if (!slot.image) return;
+
+    // Load this side's image & crop state into the active editor canvas
+    image = slot.image;
+    $('cropEditorTitle').textContent = `Crop ID Card — ${side.toUpperCase()} Side (8.5 cm × 5.5 cm)`;
+    $('cropZone').classList.add('show');
+
+    if (!slot.cropRect || !slot.cropQuad) {
+      initializeCrop('perspective');
+      slot.cropRect = {...cropRect};
+      slot.cropQuad = cropQuad.map(p=>({...p}));
+      slot.cropMode = cropMode;
+    } else {
+      cropRect = {...slot.cropRect};
+      cropQuad = slot.cropQuad.map(p=>({...p}));
+      setCropModeUI(slot.cropMode);
+    }
+    paint();
+    scheduleOutputPreview();
+  }
+
+  function saveActiveIdCropState() {
+    if (appMode !== 'idcard') return;
+    const slot = idSides[activeIdSide];
+    if (!slot.image) return;
+    slot.cropMode = cropMode;
+    if (cropRect) slot.cropRect = {...cropRect};
+    if (cropQuad) slot.cropQuad = cropQuad.map(p=>({...p}));
+  }
+
+  // ============================================================================
+  // SHARED CANVAS CROP, PERSPECTIVE WARP & LIVE OUTPUT PREVIEW RENDERER
+  // ============================================================================
+
   function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
-  function imageBounds(){
-    if(!image)return null;
-    const scale=Math.min(preview.width/image.naturalWidth,preview.height/image.naturalHeight);
-    const w=image.naturalWidth*scale,h=image.naturalHeight*scale;
+  function imageBoundsFor(imgObj){
+    if(!imgObj)return null;
+    const scale=Math.min(preview.width/imgObj.naturalWidth,preview.height/imgObj.naturalHeight);
+    const w=imgObj.naturalWidth*scale,h=imgObj.naturalHeight*scale;
     return{x:(preview.width-w)/2,y:(preview.height-h)/2,w,h,scale};
   }
+  function imageBounds(){ return imageBoundsFor(image); }
   function rectToQuad(r){return [{x:r.x,y:r.y},{x:r.x+r.w,y:r.y},{x:r.x+r.w,y:r.y+r.h},{x:r.x,y:r.y+r.h}];}
   function quadBounds(q){const xs=q.map(p=>p.x),ys=q.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y};}
+
   function setCropModeUI(mode){
     cropMode=mode;
     $('nocropMode').classList.toggle('active',mode==='nocrop');
@@ -604,22 +893,27 @@ const db = getFirestore(app);
     $('rectangleMode').classList.toggle('active',mode==='rectangle');
     preview.style.cursor = mode==='nocrop' ? 'default' : 'crosshair';
     if(mode==='nocrop'){
-      $('cropStatus').textContent='Full image selected • No cropping will be applied';
+      $('cropStatus').textContent='Full image selected • No cropping applied';
     }else if(mode==='perspective'){
-      $('cropStatus').textContent='Drag corners 1–4 onto the paper corners';
+      $('cropStatus').textContent='Drag corners 1–4 onto the card/paper corners';
     }else{
       $('cropStatus').textContent='Drag rectangle handles to crop';
     }
+    saveActiveIdCropState();
     paint();
+    scheduleOutputPreview();
   }
-  function initializeCrop(){
+
+  function initializeCrop(defaultMode='nocrop'){
     const b=imageBounds();if(!b)return;
     const mx=Math.min(34,b.w*.055),my=Math.min(34,b.h*.055);
     cropRect={x:b.x+mx,y:b.y+my,w:Math.max(30,b.w-2*mx),h:Math.max(30,b.h-2*my)};
     cropQuad=rectToQuad(cropRect);
-    setCropModeUI('nocrop'); // Default to Full Image (Do Not Crop) so users can print immediately or opt into cropping
+    setCropModeUI(defaultMode);
   }
+
   function pathForQuad(q){ctx.beginPath();ctx.moveTo(q[0].x,q[0].y);for(let i=1;i<q.length;i++)ctx.lineTo(q[i].x,q[i].y);ctx.closePath();}
+
   function paint(){
     ctx.fillStyle='#0b1220';ctx.fillRect(0,0,preview.width,preview.height);
     if(!image)return;
@@ -641,6 +935,7 @@ const db = getFirestore(app);
       [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#078e6e';ctx.stroke();});
     }
   }
+
   function canvasPoint(e){const rect=preview.getBoundingClientRect();return{x:(e.clientX-rect.left)*preview.width/rect.width,y:(e.clientY-rect.top)*preview.height/rect.height};}
   function insideBounds(p,b){return p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h;}
   function cropWithinBounds(r,b){const min=32;let w=clamp(r.w,min,b.w),h=clamp(r.h,min,b.h);let x=clamp(r.x,b.x,b.x+b.w-w),y=clamp(r.y,b.y,b.y+b.h-h);return{x,y,w,h};}
@@ -688,14 +983,31 @@ const db = getFirestore(app);
     }
     paint();
   });
-  function stopCropDrag(){if(cropDrag){cropDrag=null;paint();}}
+  function stopCropDrag(){
+    if(cropDrag){
+      cropDrag=null;
+      saveActiveIdCropState();
+      paint();
+      scheduleOutputPreview();
+    }
+  }
   preview.addEventListener('pointerup',stopCropDrag);preview.addEventListener('pointercancel',stopCropDrag);
+
   $('nocropMode').addEventListener('click',()=>setCropModeUI('nocrop'));
   $('perspectiveMode').addEventListener('click',()=>{if(cropRect)cropQuad=rectToQuad(cropRect);setCropModeUI('perspective');});
   $('rectangleMode').addEventListener('click',()=>{if(cropQuad)cropRect=quadBounds(cropQuad);setCropModeUI('rectangle');});
-  $('resetCrop').addEventListener('click',()=>{initializeCrop();});
-  document.querySelectorAll('[data-orient]').forEach(btn=>btn.addEventListener('click',()=>{orientation=btn.dataset.orient;document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('active',x===btn));}));
-  document.querySelectorAll('[data-scan]').forEach(btn=>btn.addEventListener('click',()=>{scanMode=btn.dataset.scan;document.querySelectorAll('[data-scan]').forEach(x=>x.classList.toggle('active',x===btn));}));
+  $('resetCrop').addEventListener('click',()=>{initializeCrop(appMode==='idcard'?'perspective':'nocrop');});
+
+  document.querySelectorAll('[data-orient]').forEach(btn=>btn.addEventListener('click',()=>{
+    orientation=btn.dataset.orient;
+    document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('active',x===btn));
+    scheduleOutputPreview();
+  }));
+  document.querySelectorAll('[data-scan]').forEach(btn=>btn.addEventListener('click',()=>{
+    scanMode=btn.dataset.scan;
+    document.querySelectorAll('[data-scan]').forEach(x=>x.classList.toggle('active',x===btn));
+    scheduleOutputPreview();
+  }));
 
   function solveHomography(dst,src){
     const A=[],B=[];
@@ -703,105 +1015,297 @@ const db = getFirestore(app);
     for(let col=0;col<8;col++){let pivot=col;for(let r=col+1;r<8;r++)if(Math.abs(A[r][col])>Math.abs(A[pivot][col]))pivot=r;if(Math.abs(A[pivot][col])<1e-10)throw new Error('Crop corners overlap.');[A[col],A[pivot]]=[A[pivot],A[col]];[B[col],B[pivot]]=[B[pivot],B[col]];const div=A[col][col];for(let c=col;c<8;c++)A[col][c]/=div;B[col]/=div;for(let r=0;r<8;r++){if(r===col)continue;const factor=A[r][col];for(let c=col;c<8;c++)A[r][c]-=factor*A[col][c];B[r]-=factor*B[col];}}
     return B;
   }
-  function warpPerspectiveToA4(out,dx,dy,dw,dh,sourceCorners){
-    const srcCanvas=document.createElement('canvas');srcCanvas.width=image.naturalWidth;srcCanvas.height=image.naturalHeight;const sc=srcCanvas.getContext('2d',{willReadFrequently:true});sc.drawImage(image,0,0);const srcData=sc.getImageData(0,0,srcCanvas.width,srcCanvas.height).data;
-    const dst=[{x:dx,y:dy},{x:dx+dw,y:dy},{x:dx+dw,y:dy+dh},{x:dx,y:dy+dh}],h=solveHomography(dst,sourceCorners),[a,b,c,d,e,f,g,k]=h;
-    const oc=out.getContext('2d',{alpha:false}),result=oc.createImageData(out.width,out.height),od=result.data;for(let i=0;i<od.length;i+=4){od[i]=od[i+1]=od[i+2]=255;od[i+3]=255;}
-    const sw=srcCanvas.width,sh=srcCanvas.height;
-    for(let y=Math.max(0,Math.floor(dy));y<Math.min(out.height,Math.ceil(dy+dh));y++){
-      for(let x=Math.max(0,Math.floor(dx));x<Math.min(out.width,Math.ceil(dx+dw));x++){
-        const den=g*x+k*y+1;if(Math.abs(den)<1e-9)continue;const sx=clamp((a*x+b*y+c)/den,0,sw-1.001),sy=clamp((d*x+e*y+f)/den,0,sh-1.001),x0=Math.floor(sx),y0=Math.floor(sy),x1=Math.min(sw-1,x0+1),y1=Math.min(sh-1,y0+1),fx=sx-x0,fy=sy-y0;
-        const i00=(y0*sw+x0)*4,i10=(y0*sw+x1)*4,i01=(y1*sw+x0)*4,i11=(y1*sw+x1)*4,oi=(y*out.width+x)*4;
-        for(let ch=0;ch<3;ch++){const top=srcData[i00+ch]*(1-fx)+srcData[i10+ch]*fx,bot=srcData[i01+ch]*(1-fx)+srcData[i11+ch]*fx;od[oi+ch]=Math.round(top*(1-fy)+bot*fy);}od[oi+3]=255;
+
+  function warpPerspectiveRegion(srcImg, targetCtx, dx, dy, dw, dh, sourceCorners){
+    const srcCanvas=document.createElement('canvas');
+    srcCanvas.width=srcImg.naturalWidth; srcCanvas.height=srcImg.naturalHeight;
+    const sc=srcCanvas.getContext('2d',{willReadFrequently:true});
+    sc.drawImage(srcImg,0,0);
+    const srcData=sc.getImageData(0,0,srcCanvas.width,srcCanvas.height).data;
+    const dst=[{x:dx,y:dy},{x:dx+dw,y:dy},{x:dx+dw,y:dy+dh},{x:dx,y:dy+dh}];
+    const [a,b,c,d,e,f,g,k]=solveHomography(dst,sourceCorners);
+    const result=targetCtx.getImageData(dx,dy,dw,dh), od=result.data;
+    const sw=srcCanvas.width, sh=srcCanvas.height;
+
+    for(let ly=0; ly<dh; ly++){
+      const y = dy + ly;
+      for(let lx=0; lx<dw; lx++){
+        const x = dx + lx;
+        const den=g*x+k*y+1; if(Math.abs(den)<1e-9)continue;
+        const sx=clamp((a*x+b*y+c)/den,0,sw-1.001), sy=clamp((d*x+e*y+f)/den,0,sh-1.001);
+        const x0=Math.floor(sx), y0=Math.floor(sy), x1=Math.min(sw-1,x0+1), y1=Math.min(sh-1,y0+1);
+        const fx=sx-x0, fy=sy-y0;
+        const i00=(y0*sw+x0)*4, i10=(y0*sw+x1)*4, i01=(y1*sw+x0)*4, i11=(y1*sw+x1)*4, oi=(ly*dw+lx)*4;
+        for(let ch=0;ch<3;ch++){
+          const top=srcData[i00+ch]*(1-fx)+srcData[i10+ch]*fx;
+          const bot=srcData[i01+ch]*(1-fx)+srcData[i11+ch]*fx;
+          od[oi+ch]=Math.round(top*(1-fy)+bot*fy);
+        }
+        od[oi+3]=255;
       }
     }
-    oc.putImageData(result,0,0);
+    targetCtx.putImageData(result,dx,dy);
   }
-  async function processedImageBlob(){
-    const b=imageBounds(),out=document.createElement('canvas');
-    out.width=orientation==='portrait'?1654:2339;
-    out.height=orientation==='portrait'?2339:1654;
-    const dc=out.getContext('2d',{alpha:false});
-    dc.fillStyle='#fff';dc.fillRect(0,0,out.width,out.height);
-    const margin=.035,maxW=out.width*(1-margin*2),maxH=out.height*(1-margin*2);
-    let dx,dy,dw,dh;
 
-    if(cropMode==='nocrop'){
-      // Full uncropped image fitted onto A4 with clean margins
-      const fit=Math.min(maxW/image.naturalWidth,maxH/image.naturalHeight);
-      dw=Math.max(1,Math.round(image.naturalWidth*fit));
-      dh=Math.max(1,Math.round(image.naturalHeight*fit));
-      dx=Math.round((out.width-dw)/2);
-      dy=Math.round((out.height-dh)/2);
-      dc.imageSmoothingEnabled=true;dc.imageSmoothingQuality='high';
-      dc.drawImage(image,0,0,image.naturalWidth,image.naturalHeight,dx,dy,dw,dh);
-    }else if(cropMode==='perspective'){
-      const sourceCorners=cropQuad.map(p=>({x:clamp((p.x-b.x)/b.scale,0,image.naturalWidth-1),y:clamp((p.y-b.y)/b.scale,0,image.naturalHeight-1)}));
-      dx=Math.round(out.width*margin);dy=Math.round(out.height*margin);dw=Math.round(maxW);dh=Math.round(maxH);
-      warpPerspectiveToA4(out,dx,dy,dw,dh,sourceCorners);
-    }else{
-      const sx=clamp((cropRect.x-b.x)/b.scale,0,image.naturalWidth),sy=clamp((cropRect.y-b.y)/b.scale,0,image.naturalHeight),sw=clamp(cropRect.w/b.scale,1,image.naturalWidth-sx),sh=clamp(cropRect.h/b.scale,1,image.naturalHeight-sy);
-      const fit=Math.min(maxW/sw,maxH/sh);dw=Math.max(1,Math.round(sw*fit));dh=Math.max(1,Math.round(sh*fit));dx=Math.round((out.width-dw)/2);dy=Math.round((out.height-dh)/2);dc.drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh);
+  function applyScanFilter(targetCtx, dx, dy, dw, dh) {
+    if (scanMode === 'color' || dw <= 0 || dh <= 0) return;
+    const pixels = targetCtx.getImageData(dx, dy, dw, dh), data = pixels.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      let value;
+      if (scanMode === 'bw') value = lum >= 178 ? 255 : 0;
+      else value = lum > 224 ? 255 : clamp((lum - 128) * 1.42 + 128, 0, 255);
+      data[i] = data[i + 1] = data[i + 2] = value;
+    }
+    targetCtx.putImageData(pixels, dx, dy);
+  }
+
+  /**
+   * Builds the exact A4 output canvas (200 DPI: 1654 x 2339 px)
+   * - Normal Mode: Full image, perspective crop, or rectangle crop fitted on A4
+   * - ID Card Mode: Top-center aligned, each card 8.5 cm (669 px) × 5.5 cm (433 px) with center gap (48 px)
+   */
+  function buildFinalA4Canvas() {
+    const out = document.createElement('canvas');
+    const isPortrait = appMode === 'idcard' ? true : (orientation === 'portrait');
+    out.width = isPortrait ? 1654 : 2339;
+    out.height = isPortrait ? 2339 : 1654;
+    const dc = out.getContext('2d', {alpha: false});
+    dc.fillStyle = '#ffffff';
+    dc.fillRect(0, 0, out.width, out.height);
+
+    if (appMode === 'normal') {
+      if (!image) return null;
+      const b = imageBounds();
+      const margin = 0.035, maxW = out.width * (1 - margin * 2), maxH = out.height * (1 - margin * 2);
+      let dx, dy, dw, dh;
+
+      if (cropMode === 'nocrop') {
+        const fit = Math.min(maxW / image.naturalWidth, maxH / image.naturalHeight);
+        dw = Math.max(1, Math.round(image.naturalWidth * fit));
+        dh = Math.max(1, Math.round(image.naturalHeight * fit));
+        dx = Math.round((out.width - dw) / 2);
+        dy = Math.round((out.height - dh) / 2);
+        dc.imageSmoothingEnabled = true; dc.imageSmoothingQuality = 'high';
+        dc.drawImage(image, 0, 0, image.naturalWidth, image.naturalHeight, dx, dy, dw, dh);
+      } else if (cropMode === 'perspective') {
+        const sourceCorners = cropQuad.map(p => ({
+          x: clamp((p.x - b.x) / b.scale, 0, image.naturalWidth - 1),
+          y: clamp((p.y - b.y) / b.scale, 0, image.naturalHeight - 1)
+        }));
+        dx = Math.round(out.width * margin); dy = Math.round(out.height * margin);
+        dw = Math.round(maxW); dh = Math.round(maxH);
+        warpPerspectiveRegion(image, dc, dx, dy, dw, dh, sourceCorners);
+      } else {
+        const sx = clamp((cropRect.x - b.x) / b.scale, 0, image.naturalWidth);
+        const sy = clamp((cropRect.y - b.y) / b.scale, 0, image.naturalHeight);
+        const sw = clamp(cropRect.w / b.scale, 1, image.naturalWidth - sx);
+        const sh = clamp(cropRect.h / b.scale, 1, image.naturalHeight - sy);
+        const fit = Math.min(maxW / sw, maxH / sh);
+        dw = Math.max(1, Math.round(sw * fit)); dh = Math.max(1, Math.round(sh * fit));
+        dx = Math.round((out.width - dw) / 2); dy = Math.round((out.height - dh) / 2);
+        dc.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+      applyScanFilter(dc, dx, dy, dw, dh);
+      return out;
     }
 
-    if(scanMode!=='color'){
-      const pixels=dc.getImageData(dx,dy,dw,dh),data=pixels.data;
-      for(let i=0;i<data.length;i+=4){const lum=.299*data[i]+.587*data[i+1]+.114*data[i+2];let value;if(scanMode==='bw')value=lum>=178?255:0;else value=lum>224?255:clamp((lum-128)*1.42+128,0,255);data[i]=data[i+1]=data[i+2]=value;}
-      dc.putImageData(pixels,dx,dy);
-    }
-    return await new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(new Error('Image processing failed.')),'image/jpeg',.94));
+    // ID CARD MODE: A4 at 200 DPI (1654 x 2339 px)
+    // 1 cm = 78.74 px -> 8.5 cm = 669 px width, 5.5 cm = 433 px height
+    const CARD_W = 669;
+    const CARD_H = 433;
+    const CENTER_GAP = 48; // ~0.6 cm center gap between Front & Back
+    const TOP_MARGIN = 110; // ~1.4 cm top margin
+    const totalRowW = CARD_W * 2 + CENTER_GAP;
+    const leftX = Math.round((out.width - totalRowW) / 2);
+    const rightX = leftX + CARD_W + CENTER_GAP;
+
+    const renderCardSlot = (slot, targetX, targetY) => {
+      if (!slot.image) {
+        // Dashed placeholder on preview if second side not uploaded yet
+        dc.save();
+        dc.strokeStyle = '#cbd5e1';
+        dc.lineWidth = 3;
+        dc.setLineDash([12, 8]);
+        dc.strokeRect(targetX, targetY, CARD_W, CARD_H);
+        dc.fillStyle = '#94a3b8';
+        dc.font = 'bold 24px system-ui';
+        dc.textAlign = 'center';
+        dc.fillText(slot === idSides.front ? 'FRONT (8.5×5.5 cm)' : 'BACK (8.5×5.5 cm)', targetX + CARD_W / 2, targetY + CARD_H / 2);
+        dc.restore();
+        return;
+      }
+      const b = imageBoundsFor(slot.image);
+      if (slot.cropMode === 'nocrop') {
+        dc.drawImage(slot.image, 0, 0, slot.image.naturalWidth, slot.image.naturalHeight, targetX, targetY, CARD_W, CARD_H);
+      } else if (slot.cropMode === 'perspective' && slot.cropQuad) {
+        const sourceCorners = slot.cropQuad.map(p => ({
+          x: clamp((p.x - b.x) / b.scale, 0, slot.image.naturalWidth - 1),
+          y: clamp((p.y - b.y) / b.scale, 0, slot.image.naturalHeight - 1)
+        }));
+        warpPerspectiveRegion(slot.image, dc, targetX, targetY, CARD_W, CARD_H, sourceCorners);
+      } else if (slot.cropRect) {
+        const sx = clamp((slot.cropRect.x - b.x) / b.scale, 0, slot.image.naturalWidth);
+        const sy = clamp((slot.cropRect.y - b.y) / b.scale, 0, slot.image.naturalHeight);
+        const sw = clamp(slot.cropRect.w / b.scale, 1, slot.image.naturalWidth - sx);
+        const sh = clamp(slot.cropRect.h / b.scale, 1, slot.image.naturalHeight - sy);
+        dc.drawImage(slot.image, sx, sy, sw, sh, targetX, targetY, CARD_W, CARD_H);
+      }
+      applyScanFilter(dc, targetX, targetY, CARD_W, CARD_H);
+      // Thin cutting guide border around each ID card
+      dc.strokeStyle = '#94a3b8';
+      dc.lineWidth = 2;
+      dc.strokeRect(targetX, targetY, CARD_W, CARD_H);
+    };
+
+    renderCardSlot(idSides.front, leftX, TOP_MARGIN);
+    renderCardSlot(idSides.back, rightX, TOP_MARGIN);
+    return out;
   }
+
+  function scheduleOutputPreview() {
+    clearTimeout(outputRenderTimer);
+    outputRenderTimer = setTimeout(() => {
+      const rendered = buildFinalA4Canvas();
+      if (!rendered) return;
+      $('pdfNavControls').classList.remove('show');
+      outCanvas.width = Math.round(rendered.width * 0.5);
+      outCanvas.height = Math.round(rendered.height * 0.5);
+      outCtx.imageSmoothingEnabled = true;
+      outCtx.imageSmoothingQuality = 'high';
+      outCtx.drawImage(rendered, 0, 0, outCanvas.width, outCanvas.height);
+
+      const filterName = scanMode === 'bw' ? 'Black & White' : (scanMode === 'enhanced' ? 'Enhanced Scan' : 'Original Color');
+      $('outputPreviewTitle').textContent = appMode === 'idcard'
+        ? `ID Card A4 Layout Preview (${filterName})`
+        : `Final A4 Output Preview (${filterName})`;
+      $('outputPreviewSub').textContent = appMode === 'idcard'
+        ? 'Top-aligned on A4 • 8.5 cm × 5.5 cm each with center gap'
+        : 'Exact output that will be sent to the printer';
+      $('outputPreviewBox').classList.add('show');
+    }, 80);
+  }
+
+  async function finalOutputBlob() {
+    const rendered = buildFinalA4Canvas();
+    if (!rendered) throw new Error('Unable to generate print image.');
+    return await new Promise((resolve, reject) =>
+      rendered.toBlob(blob => blob ? resolve(blob) : reject(new Error('Image export failed.')), 'image/jpeg', 0.94)
+    );
+  }
+
+  // ============================================================================
+  // CAMERA CAPTURE (Supports Normal Photo & ID Card Front/Back)
+  // ============================================================================
 
   async function stopCamera(){
     if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
     $('cameraModal').classList.remove('show');
   }
-  async function openCamera(){
+  async function openCamera(target='normal'){
+    cameraTarget = target;
     clearError();
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('cameraInput').click();return;}
+    $('cameraTitle').textContent = target === 'front' ? 'Capture ID Card — FRONT'
+      : (target === 'back' ? 'Capture ID Card — BACK' : 'Capture document photo');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      if(target==='front') $('idFrontInput').click();
+      else if(target==='back') $('idBackInput').click();
+      else $('cameraInput').click();
+      return;
+    }
     try{
       cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
       $('cameraVideo').srcObject=cameraStream;$('cameraModal').classList.add('show');
       await $('cameraVideo').play().catch(()=>{});
-    }catch(e){await stopCamera();$('cameraInput').click();}
+    }catch(e){
+      await stopCamera();
+      if(target==='front') $('idFrontInput').click();
+      else if(target==='back') $('idBackInput').click();
+      else $('cameraInput').click();
+    }
   }
   $('cameraClose').onclick=stopCamera;$('cameraCancel').onclick=stopCamera;
   $('capturePhoto').onclick=()=>{
     const v=$('cameraVideo');if(!cameraStream||!v.videoWidth)return;
     const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
     c.getContext('2d').drawImage(v,0,0);
-    c.toBlob(async b=>{const f=new File([b],`scan-${Date.now()}.jpg`,{type:'image/jpeg'});await stopCamera();choose(f);},'image/jpeg',.96);
+    c.toBlob(async b=>{
+      const f=new File([b],`${cameraTarget}-${Date.now()}.jpg`,{type:'image/jpeg'});
+      await stopCamera();
+      if(cameraTarget==='front') chooseIdCardSide('front', f);
+      else if(cameraTarget==='back') chooseIdCardSide('back', f);
+      else chooseNormalFile(f);
+    },'image/jpeg',.96);
   };
-  $('cameraBtn').onclick=openCamera;
-  $('cameraInput').onchange=e=>choose(e.target.files[0]);
+  $('cameraBtn').onclick=()=>openCamera('normal');
+  $('idFrontCam').onclick=()=>openCamera('front');
+  $('idBackCam').onclick=()=>openCamera('back');
+  $('cameraInput').onchange=e=>chooseNormalFile(e.target.files[0]);
+
+  // ============================================================================
+  // SOUND & ORDER SUBMISSION
+  // ============================================================================
+
+  function unlockSuccessSound(){
+    try{
+      const AudioClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioClass)return;
+      if(!audioContext)audioContext=new AudioClass();
+      if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+    }catch(_e){}
+  }
+  function playSuccessSound(){
+    try{
+      if(!audioContext)return;
+      const t=audioContext.currentTime+.02;
+      [[660,0,.14],[830,.14,.14],[1047,.28,.25]].forEach(([hz,offset,duration])=>{
+        const tone=audioContext.createOscillator(),gain=audioContext.createGain();
+        tone.type='sine';tone.frequency.value=hz;
+        gain.gain.setValueAtTime(.001,t+offset);
+        gain.gain.exponentialRampToValueAtTime(.09,t+offset+.025);
+        gain.gain.exponentialRampToValueAtTime(.001,t+offset+duration);
+        tone.connect(gain);gain.connect(audioContext.destination);
+        tone.start(t+offset);tone.stop(t+offset+duration+.02);
+      });
+    }catch(_e){}
+  }
 
   $('pin').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);});
 
   $('submit').addEventListener('click',async()=>{
     unlockSuccessSound();clearError();
-    if(!file){err('Please choose an image or PDF first.');return;}
+    if(appMode === 'normal' && !file){err('Please choose an image or PDF first.');return;}
+    if(appMode === 'idcard' && (!idSides.front.image && !idSides.back.image)){err('Please upload at least the Front or Back of your ID card.');return;}
     if(!await loadConfig()) return;
+
     const c=numCopies();setCopies(c);
     if(config.pin_required && !/^\d{6}$/.test($('pin').value.trim())){
       err('Enter the 6-digit customer PIN shown on the shop PC.');$('pin').focus();return;
     }
-    const button=$('submit');button.disabled=true;button.textContent='Uploading document…';
+
+    const button=$('submit');button.disabled=true;button.textContent='Preparing & uploading…';
     try{
       const form=new FormData();
-      const isPdf=file.name.toLowerCase().endsWith('.pdf');
-      if(isPdf){form.append('document',file,file.name);}
-      else{
-        // If Do Not Crop + Original Color is selected, send original file directly or A4 fitted
-        if(cropMode==='nocrop' && scanMode==='color'){
+      if(appMode === 'idcard'){
+        saveActiveIdCropState();
+        const idBlob = await finalOutputBlob();
+        form.append('document', idBlob, `ID-Card-A4-${Date.now()}.jpg`);
+        form.append('orientation', 'portrait');
+      } else {
+        const isPdf=file.name.toLowerCase().endsWith('.pdf');
+        if(isPdf){
           form.append('document',file,file.name);
-        }else{
-          const finalImg=await processedImageBlob();
+        } else if(cropMode==='nocrop' && scanMode==='color'){
+          form.append('document',file,file.name);
+        } else {
+          const finalImg = await finalOutputBlob();
           form.append('document',finalImg,file.name.replace(/\.[^.]+$/,'')+'-A4.jpg');
         }
+        form.append('orientation',orientation);
       }
+
       form.append('copies',String(c));
       form.append('color_mode',colorMode);
-      form.append('orientation',orientation);
       form.append('duplex',duplexMode);
       if(config.pin_required)form.append('pin',$('pin').value.trim());
 
@@ -839,9 +1343,23 @@ const db = getFirestore(app);
   });
 
   $('again').addEventListener('click',async()=>{
-    file=null;image=null;documentPages=null;setCopies(1);$('pin').value='';
-    $('selected').classList.remove('show');$('cropZone').classList.remove('show');
-    $('success').classList.remove('show');$('formBody').classList.remove('hidden');$('intro').classList.remove('hidden');
+    file=null;image=null;pdfDocObj=null;documentPages=null;setCopies(1);$('pin').value='';
+    idSides.front = { file:null, image:null, cropMode:'perspective', cropRect:null, cropQuad:null };
+    idSides.back  = { file:null, image:null, cropMode:'perspective', cropRect:null, cropQuad:null };
+    $('idFrontSlot').classList.remove('has-file','editing');
+    $('idBackSlot').classList.remove('has-file','editing');
+    $('idFrontMeta').textContent='8.5 cm × 5.5 cm (Left)';
+    $('idBackMeta').textContent='8.5 cm × 5.5 cm (Right)';
+    $('idFrontEditBtn').classList.add('hidden');
+    $('idBackEditBtn').classList.add('hidden');
+
+    $('selected').classList.remove('show');
+    $('cropZone').classList.remove('show');
+    $('outputPreviewBox').classList.remove('show');
+    $('pdfNavControls').classList.remove('show');
+    $('success').classList.remove('show');
+    $('formBody').classList.remove('hidden');
+    $('intro').classList.remove('hidden');
     clearError();await loadConfig();window.scrollTo({top:0,behavior:'smooth'});
   });
 
