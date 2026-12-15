@@ -374,21 +374,21 @@ button:disabled{opacity:.52;cursor:not-allowed}
     </div>
   </div>
 
-  <!-- Shop Quick Contact & Payment Links -->
+  <!-- Shop Quick Contact & Payment Links (No WhatsApp number or UPI ID text displayed) -->
   <section class="service-links" id="serviceLinksSection">
     <h2 id="serviceHeading">Need help from this shop?</h2>
     <div class="service-grid">
       <a href="#" id="waBtn" class="service-btn btn-wa hidden" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.864-1.161.9-1.015.111-2.436-.453-3.83-1.847-1.393-1.392-1.956-2.813-1.846-3.829.036-.328.448-1 .901-1.16.233-.082.496-.024.664.15l.623.645c.168.174.195.426.06.626l-.323.477c-.135.2-.108.473.064.646l2.133 2.132c.173.172.446.2.646.064l.477-.323c.2-.135.451-.108.625.06l.645.624c.174.168.232.431.15.664z"/></svg>
-        <span id="waBtnText">WhatsApp Shop</span>
+        <span>Message on WhatsApp</span>
       </a>
       <a href="#" id="upiBtn" class="service-btn btn-upi hidden">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-        Pay via UPI
+        <span>Pay via UPI</span>
       </a>
       <a href="#" id="reviewBtn" class="service-btn btn-review hidden" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        Rate Us 5 Stars
+        <span>Rate Us 5 Stars</span>
       </a>
     </div>
     <div class="service-note" id="upiNote"></div>
@@ -500,21 +500,22 @@ button:disabled{opacity:.52;cursor:not-allowed}
         return false;
       }
 
+      // WhatsApp button (links to shop's WhatsApp without displaying number text)
       const rawWa = String(shopProfile.whatsapp_number || '').replace(/\D/g, '');
       if (rawWa) {
         const waNum = rawWa.length === 10 ? '91' + rawWa : rawWa;
         const msg = encodeURIComponent(`Hello ${name}, I am at your shop for printing.`);
         $('waBtn').href = `https://wa.me/${waNum}?text=${msg}`;
-        $('waBtnText').textContent = `WhatsApp (${rawWa.slice(-10)})`;
         $('waBtn').classList.remove('hidden');
       }
 
+      // UPI button & note (hides raw UPI ID; displays only payee name verification note)
       if (shopProfile.upi_enabled && shopProfile.upi_id) {
         const upiId = encodeURIComponent(shopProfile.upi_id.trim());
         const payee = encodeURIComponent(name);
         $('upiBtn').href = `upi://pay?pa=${upiId}&pn=${payee}&cu=INR`;
         $('upiBtn').classList.remove('hidden');
-        $('upiNote').textContent = `UPI ID: ${shopProfile.upi_id} • Verify payee name "${name}" before paying.`;
+        $('upiNote').textContent = `Verify payee name "${name}" before paying.`;
         $('successPayPrompt').textContent = 'Pay at counter or tap UPI below • మీ డబ్బులు కౌంటర్‌లో లేదా UPI ద్వారా చెల్లించండి';
       } else {
         $('upiBtn').classList.add('hidden');
@@ -550,7 +551,11 @@ button:disabled{opacity:.52;cursor:not-allowed}
       if(!response.ok)throw new Error('Unable to connect to print server.');
       config=await response.json();
       if (config.shop_name) {
-        $('shopBrandName').textContent = toTitleCase(config.shop_name);
+        const displayName = toTitleCase(config.shop_name);
+        $('shopBrandName').textContent = displayName;
+        if (shopProfile?.upi_enabled && shopProfile?.upi_id) {
+          $('upiNote').textContent = `Verify payee name "${displayName}" before paying.`;
+        }
       }
       const directPrint = config.direct_print === true;
       $('introPrintMode').textContent = directPrint
