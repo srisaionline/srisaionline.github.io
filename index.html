@@ -4,27 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101e39">
-<title>Sri Sai Online Services • Self-Service Print</title>
+<title>Self-Service Print • Powered by Sri Sai Print Service</title>
 <style>
 :root{--navy:#101e39;--navy2:#1b3158;--mint:#0ab68b;--mint-dark:#078e6e;--slate:#6b7890;--line:#e5eaf2;--bg:#f5f7fb;--ink:#17243c;--danger:#d7354c}
-*{box-sizing:border-box}html{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.52;cursor:not-allowed}.top{background:linear-gradient(125deg,#101c34 0%,#233f6b 100%);color:white;padding:22px 20px 86px}.top-inner{max-width:670px;margin:auto;display:flex;align-items:center;gap:13px}.brandmark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#ffffff1c;color:#63edc3;font-size:25px;flex:none}.eyebrow{font-size:10px;font-weight:850;letter-spacing:2.5px;color:#74dbc1}.brandname{font-size:21px;font-weight:800;letter-spacing:-.7px;line-height:1.25}.branddesc{font-size:12px;color:#c0d0ec;margin-top:3px}.container{width:min(100% - 30px,670px);margin:-64px auto 50px;position:relative}.surface{background:white;border:1px solid #e9eef6;border-radius:22px;box-shadow:0 18px 50px #1b315817;overflow:hidden}.intro{padding:25px 26px 21px;border-bottom:1px solid var(--line)}.intro h1{margin:2px 0 8px;font-size:25px;letter-spacing:-.7px}.intro p{margin:0;color:var(--slate);font-size:13px;line-height:1.55}.steps{display:flex;gap:7px;margin-top:22px}.step{height:5px;background:#e7edf4;border-radius:8px;flex:1}.step.active{background:var(--mint)}.formbody{padding:24px 26px 28px}.section{margin-bottom:27px}.section-title{display:flex;align-items:center;gap:11px;margin-bottom:12px}.num{background:#e7f8f3;color:#07856b;font-size:11px;font-weight:850;border-radius:9px;min-width:28px;height:28px;display:grid;place-items:center}.section-title h2{margin:0;font-size:15px;font-weight:780}.upload{border:2px dashed #becde0;background:#f9fbfe;border-radius:16px;padding:25px 18px;text-align:center;transition:.2s}.upload.dragging{border-color:var(--mint);background:#ebfff9}.upload-icon{margin:0 auto 10px;width:56px;height:56px;border-radius:16px;background:#eaf1fc;display:grid;place-items:center;font-size:27px}.upload strong{display:block;font-size:14px}.upload p{color:var(--slate);font-size:12px;line-height:1.5;margin:7px 0 17px}.choose-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}.smallbtn{border-radius:10px;border:1px solid #cdd7e6;background:white;color:#213f6f;padding:10px 15px;font-size:12px;font-weight:800}.smallbtn.camera{background:#edf8f5;border-color:#bfe7dc;color:#07836b}.selected{display:none;background:#f1f8ff;border:1px solid #d9e7fa;border-radius:12px;align-items:center;gap:10px;padding:13px;margin-top:12px}.selected.show{display:flex}.fileicon{width:35px;height:35px;display:grid;place-items:center;background:white;border-radius:9px;font-size:17px;flex:none}.filetext{flex:1;min-width:0}.filename{font-size:13px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filemeta{font-size:11px;color:var(--slate);margin-top:3px}.replace{border:0;background:none;color:#245aa2;font-size:12px;font-weight:750}.crop-zone{display:none;margin:16px 0 0;padding:17px 12px 14px;border-radius:16px;background:#17243c;color:white}.crop-zone.show{display:block}.crop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 4px 12px;font-size:12px;font-weight:800}.hint{color:#d8e7fd;font-size:11px;font-weight:400;margin-top:4px}.orientation{background:#ffffff1d;display:flex;padding:3px;border-radius:9px}.orientation button{border:none;background:transparent;color:#cad8eb;padding:8px 9px;border-radius:7px;font-size:11px;font-weight:750}.orientation button.active{background:white;color:#17243c}.stage-wrap{display:flex;align-items:center;justify-content:center;min-height:190px}.stage{width:min(100%,360px);position:relative;background:#0b1220;border:2px solid white;box-shadow:0 6px 24px #0005;border-radius:3px;overflow:hidden;touch-action:none;cursor:grab;line-height:0}.stage:active{cursor:grabbing}.stage canvas{display:block;width:100%;height:auto;touch-action:none}.guides{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right, transparent 33.2%,#ffffff50 33.3%,transparent 33.5%,transparent 66.5%,#ffffff50 66.6%,transparent 66.8%),linear-gradient(to bottom, transparent 33.2%,#ffffff50 33.3%,transparent 33.5%,transparent 66.5%,#ffffff50 66.6%,transparent 66.8%)}.crop-help{text-align:center;color:#c4d6ec;font-size:11px;margin:12px 5px}.zoomrow{display:flex;align-items:center;gap:13px;margin:0 auto;max-width:330px;font-size:12px}.zoomrow input{width:100%;accent-color:#43ddac}.pricebox{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fafbfd;padding:14px 16px;border-radius:13px;gap:15px}.pricebox.copies-only .muted{font-weight:750;color:#425674}.muted{font-size:12px;color:var(--slate)}.bigcost{font-size:19px;font-weight:850;color:var(--navy);margin-top:3px}.counter{display:flex;align-items:center;gap:0;border:1px solid #d7e0ec;border-radius:11px;overflow:hidden;background:white}.counter button{border:0;background:#f4f7fb;width:40px;height:42px;font-size:19px;color:var(--navy)}.counter input{border:0;outline:none;text-align:center;width:50px;height:42px;font-weight:800;appearance:textfield;-moz-appearance:textfield}.counter input::-webkit-inner-spin-button{-webkit-appearance:none}.detail{margin:10px 2px 0;font-size:12px;color:var(--slate);line-height:1.6}.pinbox{display:none}.pinbox.show{display:block}.pinbox label{display:block;margin-bottom:8px;font-size:13px;font-weight:780}.pinbox input{width:100%;height:52px;border:1px solid #cad7e6;background:#f9fbfe;border-radius:12px;padding:0 15px;outline:0;font-size:21px;font-weight:800;letter-spacing:7px}.pinbox input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #0ab68b20}.submit{width:100%;height:55px;border:0;border-radius:13px;background:linear-gradient(95deg,#0ba980,#10c79a);color:white;font-size:15px;font-weight:850;box-shadow:0 6px 18px #0ab68b31}.submit:active{transform:translateY(1px)}.notebox{display:flex;gap:9px;align-items:flex-start;color:#718099;font-size:11px;line-height:1.5;margin:13px 3px 0}.error{display:none;border:1px solid #ffd2d7;background:#fff1f2;color:#b72c45;padding:12px 14px;border-radius:11px;font-size:12px;margin-bottom:14px;line-height:1.5}.error.show{display:block}.footer{text-align:center;margin:20px auto 0;color:#8692a5;font-size:11px}.success{display:none;padding:30px 25px 35px;text-align:center}.success.show{display:block}.success-icon{width:82px;height:82px;display:grid;place-items:center;margin:4px auto 18px;font-size:36px;border-radius:50%;background:#dffaf1;color:#079976}.success h2{font-size:24px;margin:0 0 9px}.success p{color:var(--slate);font-size:13px;line-height:1.7;margin:0 0 17px}.order-id{border:1px dashed #adc8d2;background:#f7fcfc;border-radius:14px;padding:13px;margin:18px auto}.order-id small{color:#778b9b;font-size:11px;font-weight:800;letter-spacing:1.2px}.order-id strong{display:block;font-size:21px;margin-top:5px;word-break:break-word}.pay{font-weight:850;color:#126a53;font-size:14px;background:#e7f8f1;padding:14px;border-radius:12px;margin:16px 0}.again{background:white;border:1px solid #bfcce0;color:#233c61;font-weight:800;border-radius:12px;padding:13px 24px}.hidden{display:none!important}@media(max-width:520px){.top{padding-top:19px}.brandname{font-size:18px}.container{width:calc(100% - 20px)}.intro{padding:22px 20px 20px}.intro h1{font-size:23px}.formbody{padding:21px 17px 25px}.crop-head{align-items:flex-start}.stage{width:min(100%,300px)}.order-id strong{font-size:18px}}
-/* PIN gate: one obvious field at the top of the customer form. Hidden if disabled. */
-.pinbox{display:none;background:linear-gradient(130deg,#eefbf7,#f7fbff);border:1px solid #bce6d9;border-radius:16px;padding:18px 18px 17px;margin-bottom:24px}
-.pinbox.show{display:block}
-.pin-gate-head{display:flex;gap:12px;align-items:center;margin-bottom:15px}
-.pin-icon{background:#dbf7eb;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;flex:none;font-size:19px}
-.pin-gate-head strong{display:block;font-size:15px;color:#0b4e43;line-height:1.4}
-.pin-gate-head span:not(.pin-icon){display:block;color:#507267;font-size:12px;line-height:1.5;margin-top:3px}
-.pinbox label{display:block;font-size:12px;font-weight:800;color:#174d41;margin-bottom:7px}
-.pinbox input{background:#fff;border:1.5px solid #8fc8b4;letter-spacing:2px;font-size:19px;font-weight:750;height:56px}
-.pinbox input::placeholder{color:#9aa8b1;font-size:15px;font-weight:500;letter-spacing:0}
-.pinbox .detail{font-size:11px;margin-top:10px;color:#54776e}
-/* Customer sees only the final price, never the shop's rate table or charge breakdown. */
-.success-icon{animation:pop-in .42s ease-out both;box-shadow:0 0 0 9px #dffaf155}
-@keyframes pop-in{from{transform:scale(.55);opacity:.2}to{transform:scale(1);opacity:1}}
-.amountpanel .line.total{border-top:0;margin-top:0;padding-top:7px}
-
-/* Document scanner: edge/corner crop handles, mobile camera capture and scan filters. */
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.52;cursor:not-allowed}
+.top{background:linear-gradient(125deg,#101c34 0%,#233f6b 100%);color:white;padding:22px 20px 86px}
+.top-inner{max-width:670px;margin:auto;display:flex;align-items:center;gap:13px}
+.brandmark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#ffffff1c;color:#63edc3;font-size:25px;flex:none}
+.eyebrow{font-size:10px;font-weight:850;letter-spacing:2.5px;color:#74dbc1}
+.brandname{font-size:21px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
+.branddesc{font-size:12px;color:#c0d0ec;margin-top:3px}
+.container{width:min(100% - 30px,670px);margin:-64px auto 50px;position:relative}
+.surface{background:white;border:1px solid #e9eef6;border-radius:22px;box-shadow:0 18px 50px #1b315817;overflow:hidden}
+.intro{padding:25px 26px 21px;border-bottom:1px solid var(--line)}
+.intro h1{margin:2px 0 8px;font-size:25px;letter-spacing:-.7px}
+.intro p{margin:0;color:var(--slate);font-size:13px;line-height:1.55}
+.steps{display:flex;gap:7px;margin-top:22px}
+.step{height:5px;background:#e7edf4;border-radius:8px;flex:1}
+.step.active{background:var(--mint)}
+.formbody{padding:24px 26px 28px}
+.section{margin-bottom:27px}
+.section-title{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.num{background:#e7f8f3;color:#07856b;font-size:11px;font-weight:850;border-radius:9px;min-width:28px;height:28px;display:grid;place-items:center}
+.section-title h2{margin:0;font-size:15px;font-weight:780}
+.upload{border:2px dashed #becde0;background:#f9fbfe;border-radius:16px;padding:25px 18px;text-align:center;transition:.2s}
+.upload.dragging{border-color:var(--mint);background:#ebfff9}
+.upload-icon{margin:0 auto 10px;width:56px;height:56px;border-radius:16px;background:#eaf1fc;display:grid;place-items:center;font-size:27px}
+.upload strong{display:block;font-size:14px}
+.upload p{color:var(--slate);font-size:12px;line-height:1.5;margin:7px 0 17px}
+.choose-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.smallbtn{border-radius:10px;border:1px solid #cdd7e6;background:white;color:#213f6f;padding:10px 15px;font-size:12px;font-weight:800}
+.smallbtn.camera{background:#edf8f5;border-color:#bfe7dc;color:#07836b}
+.selected{display:none;background:#f1f8ff;border:1px solid #d9e7fa;border-radius:12px;align-items:center;gap:10px;padding:13px;margin-top:12px}
+.selected.show{display:flex}
+.fileicon{width:35px;height:35px;display:grid;place-items:center;background:white;border-radius:9px;font-size:17px;flex:none}
+.filetext{flex:1;min-width:0}
+.filename{font-size:13px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filemeta{font-size:11px;color:var(--slate);margin-top:3px}
+.replace{border:0;background:none;color:#245aa2;font-size:12px;font-weight:750}
+.crop-zone{display:none;margin:16px 0 0;padding:17px 12px 14px;border-radius:16px;background:#17243c;color:white}
+.crop-zone.show{display:block}
+.crop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 4px 12px;font-size:12px;font-weight:800}
+.hint{color:#d8e7fd;font-size:11px;font-weight:400;margin-top:4px}
+.orientation{background:#ffffff1d;display:flex;padding:3px;border-radius:9px}
+.orientation button{border:none;background:transparent;color:#cad8eb;padding:8px 9px;border-radius:7px;font-size:11px;font-weight:750}
+.orientation button.active{background:white;color:#17243c}
 .stage-wrap{display:flex;align-items:center;justify-content:center;min-height:0;padding:5px 0 9px}
 #preview{display:block;width:min(100%,720px);height:auto;aspect-ratio:3/2;background:#0b1220;border:1px solid #7185a5;border-radius:11px;touch-action:none;cursor:crosshair;box-shadow:0 8px 24px #0004}
 .crop-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:7px 2px 12px}
@@ -33,7 +57,68 @@
 .scan-style>span{font-size:11px;color:#c6d8ef;font-weight:800;margin-right:3px}
 .scan-style button{border:1px solid #ffffff38;background:#ffffff0d;color:#e6eefb;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:750}
 .scan-style button.active{background:#d8fff1;color:#075a49;border-color:#8de7c8}
-.crop-help{line-height:1.55}
+.crop-help{text-align:center;color:#c4d6ec;font-size:11px;margin:12px 5px;line-height:1.55}
+.crop-mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 2px 10px}
+.crop-mode-row .smallbtn{background:#ffffff12;color:#e7f1ff;border-color:#ffffff3b}
+.crop-mode-row .smallbtn.active{background:#d8fff1;color:#075a49;border-color:#8de7c8}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt-card{border:1px solid var(--line);background:#fafbfd;padding:12px;border-radius:12px}
+.opt-card label{display:block;font-size:11px;font-weight:800;color:var(--slate);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.seg-row{display:flex;gap:6px}
+.seg-btn{flex:1;padding:9px 8px;border:1px solid #cdd7e6;background:white;color:#213f6f;border-radius:9px;font-size:12px;font-weight:750;text-align:center}
+.seg-btn.active{background:#101e39;color:white;border-color:#101e39}
+.pricebox{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fafbfd;padding:14px 16px;border-radius:13px;gap:15px}
+.muted{font-size:12px;color:var(--slate)}
+.bigcost{font-size:25px;font-weight:850;color:var(--navy);margin-top:3px;font-variant-numeric:tabular-nums}
+.counter{display:flex;align-items:center;gap:0;border:1px solid #d7e0ec;border-radius:11px;overflow:hidden;background:white}
+.counter button{border:0;background:#f4f7fb;width:40px;height:42px;font-size:19px;color:var(--navy)}
+.counter input{border:0;outline:none;text-align:center;width:50px;height:42px;font-weight:800;appearance:textfield;-moz-appearance:textfield}
+.counter input::-webkit-inner-spin-button{-webkit-appearance:none}
+.detail{margin:10px 2px 0;font-size:12px;color:var(--slate);line-height:1.6}
+.pinbox{display:none;background:linear-gradient(130deg,#eefbf7,#f7fbff);border:1px solid #bce6d9;border-radius:16px;padding:18px 18px 17px;margin-bottom:24px}
+.pinbox.show{display:block}
+.pin-gate-head{display:flex;gap:12px;align-items:center;margin-bottom:15px}
+.pin-icon{background:#dbf7eb;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;flex:none;font-size:19px}
+.pin-gate-head strong{display:block;font-size:15px;color:#0b4e43;line-height:1.4}
+.pin-gate-head span:not(.pin-icon){display:block;color:#507267;font-size:12px;line-height:1.5;margin-top:3px}
+.pinbox label{display:block;font-size:12px;font-weight:800;color:#174d41;margin-bottom:7px}
+.pinbox input{width:100%;height:56px;border:1.5px solid #8fc8b4;background:#fff;border-radius:12px;padding:0 15px;outline:0;font-size:19px;font-weight:750;letter-spacing:2px}
+.pinbox input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #0ab68b20}
+.pinbox input::placeholder{color:#9aa8b1;font-size:15px;font-weight:500;letter-spacing:0}
+.pinbox .detail{font-size:11px;margin-top:10px;color:#54776e}
+.submit{width:100%;height:55px;border:0;border-radius:13px;background:linear-gradient(95deg,#0ba980,#10c79a);color:white;font-size:15px;font-weight:850;box-shadow:0 6px 18px #0ab68b31}
+.submit:active{transform:translateY(1px)}
+.notebox{display:flex;gap:9px;align-items:flex-start;color:#718099;font-size:11px;line-height:1.5;margin:13px 3px 0}
+.error{display:none;border:1px solid #ffd2d7;background:#fff1f2;color:#b72c45;padding:12px 14px;border-radius:11px;font-size:12px;margin-bottom:14px;line-height:1.5}
+.error.show{display:block}
+.footer{text-align:center;margin:22px auto 0;color:#6f7f96;font-size:12px;font-weight:700}
+.footer span{color:#078e6e}
+.success{display:none;padding:30px 25px 35px;text-align:center}
+.success.show{display:block}
+.success-icon{width:82px;height:82px;display:grid;place-items:center;margin:4px auto 18px;font-size:36px;border-radius:50%;background:#dffaf1;color:#079976;animation:pop-in .42s ease-out both;box-shadow:0 0 0 9px #dffaf155}
+@keyframes pop-in{from{transform:scale(.55);opacity:.2}to{transform:scale(1);opacity:1}}
+.success h2{font-size:24px;margin:0 0 9px}
+.success p{color:var(--slate);font-size:13px;line-height:1.7;margin:0 0 17px}
+.order-id{border:1px dashed #adc8d2;background:#f7fcfc;border-radius:14px;padding:13px;margin:18px auto}
+.order-id small{color:#778b9b;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.order-id strong{display:block;font-size:21px;margin-top:5px;word-break:break-word}
+.amountpanel{border-radius:16px;padding:19px;background:#14243e;color:white;margin:18px 0;text-align:left}
+.amountpanel .line{display:flex;justify-content:space-between;gap:15px;padding:7px 0;font-size:13px;color:#c5d4e8}
+.amountpanel .line.total b{font-size:27px;color:#64ebbf}
+.pay{font-weight:850;color:#126a53;font-size:14px;background:#e7f8f1;padding:14px;border-radius:12px;margin:16px 0}
+.again{background:white;border:1px solid #bfcce0;color:#233c61;font-weight:800;border-radius:12px;padding:13px 24px}
+.hidden{display:none!important}
+.service-links{max-width:670px;margin:18px auto 0;padding:0 2px}
+.service-links h2{font-size:15px;color:#203858;margin:0 0 10px;text-align:center}
+.service-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.service-btn{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 14px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 5px 14px #1b315812;border:1px solid transparent}
+.service-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.service-btn.btn-wa{background:#e7f8ee;color:#117344;border-color:#c6ebd3}
+.service-btn.btn-upi{background:#eaf1ff;color:#204e9b;border-color:#cfddfb}
+.service-btn.btn-review{background:#fff6df;color:#875b00;border-color:#f4e2ad}
+.service-note{text-align:center;font-size:11px;color:#77869b;margin:10px 0 0;line-height:1.5}
+.privacy-note{font-size:11px!important;line-height:1.55!important;color:#68778d!important;background:#f5f8fc;border:1px solid #e3eaf3;border-radius:10px;padding:10px 12px;margin:13px 0 17px!important;text-align:left}
+.privacy-note strong{color:#33445e}
 .camera-modal{display:none;position:fixed;inset:0;z-index:1000;background:#071326d9;padding:18px;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
 .camera-modal.show{display:flex}
 .camera-card{width:min(100%,560px);background:#fff;border-radius:18px;padding:16px;box-shadow:0 20px 70px #0006}
@@ -43,513 +128,356 @@
 .camera-caption{font-size:12px;line-height:1.5;color:#66758b;margin-top:5px}
 #cameraVideo{display:block;width:100%;max-height:62vh;min-height:200px;object-fit:contain;background:#09101d;border-radius:12px}
 .camera-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}
-@media(max-width:520px){.scan-style{gap:6px}.scan-style button{padding:8px 9px}.camera-modal{padding:10px}.camera-card{padding:12px}}
-
-
-.crop-mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 2px 10px}
-.crop-mode-row .smallbtn{background:#ffffff12;color:#e7f1ff;border-color:#ffffff3b}
-.crop-mode-row .smallbtn.active{background:#d8fff1;color:#075a49;border-color:#8de7c8}
-.service-links{max-width:670px;margin:18px auto 0;padding:0 2px}
-.service-links h2{font-size:15px;color:#203858;margin:0 0 10px;text-align:center}
-.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.service-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 10px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 5px 14px #1b315812;border:1px solid transparent}
-.service-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
-.service-btn.btn-wa{background:#e7f8ee;color:#117344;border-color:#c6ebd3}
-.service-btn.btn-upi{background:#eaf1ff;color:#204e9b;border-color:#cfddfb}
-.service-btn.btn-review{background:#fff6df;color:#875b00;border-color:#f4e2ad}
-.service-note{text-align:center;font-size:11px;color:#77869b;margin:10px 0 0;line-height:1.5}
-@media(max-width:520px){.service-grid{grid-template-columns:1fr}.service-btn{min-height:46px}.crop-mode-row .smallbtn{flex:1}}
-
-
-.privacy-note{font-size:11px!important;line-height:1.55!important;color:#68778d!important;background:#f5f8fc;border:1px solid #e3eaf3;border-radius:10px;padding:10px 12px;margin:13px 0 17px!important;text-align:left}
-.privacy-note strong{color:#33445e}
-
-
-/* Sri Sai professional visual refresh */
-:root{--navy:#10213d;--navy2:#1e3a66;--mint:#08a978;--mint-dark:#087c61;--slate:#64748b;--line:#e5ebf4;--bg:#f3f6fb;--ink:#17243c;--danger:#d7354c;--gold:#f5a623}
-html{background:var(--bg)}
-body{background:radial-gradient(circle at 8% 2%,rgba(35,115,213,.10),transparent 27rem),radial-gradient(circle at 94% 10%,rgba(11,190,142,.10),transparent 25rem),#f4f7fb;color:var(--ink)}
-.top{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1730 0%,#17345e 52%,#087c70 125%);padding:28px 20px 94px}
-.top:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff17;border-radius:50%;right:-105px;top:-175px;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff05}
-.top-inner{position:relative;z-index:1;max-width:720px}
-.brandmark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#ffffff2b,#ffffff0c);border:1px solid #ffffff2e;color:#8effd9;font-size:27px;box-shadow:0 10px 25px #0002}
-.eyebrow{font-size:10px;letter-spacing:2.8px;color:#9af4d9}.brandname{font-size:23px;letter-spacing:-.8px}.branddesc{font-size:12px;color:#d1def1}
-.container{width:min(100% - 28px,720px);margin:-66px auto 46px}
-.surface{border:1px solid #e5ebf4;border-radius:24px;box-shadow:0 22px 65px rgba(18,42,77,.13)}
-.intro{padding:27px 28px 22px;background:linear-gradient(180deg,#fff,#fbfdff)}.intro h1{font-size:27px;letter-spacing:-.9px;color:#142746}.intro p{font-size:13px;max-width:560px}
-.steps{margin-top:20px}.step{height:5px;background:#e9eef5}.step.active{background:linear-gradient(90deg,#0aa77c,#41d6aa)}
-.formbody{padding:25px 28px 30px}.section{margin-bottom:28px}.section-title{margin-bottom:14px}.num{background:linear-gradient(135deg,#e3f8f1,#e8f2ff);color:#08775d}.section-title h2{font-size:15px;color:#1c3152}
-.upload{background:linear-gradient(145deg,#f8fbff,#f3f9ff);border:2px dashed #b9cbe0;border-radius:18px;padding:28px 18px}.upload:hover{border-color:#68bfa7}
-.upload-icon{background:linear-gradient(145deg,#e3edff,#dff8f0);color:#1a568d}.smallbtn{border-radius:11px;padding:11px 16px;transition:transform .16s,box-shadow .16s}.smallbtn:hover{transform:translateY(-1px);box-shadow:0 5px 13px #193b6415}
-.smallbtn.camera{background:linear-gradient(135deg,#e1fbf2,#e7f5ff);border-color:#b7e8d7;color:#08775d}
-.selected{border-radius:14px}.crop-zone{border-radius:18px;box-shadow:0 12px 28px #0b19332a}
-.pricebox{border-radius:16px;background:linear-gradient(135deg,#f8fbff,#f4fbf8);border-color:#dce7f2}.bigcost{color:#087c61}.counter{border-radius:12px}.counter button{transition:background .15s}.counter button:hover{background:#e5f7f0}
-.submit{height:58px;border-radius:15px;background:linear-gradient(105deg,#087f67,#0ab987 58%,#16c99a);box-shadow:0 9px 23px #0aa77c35;letter-spacing:.1px}.submit:hover{filter:brightness(1.04);box-shadow:0 12px 27px #0aa77c45}
-.notebox{background:#f7f9fc;border:1px solid #e8edf4;border-radius:11px;padding:11px 12px}
-.success{padding:34px 28px 38px}.success h2{color:#153353}.success .order-id{max-width:420px}.again{border-radius:12px;transition:.16s}.again:hover{background:#f4f8ff;border-color:#8ea8ca}.footer{color:#8290a4;margin-top:22px}
-.service-links{max-width:720px;margin:20px auto 0;padding:18px 18px 16px;background:#ffffffd9;border:1px solid #e5ebf4;border-radius:20px;box-shadow:0 12px 35px #193b6410}
-.service-links h2{font-size:14px;color:#1c3152;margin-bottom:13px}.service-grid{gap:12px}
-.service-btn{min-height:62px;padding:13px 12px;border-radius:15px;color:#fff!important;font-size:12px;font-weight:850;box-shadow:0 8px 18px #152e501b;border:1px solid #ffffff30;transition:transform .18s,filter .18s,box-shadow .18s}
-.service-btn:hover{transform:translateY(-2px);filter:saturate(1.12);box-shadow:0 12px 23px #152e5026}.service-btn svg{width:21px;height:21px}
-.service-btn.btn-wa{background:linear-gradient(135deg,#13a85c,#22c875 62%,#38d68a);border-color:#12a95d}
-.service-btn.btn-upi{background:linear-gradient(135deg,#2149b8,#465fe1 55%,#7651d7);border-color:#354fc8}
-.service-btn.btn-review{background:linear-gradient(135deg,#d98508,#f2ad22 58%,#ffc34a);border-color:#df970e}
-.service-note{font-size:11px;color:#718096;margin-top:12px}
-.success-pay{border:0;border-radius:12px;padding:12px 15px;min-height:44px;color:#fff;font-size:12px;font-weight:900;white-space:nowrap;background:linear-gradient(110deg,#2349b7,#6555dc);box-shadow:0 7px 17px #3d55bd30}
-.success-pay:hover{filter:brightness(1.08)}
-.success-payment{margin:14px 0 12px;padding:15px;border:1px solid #cbdcf5;border-radius:16px;background:linear-gradient(120deg,#f1f6ff,#f1fbf7)}
-.success-payment .success-pay{display:block;width:100%;font-size:14px;min-height:50px}
-.success-payment small{display:block;margin-top:9px;color:#61738a;font-size:10px;line-height:1.5}
-.pay{background:#fff7e8;border:1px solid #f6dfae;color:#80500b}
-.pay-modal{display:none;position:fixed;inset:0;z-index:1200;padding:18px;background:#071326c9;backdrop-filter:blur(6px);align-items:center;justify-content:center}.pay-modal.show{display:flex}
-.pay-modal-card{width:min(100%,420px);position:relative;background:#fff;border-radius:22px;padding:25px 22px 22px;box-shadow:0 25px 80px #0005}
-.pay-modal-close{position:absolute;right:15px;top:15px;width:34px;height:34px;border:0;border-radius:10px;background:#eef2f8;color:#34445c;font-size:18px}
-.pay-modal-icon{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#2149b8,#7651d7);color:#fff;font-size:23px;font-weight:900;margin-bottom:14px}
-.pay-modal-eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#5369b6}.pay-modal-card h2{font-size:22px;letter-spacing:-.5px;color:#172b4a;margin:5px 0 7px}.pay-modal-card p{font-size:12px;line-height:1.55;color:#69788e;margin:0 0 17px}
-.pay-modal-card label{display:block;font-size:12px;font-weight:850;color:#243b5d;margin-bottom:7px}
-.amount-input-wrap{display:flex;align-items:center;gap:8px;padding:0 14px;border:1.5px solid #c9d6e9;border-radius:13px;background:#f8faff;height:54px}
-.amount-input-wrap span{font-size:20px;font-weight:850;color:#4e62b0}.amount-input-wrap input{width:100%;border:0;outline:0;background:transparent;height:100%;font-size:22px;font-weight:850;color:#182d4e}
-.quick-amounts{display:flex;gap:8px;margin:12px 0 17px;flex-wrap:wrap}.quick-amounts button{border:1px solid #d5def0;border-radius:10px;background:#f5f7ff;padding:8px 13px;color:#3855a6;font-size:11px;font-weight:850}.quick-amounts button:hover{background:#e9edff}
-.pay-confirm{width:100%;height:50px;border:0;border-radius:13px;color:#fff;font-weight:900;background:linear-gradient(110deg,#2349b7,#7651d7);box-shadow:0 8px 18px #4355bd30}
-.pay-modal-card .modal-footnote{font-size:10px;line-height:1.5;color:#7b8798;margin:12px 0 0}
-@media(max-width:600px){
- .top{padding:22px 16px 87px}.brandname{font-size:20px}.container{width:calc(100% - 18px)}
- .intro{padding:23px 20px 19px}.intro h1{font-size:24px}.formbody{padding:21px 17px 24px}
- .service-links{margin:15px 0 0;padding:15px 10px;border-radius:17px}.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- .service-btn{min-height:76px;padding:10px 5px;flex-direction:column;gap:6px;text-align:center;font-size:10px;line-height:1.25}.service-btn svg{width:23px;height:23px}
- .service-note{font-size:10px}.success{padding:28px 17px 30px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-
-/* Copies selector and live total amount panel */
-.pricebox.copies-only{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(130px,.9fr);
-  grid-template-rows:auto auto;
-  align-items:center;
-  column-gap:18px;
-  row-gap:7px;
-  padding:17px 19px;
-  background:linear-gradient(125deg,#f7fbff 0%,#effaf6 100%);
-  border:1px solid #d7e8e4;
-}
-.pricebox.copies-only .muted{
-  grid-column:1;
-  grid-row:1;
-  font-size:10px;
-  letter-spacing:1.15px;
-  font-weight:900;
-  color:#60718a;
-}
-.pricebox.copies-only .counter{
-  grid-column:1;
-  grid-row:2;
-  width:max-content;
-  max-width:100%;
-}
-.pricebox.copies-only .counter button{width:46px;height:48px;font-size:23px}
-.pricebox.copies-only .counter input{width:62px;height:48px;font-size:19px}
-.pricebox.copies-only .amount-label{
-  grid-column:2;
-  grid-row:1;
-  font-size:10px;
-  letter-spacing:1.05px;
-  font-weight:900;
-  color:#60718a;
-  text-align:right;
-}
-.pricebox.copies-only #liveAmount{
-  grid-column:2;
-  grid-row:2;
-  margin:0;
-  text-align:right;
-  font-size:clamp(25px,5vw,34px);
-  line-height:1.15;
-  font-weight:950;
-  letter-spacing:-1px;
-  color:#087c61;
-  overflow-wrap:anywhere;
-}
-@media(max-width:420px){
-  .pricebox.copies-only{column-gap:9px;padding:14px 12px}
-  .pricebox.copies-only .counter button{width:37px;height:44px}
-  .pricebox.copies-only .counter input{width:43px;height:44px}
-  .pricebox.copies-only #liveAmount{font-size:25px}
-  .pricebox.copies-only .muted,.pricebox.copies-only .amount-label{font-size:9px;letter-spacing:.65px}
-}
-
-
-/* Print options, full-size file preview, prominent counter payment and reset timer */
-.print-options{border:1px solid #dce7f2;border-radius:17px;background:linear-gradient(135deg,#f8fbff,#f3faf7);padding:17px;margin:0 0 25px}
-.option-title{font-size:13px;font-weight:900;color:#203858;margin:0 0 10px}
-.option-group{margin:0 0 15px}.option-group:last-child{margin-bottom:0}
-.option-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.option-choice{position:relative;display:flex;align-items:center;gap:9px;border:1.5px solid #d4deeb;border-radius:12px;background:#fff;padding:12px;color:#233b5c;font-size:13px;font-weight:800;cursor:pointer}
-.option-choice:has(input:checked){border-color:#0aa77c;background:#eafaf4;box-shadow:0 0 0 2px #0aa77c17}
-.option-choice input{accent-color:#079a70;width:17px;height:17px;flex:none}
-.option-sub{font-size:10px;color:#75849a;font-weight:500;margin-top:2px}
-.duplex-option{display:none}.duplex-option.enabled{display:block}
-.selected{align-items:center}.selected .filetext{min-width:0}.selected .replace{flex:none;border:1px solid #d4deeb;background:#fff;border-radius:9px;padding:9px 12px;color:#245aa2;font-size:11px;font-weight:850}
-#preview{display:block;width:min(100%,760px);height:auto;max-height:68vh;aspect-ratio:3/2;object-fit:contain;background:#0b1220;border:1px solid #7185a5;border-radius:11px;touch-action:none;cursor:crosshair;box-shadow:0 8px 24px #0004}
-#pdfInlinePreview{display:none;width:100%;height:min(72vh,850px);border:1px solid #7185a5;border-radius:11px;background:#fff}
-#pdfInlinePreview.show{display:block}.image-only-controls{display:block}.rotate-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 2px 12px}.rotate-row>span{font-size:11px;font-weight:900;color:#c6d8ef;margin-right:4px}
-.pay-counter-banner{display:block;width:100%;border:2px solid #e8b84e;border-radius:17px;padding:19px 15px;background:linear-gradient(115deg,#fff2cf,#ffe5a1);color:#754400;text-align:center;margin:17px 0 10px;box-shadow:0 9px 24px #b8791622}
-.pay-counter-banner strong{display:block;font-size:clamp(22px,5vw,30px);font-weight:1000;letter-spacing:.5px}.pay-counter-banner span{display:block;font-size:13px;font-weight:800;margin-top:4px}
-.return-countdown{font-size:12px;font-weight:800;color:#68778d;margin:13px 0 15px}.return-countdown b{color:#087c61;font-size:17px;font-variant-numeric:tabular-nums}
-@media(max-width:520px){.selected{flex-wrap:wrap}.selected .replace{margin-left:auto}.stage-wrap{padding:4px 0 8px}#preview{width:100%;max-height:62vh}.rotate-row .smallbtn{flex:1}.option-choice{padding:11px 9px;font-size:12px}}
-
-
-
-/* ============================================================
-   SRI SAI PROFESSIONAL CUSTOMER UI REFRESH
-   ============================================================ */
-:root{
-  --navy:#10213d;--navy2:#1d3c66;--mint:#08a77b;--mint-dark:#087e62;
-  --slate:#64748b;--line:#e2e8f0;--bg:#f2f5fa;--ink:#17263e;
-  --card-shadow:0 18px 48px rgba(16,33,61,.10)
-}
-html{background:linear-gradient(180deg,#eaf0f8 0,#f5f7fb 340px);color:var(--ink)}
-body{background:transparent;min-height:100vh}
-.top{padding:28px 22px 104px;background:radial-gradient(circle at 82% 10%,rgba(34,197,160,.22),transparent 28%),linear-gradient(120deg,#0d1b33 0%,#17365d 58%,#20547a 100%);position:relative;overflow:hidden}
-.top:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;right:-125px;bottom:-250px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
-.top-inner{max-width:980px;position:relative;z-index:1;gap:16px}
-.brandmark{width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#ffffff28,#ffffff0c);border:1px solid #ffffff24;color:#71f0c7;font-size:29px;box-shadow:0 10px 25px #07152a55}
-.eyebrow{font-size:10px;letter-spacing:2.2px;color:#8af0d2}
-.brandname{font-size:clamp(21px,3vw,27px);letter-spacing:-.8px}
-.branddesc{font-size:12px;color:#d0def0;letter-spacing:.1px}
-.container{width:min(100% - 32px,980px);margin:-76px auto 46px;z-index:2}
-.surface{border:1px solid #e4eaf2;border-radius:26px;box-shadow:var(--card-shadow);overflow:visible;background:#fff}
-.intro{padding:30px clamp(20px,4vw,38px) 25px;border-bottom:1px solid #e9eef5;border-radius:26px 26px 0 0;background:linear-gradient(115deg,#fff,#f9fbfe)}
-.intro h1{font-size:clamp(23px,3vw,30px);letter-spacing:-1px;color:#142844;margin:2px 0 9px}
-.intro p{font-size:14px;max-width:720px;color:#68788f}
-.steps{gap:9px;margin-top:24px}.step{height:6px;background:#e8edf4}.step.active{background:linear-gradient(90deg,#08a77b,#46d7ad)}
-.formbody{padding:clamp(20px,3.2vw,36px)}
-.section{margin-bottom:30px;padding:21px;border:1px solid #e8edf4;border-radius:19px;background:#fff;box-shadow:0 5px 18px #1b315808}
-.section-title{margin-bottom:16px;gap:12px}.num{min-width:32px;height:32px;border-radius:10px;background:#e7f8f2;color:#078363;font-size:12px}
-.section-title h2{font-size:16px;letter-spacing:-.2px;color:#1b2f4c}
-.upload{padding:30px 18px;border:2px dashed #b9c9dc;border-radius:17px;background:linear-gradient(145deg,#f9fbff,#f3f8fc)}
-.upload-icon{width:62px;height:62px;border-radius:19px;background:#e6effb;color:#244c7c;box-shadow:inset 0 0 0 1px #d6e4f5}
-.upload strong{font-size:15px;color:#1c3455}.upload p{font-size:12px;color:#718198}
-.smallbtn{border-radius:11px;border:1px solid #d1dce9;background:#fff;color:#24466f;padding:11px 16px;font-size:12px;font-weight:850;box-shadow:0 2px 5px #172b4608;transition:transform .15s,border-color .15s,box-shadow .15s}
-.smallbtn:hover{border-color:#8fb6c9;box-shadow:0 5px 14px #172b4612;transform:translateY(-1px)}
-.smallbtn.camera{background:#e9faf4;border-color:#b7e7d7;color:#087b5e}
-.selected{background:#f2f8ff;border-color:#d4e4f7;border-radius:14px;padding:14px}
-.crop-zone{background:linear-gradient(145deg,#10213a,#172f50);border:1px solid #2b4669;border-radius:20px;padding:clamp(14px,2vw,24px);box-shadow:0 18px 38px #0a1a3030;color:#fff}
-.crop-head{font-size:14px;line-height:1.4;margin:0 2px 16px}.hint{font-size:12px;color:#c6d8ec;line-height:1.5}
-.orientation{background:#ffffff18;border:1px solid #ffffff16}.orientation button{font-size:12px;padding:9px 12px}.orientation button.active{background:#fff;color:#18304e}
-/* Break the preview out of the form column: it uses almost the full device width. */
-.crop-zone{width:calc(100vw - 32px);max-width:1500px;margin-left:calc((100% - 100vw)/2 + 16px)}
-.stage-wrap{width:100%;min-height:0;padding:10px 0 14px;overflow:visible}
-#preview{display:block;width:min(100%,calc(78vh * 1.5));height:auto;max-height:none;aspect-ratio:3/2;object-fit:contain;margin:0 auto;background:#07111f;border:1px solid #607b9e;border-radius:12px;box-shadow:0 14px 35px #0006}
-#pdfInlinePreview{width:100%;height:82vh;min-height:520px;max-height:1000px;border:1px solid #617b9c;border-radius:12px;background:#fff;box-shadow:0 12px 30px #0004}
-.crop-actions{margin:8px 2px 13px}.crop-help{max-width:980px;margin:16px auto 5px;line-height:1.65;color:#cbd9ea;font-size:12px}
-.rotate-row{gap:10px;margin:6px 2px 14px}.rotate-row>span,.scan-style>span{font-size:10px;letter-spacing:1.1px;color:#a9c1dd}
-.crop-mode-row{display:flex;flex-wrap:wrap;gap:9px}
-.crop-zone .smallbtn{background:#fff;color:#1d3c61;border-color:#d2deeb}.crop-zone .smallbtn.active{background:#dff9ef;border-color:#6fd4b2;color:#086a51;box-shadow:0 0 0 2px #63d4af22}
-.crop-zone .rotate-row .smallbtn{background:#f4f8fc;color:#203f65}
-.scan-style{margin-top:15px;gap:9px}.scan-style button{font-size:11px;padding:9px 13px}
-.pricebox{border:1px solid #dfe8f1;background:linear-gradient(120deg,#f8fbff,#f4faf8);border-radius:15px;padding:17px}
-.submit{height:59px;border-radius:15px;background:linear-gradient(105deg,#078b6a,#12bd8f);font-size:16px;letter-spacing:.1px;box-shadow:0 9px 22px #08a77b35}
-.submit:hover{filter:brightness(1.04);box-shadow:0 12px 26px #08a77b40}
-.notebox{font-size:11px;color:#718198}
-.error{border-radius:13px;font-size:13px}
-.pinbox{border-color:#b9e5d7;background:linear-gradient(130deg,#edfbf5,#f7fbff)}
-.success{padding:clamp(28px,5vw,54px) clamp(18px,4vw,40px) 42px;border-radius:26px}
-.success-icon{width:88px;height:88px;font-size:40px;background:linear-gradient(145deg,#d8faed,#e9fff6);color:#078563}
-.success h2{font-size:clamp(24px,4vw,31px);letter-spacing:-.7px;color:#16304e}
-.success p{max-width:650px;margin-left:auto;margin-right:auto;font-size:14px}
-.order-id{max-width:430px;border:1px dashed #9dcbbb;background:#f4fcf8;border-radius:16px;padding:17px}
-.order-id strong{font-size:25px;color:#143b35}
-.success-pay{border-radius:13px!important;background:linear-gradient(100deg,#078b6a,#12bd8f)!important;box-shadow:0 7px 18px #08a77b30}
-.pay-counter-banner{max-width:430px;margin:18px auto 12px;border-radius:15px}
-.again{border-radius:13px;padding:14px 25px;border-color:#cbd8e7;box-shadow:0 3px 9px #1b31580d}
-.return-countdown{max-width:430px;margin:18px auto 16px;padding:13px 15px;background:#f4f8fc;border:1px solid #e2eaf3;border-radius:13px;text-align:left}
-.return-countdown-copy{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:#68788f}
-.return-countdown b{font-size:16px;color:#087c61;font-variant-numeric:tabular-nums}
-.return-progress-track{height:7px;background:#dfe8f0;border-radius:99px;overflow:hidden;margin-top:10px}
-.return-progress-track span{display:block;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,#0aa77c,#4dd7ac);transition:width .12s linear}
-.service-links{width:min(100% - 32px,980px);margin:0 auto 35px;padding:24px;border:1px solid #e5ebf3;border-radius:21px;background:#fff;box-shadow:0 10px 30px #1b31580b}
-.service-links h2{font-size:16px;color:#213b5d}
-@media(max-width:650px){
- .top{padding:22px 16px 94px}.brandmark{width:49px;height:49px;border-radius:15px}.brandname{font-size:20px}.branddesc{font-size:11px;line-height:1.45}
- .container{width:calc(100% - 20px);margin-top:-68px}.surface{border-radius:21px}.intro{padding:23px 19px 20px;border-radius:21px 21px 0 0}.formbody{padding:17px 13px 22px}
- .section{padding:16px 13px;margin-bottom:19px;border-radius:16px}.section-title h2{font-size:14px}.crop-zone{width:calc(100vw - 20px);margin-left:calc((100% - 100vw)/2 + 10px);padding:13px 10px;border-radius:16px}
- #preview{width:min(100%,calc(78vh * 1.5));border-radius:8px}.stage-wrap{padding:8px 0 10px}#pdfInlinePreview{height:76vh;min-height:380px}
- .crop-head{gap:12px}.orientation{width:100%;justify-content:center}.orientation button{flex:1}.crop-mode-row .smallbtn{flex:1 1 145px}.rotate-row .smallbtn{flex:1 1 130px}
- .service-links{width:calc(100% - 20px);padding:18px 14px}.success{padding:28px 16px 32px}
-}
-
-
-/* ============================================================
-   SRI SAI — SIGNATURE PREMIUM THEME (PLUM / VIOLET / AMBER)
-   New visual system: warm neutral canvas, rich plum header,
-   confident violet actions and restrained amber highlights.
-   ============================================================ */
-:root{
-  --navy:#25183f;
-  --navy2:#39265f;
-  --mint:#7653d6;
-  --mint-dark:#5738b2;
-  --slate:#6f6b7d;
-  --line:#e8e2f0;
-  --bg:#f6f3fa;
-  --ink:#29223a;
-  --danger:#c43e58;
-  --gold:#e7a43b;
-  --card-shadow:0 22px 58px rgba(43,27,73,.11);
-}
-html{background:#f6f3fa;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparent 29rem),radial-gradient(ellipse at 94% 13%,rgba(231,164,59,.10),transparent 25rem),#f6f3fa;color:var(--ink)}
-.top{padding:31px 22px 108px;background:radial-gradient(circle at 82% 18%,rgba(231,164,59,.20),transparent 22%),radial-gradient(circle at 15% 100%,rgba(125,91,206,.28),transparent 35%),linear-gradient(118deg,#211631 0%,#342052 54%,#4b3478 100%);}
-.top:after{width:390px;height:390px;right:-125px;top:-235px;bottom:auto;border-color:#ffffff20;box-shadow:0 0 0 34px #ffffff09,0 0 0 76px #ffffff06}
-.top:before{content:"";position:absolute;left:-110px;bottom:-220px;width:300px;height:300px;border:1px solid #ffffff14;border-radius:50%;box-shadow:0 0 0 30px #ffffff06,0 0 0 65px #ffffff04}
-.top-inner{max-width:980px;gap:17px}
-.brandmark{width:60px;height:60px;border-radius:19px;background:linear-gradient(145deg,#ffffff30,#ffffff0b);border:1px solid #ffffff38;color:#ffd27c;font-size:29px;box-shadow:0 12px 28px #100a1d70}
-.eyebrow{color:#f3c978;letter-spacing:2.7px;font-size:10px}
-.brandname{font-size:clamp(22px,3vw,29px);font-weight:850;letter-spacing:-.9px;color:#fff}
-.branddesc{font-size:12px;color:#e0d8ef;letter-spacing:.12px}
-.container{width:min(100% - 32px,980px);margin:-78px auto 45px}
-.surface{border:1px solid #e9e3f0;border-radius:27px;box-shadow:0 24px 70px rgba(43,27,73,.14);background:#fff}
-.intro{padding:31px clamp(21px,4vw,40px) 25px;background:linear-gradient(120deg,#fff 0%,#fcfaff 100%);border-bottom:1px solid #eee8f4}
-.intro h1{font-size:clamp(24px,3vw,31px);color:#2a1d43;letter-spacing:-1px}
-.intro p{color:#777184;font-size:13px;line-height:1.65}
-.steps{gap:9px;margin-top:23px}.step{height:6px;background:#eeeaf3;border-radius:20px}.step.active{background:linear-gradient(90deg,#6544bd,#a28ae8)}
-.formbody{padding:clamp(20px,3.2vw,36px)}
-.section{padding:22px;margin-bottom:23px;border:1px solid #eee9f3;border-radius:20px;background:linear-gradient(180deg,#fff,#fefeff);box-shadow:0 7px 22px rgba(51,35,79,.045)}
-.section-title{gap:12px;margin-bottom:16px}.num{min-width:33px;height:33px;border-radius:11px;background:linear-gradient(145deg,#eee8fb,#f8f0df);color:#6243ad;font-size:11px}
-.section-title h2{font-size:15px;color:#302347;font-weight:850;letter-spacing:-.2px}
-.upload{border:2px dashed #cfc3e2;border-radius:18px;background:linear-gradient(145deg,#fcfaff,#f8f5fc);padding:31px 18px;transition:border-color .18s,background .18s,transform .18s}
-.upload:hover,.upload.dragging{border-color:#8869d1;background:#f5f0ff}
-.upload-icon{width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#eee8fb,#fff2d9);color:#6447b5;box-shadow:inset 0 0 0 1px #e1d7f1;font-size:28px}
-.upload strong{color:#33264a;font-size:15px}.upload p{color:#81798e;line-height:1.6}
-.smallbtn{border:1px solid #d9d1e5;border-radius:11px;background:#fff;color:#4c367b;padding:11px 16px;font-weight:850;box-shadow:0 3px 9px rgba(45,30,70,.05);transition:all .16s ease}
-.smallbtn:hover{border-color:#9c84d3;box-shadow:0 7px 17px rgba(75,51,125,.12);transform:translateY(-1px)}
-.smallbtn.camera{background:linear-gradient(135deg,#f4efff,#fff8e9);border-color:#d9cbed;color:#6243ad}
-.selected{background:#f8f5ff;border:1px solid #e4daf3;border-radius:14px}
-.fileicon{background:#eee8fb;color:#6445b5}.filename{color:#33264a}.filemeta{color:#81798e}.replace{color:#6749b6}
-.crop-zone{background:radial-gradient(circle at 92% 0%,rgba(143,111,211,.23),transparent 32%),linear-gradient(145deg,#251936,#382453 62%,#493267);border:1px solid #594476;border-radius:20px;box-shadow:0 20px 42px rgba(36,22,57,.25);color:#fff;padding:clamp(15px,2vw,25px)}
-.crop-head{font-size:14px;color:#fff}.hint{color:#d8cfe8}.orientation{background:#ffffff17;border:1px solid #ffffff22}.orientation button{color:#ded5ed}.orientation button.active{background:#f2eaff;color:#382455}
-.crop-zone .smallbtn{background:#fff;color:#4c367b;border-color:#d9d0e6}.crop-zone .smallbtn.active,.crop-mode-row .smallbtn.active{background:#ffe9b8;border-color:#efc66e;color:#63400b;box-shadow:0 0 0 2px #f5cb7b30}
-.crop-zone .rotate-row .smallbtn{background:#f8f5fc;color:#49336e}
-.crop-mode-row .smallbtn{background:#ffffff16;color:#f5efff;border-color:#ffffff45}
-.crop-help{color:#ded5ed}
-.rotate-row>span,.scan-style>span{color:#d8c9ef}
-.scan-style button.active{background:#ffe9b8;color:#63400b;border-color:#efc66e}
-#preview{background:#130e1d;border-color:#8c78ad;box-shadow:0 16px 40px #100a1e80}
-#pdfInlinePreview{border-color:#a18dbd;box-shadow:0 14px 35px #100a1e55}
-.pricebox{border:1px solid #e6deef;background:linear-gradient(120deg,#fcfaff,#fffaf0);border-radius:17px}
-.pricebox.copies-only{border-color:#e4d9f1;background:linear-gradient(120deg,#f8f4ff,#fff9ed)}
-.pricebox.copies-only .muted,.pricebox.copies-only .amount-label{color:#766a88}
-.pricebox.copies-only #liveAmount,.bigcost{color:#6343b3}
-.counter{border:1px solid #d9d0e5;border-radius:12px}.counter button{background:#f2eef8;color:#4b3675}.counter button:hover{background:#e8def7}.counter input{color:#302347}
-.option-choice{border-color:#ded6e9;color:#493660}.option-choice:has(input:checked){border-color:#8969ce;background:#f5f0ff;box-shadow:0 0 0 2px #8969ce18}.option-choice input{accent-color:#704ec3}
-.print-options{border-color:#e5dcef;background:linear-gradient(135deg,#fbf8ff,#fffaf1)}.option-title{color:#3b2b57}.option-sub{color:#81768f}
-.pinbox{border-color:#e5d7f5;background:linear-gradient(130deg,#f7f1ff,#fffaf0)}.pin-gate-head strong{color:#49316f}.pin-gate-head span:not(.pin-icon),.pinbox .detail{color:#766a87}.pin-icon{background:#eee4ff}.pinbox label{color:#503777}.pinbox input{border-color:#c7b4e5}.pinbox input:focus{border-color:#805bc9;box-shadow:0 0 0 3px #805bc920}
-.submit{height:60px;border-radius:15px;background:linear-gradient(105deg,#5634a7,#7652cb 58%,#9675df);box-shadow:0 10px 24px rgba(93,62,169,.28);font-size:16px;letter-spacing:.15px;color:#fff}
-.submit:hover{filter:brightness(1.07);box-shadow:0 14px 30px rgba(93,62,169,.34)}
-.notebox{background:#faf8fc;border-color:#eee8f4;color:#777084;border-radius:12px}
-.error{background:#fff2f3;border-color:#f4cbd2;color:#a92f49}
-.success{padding:clamp(30px,5vw,56px) clamp(18px,4vw,42px) 43px;border-radius:26px}
-.success-icon{background:linear-gradient(145deg,#e8ddff,#fff0c9);color:#6948b8;box-shadow:0 0 0 9px #eee7fb}
-.success h2{color:#302147;font-size:clamp(24px,4vw,31px)}.success p{color:#746b80}
-.order-id{border:1px dashed #c5b2e4;background:linear-gradient(120deg,#faf7ff,#fffaf0);border-radius:16px}.order-id small{color:#827493}.order-id strong{color:#49316f}
-.success-payment{border-color:#ded3f0;background:linear-gradient(120deg,#f6f1ff,#fffaf0);border-radius:16px}.success-pay{background:linear-gradient(110deg,#5938ad,#7955cc)!important;box-shadow:0 8px 20px #6949b533}
-.success-payment small{color:#776d83}
-.pay-counter-banner{background:linear-gradient(115deg,#fff3d7,#ffe5ad);border:1px solid #f1cc7c;color:#754c0d;box-shadow:0 8px 22px #a76c1815}
-.again{border-color:#d8cce9;color:#553a91;background:#fff;box-shadow:0 4px 12px #3d2b5c0b}.again:hover{background:#f6f1ff;border-color:#a78bd6}
-.return-countdown{background:#faf7ff;border:1px solid #e7def2;border-radius:14px}.return-countdown-copy{color:#776d83}.return-countdown b{color:#6442b3}.return-progress-track{background:#e9e1f2}.return-progress-track span{background:linear-gradient(90deg,#6845b9,#b18ce9)}
-.service-links{width:min(100% - 32px,980px);padding:24px;border:1px solid #e9e2f0;border-radius:21px;background:#ffffffed;box-shadow:0 13px 34px rgba(43,27,73,.07)}
-.service-links h2{color:#35264d;font-size:15px}.service-note{color:#7e758b}
-.service-btn{border-radius:14px;min-height:58px;box-shadow:0 8px 18px rgba(43,27,73,.10)}
-.service-btn.btn-wa{background:linear-gradient(135deg,#159b5b,#24bf77);border-color:#159b5b}
-.service-btn.btn-upi{background:linear-gradient(135deg,#5938ad,#8060d2);border-color:#6848bb}
-.service-btn.btn-review{background:linear-gradient(135deg,#d78a17,#efb441);border-color:#d99525}
-.pay-modal{background:rgba(26,16,42,.78);backdrop-filter:blur(9px)}.pay-modal-card{border:1px solid #e7dff0;box-shadow:0 28px 90px #160d2770;border-radius:23px}
-.pay-modal-close{background:#f2edf8;color:#594477}.pay-modal-icon{background:linear-gradient(135deg,#5938ad,#8a69d6);box-shadow:0 8px 18px #6949b533}
-.pay-modal-eyebrow{color:#7654be}.pay-modal-card h2{color:#302147}.pay-modal-card label{color:#493660}
-.amount-input-wrap{border-color:#d9cdea;background:#faf8fd}.amount-input-wrap span{color:#704fc0}.amount-input-wrap input{color:#302147}
-.quick-amounts button{border-color:#e0d7ed;background:#f7f3fc;color:#6245a4}.quick-amounts button:hover{background:#eee7fa}
-.pay-confirm{background:linear-gradient(110deg,#5938ad,#8060d2);box-shadow:0 8px 18px #6949b533}
-.camera-modal{background:#1b1129df;backdrop-filter:blur(8px)}.camera-card{border:1px solid #e6ddef;border-radius:20px;box-shadow:0 25px 85px #120a1f80}.camera-modal-head strong{color:#302147}.camera-modal-head button{background:#f1ecf7;color:#553d79}
-.footer{color:#91879e}
-@media(max-width:650px){
- .top{padding:23px 16px 98px}.brandmark{width:51px;height:51px;border-radius:16px}.brandname{font-size:20px}.branddesc{font-size:10px}
- .container{width:calc(100% - 20px);margin-top:-69px}.surface{border-radius:22px}.intro{padding:23px 19px 20px;border-radius:22px 22px 0 0}.formbody{padding:17px 13px 22px}
- .section{padding:16px 13px;border-radius:16px}.crop-zone{width:calc(100vw - 20px);margin-left:calc((100% - 100vw)/2 + 10px);padding:13px 10px;border-radius:16px}
- #preview{width:min(100%,calc(78vh * 1.5));max-height:none;border-radius:8px}.stage-wrap{padding:8px 0 10px}#pdfInlinePreview{height:76vh;min-height:380px}
- .service-links{width:calc(100% - 20px);padding:18px 14px}.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.service-btn{min-height:75px;padding:10px 5px;flex-direction:column;gap:6px;font-size:10px;text-align:center}
- .success{padding:28px 16px 32px}.return-countdown{margin-left:0;margin-right:0}
-}
-@media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-btn{min-height:48px;flex-direction:row;font-size:11px}}
-
+@media(max-width:520px){.top{padding-top:19px}.brandname{font-size:18px}.container{width:calc(100% - 20px)}.intro{padding:22px 20px 20px}.intro h1{font-size:23px}.formbody{padding:21px 17px 25px}.options-grid{grid-template-columns:1fr}.order-id strong{font-size:18px}.crop-mode-row .smallbtn{flex:1}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><div class="brandmark">▣</div><div><div class="eyebrow">DIGITAL PRINTING &amp; ONLINE SERVICES</div><div class="brandname">Sri Sai Online Services</div><div class="branddesc">Smart Document Scanning • Quality Printing • Secure UPI Payments</div></div></div></header>
-<main class="container"><div class="surface">
-  <div class="intro" id="intro"><h1>Self-Service Document Printing</h1><p id="introPrintMode">Upload a document, review your print total and pay by UPI or at the counter. Fast, simple and convenient.</p><div class="steps"><span class="step active"></span><span class="step active"></span><span class="step"></span><span class="step"></span></div></div>
-  <div class="formbody" id="formBody">
-    <div id="error" class="error" role="alert"></div>
-    <!-- This entire PIN panel is shown ONLY when the PC administrator enables it. -->
-    <div class="section pinbox" id="pinbox" aria-live="polite">
-      <div class="pin-gate-head"><span class="pin-icon" aria-hidden="true">🔒</span><div><strong>Enter today's customer PIN</strong><span>Ask the shopkeeper for the 6-digit code shown on the PC.</span></div></div>
-      <label for="pin">6-digit print access PIN</label>
-      <input id="pin" inputmode="numeric" type="text" maxlength="6" autocomplete="off" placeholder="Enter 6-digit PIN" pattern="[0-9]{6}" aria-describedby="pinHelp">
-      <div class="detail" id="pinHelp">Required only when PIN protection is switched ON by the shop admin.</div>
+<header class="top">
+  <div class="top-inner">
+    <div class="brandmark">▣</div>
+    <div>
+      <div class="eyebrow">SELF SERVICE PRINTING</div>
+      <div class="brandname" id="shopBrandName">Loading Shop...</div>
+      <div class="branddesc" id="shopBrandDesc">Capture • Scan • Crop • Place order • Pay at counter or UPI</div>
     </div>
-    <div class="section"><div class="section-title"><span class="num">01</span><h2>Choose your document</h2></div>
-      <div class="upload" id="dropzone"><div class="upload-icon">▧</div><strong>Upload an image or PDF</strong><p>JPG, PNG, WEBP or PDF • Up to <span id="limit">20</span> MB<br>Take a picture of a document or choose an existing file.</p>
-        <div class="choose-row"><button class="smallbtn" type="button" id="browseBtn">Browse files</button><button class="smallbtn camera" type="button" id="cameraBtn">📷 Capture photo</button></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="surface">
+    <div class="intro" id="intro">
+      <h1>Print your documents</h1>
+      <p id="introPrintMode">Connecting to shop profile and print server…</p>
+      <div class="steps"><span class="step active"></span><span class="step active"></span><span class="step"></span><span class="step"></span></div>
+    </div>
+
+    <div class="formbody" id="formBody">
+      <div id="error" class="error" role="alert"></div>
+
+      <!-- Daily PIN Gate -->
+      <div class="section pinbox" id="pinbox" aria-live="polite">
+        <div class="pin-gate-head">
+          <span class="pin-icon" aria-hidden="true">🔒</span>
+          <div><strong>Enter today's customer PIN</strong><span>Ask the shopkeeper for the 6-digit code shown on the PC.</span></div>
+        </div>
+        <label for="pin">6-digit print access PIN</label>
+        <input id="pin" inputmode="numeric" type="text" maxlength="6" autocomplete="off" placeholder="Enter 6-digit PIN" pattern="[0-9]{6}">
+        <div class="detail">Required only when PIN protection is switched ON by the shop admin.</div>
       </div>
-      <input id="browseInput" type="file" accept="image/jpeg,image/png,image/webp,.pdf,application/pdf" hidden>
-      <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
-      <div class="selected" id="selected"><div class="filetext"><div class="filename" id="fileName"></div><div class="filemeta" id="fileMeta"></div></div><button class="replace" id="replaceBtn" type="button">Change document</button></div>
-      <div class="crop-zone" id="cropZone">
-        <div class="crop-head">
-          <div>Scan &amp; straighten your document
-            <div class="hint">Your picture is shown as uploaded. It will NOT be cropped unless you choose a crop tool. Rotate it if needed.</div>
-          </div>
-          <div class="orientation" aria-label="A4 page orientation">
-            <button type="button" class="active" data-orient="portrait">A4 Portrait</button>
-            <button type="button" data-orient="landscape">A4 Landscape</button>
+
+      <!-- Step 01: Document -->
+      <div class="section">
+        <div class="section-title"><span class="num">01</span><h2>Choose your document</h2></div>
+        <div class="upload" id="dropzone">
+          <div class="upload-icon">▧</div>
+          <strong>Upload an image or PDF</strong>
+          <p>JPG, PNG, WEBP or PDF • Up to <span id="limit">20</span> MB<br>Take a picture of a document or choose an existing file.</p>
+          <div class="choose-row">
+            <button class="smallbtn" type="button" id="browseBtn">Browse files</button>
+            <button class="smallbtn camera" type="button" id="cameraBtn">📷 Capture photo</button>
           </div>
         </div>
-        <iframe id="pdfInlinePreview" title="Selected PDF preview"></iframe>
-        <div class="image-only-controls" id="imageTools">
-          <div class="rotate-row">
-            <span>ROTATE PICTURE</span>
-            <button type="button" class="smallbtn" id="rotateLeft">↶ Rotate left 90°</button>
-            <button type="button" class="smallbtn" id="rotateRight">↷ Rotate right 90°</button>
+        <input id="browseInput" type="file" accept="image/jpeg,image/png,image/webp,.pdf,application/pdf" hidden>
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+
+        <div class="selected" id="selected">
+          <div class="fileicon" id="fileIcon">▧</div>
+          <div class="filetext">
+            <div class="filename" id="fileName"></div>
+            <div class="filemeta" id="fileMeta"></div>
           </div>
-          <div class="crop-mode-row" aria-label="Optional image adjustment">
-            <button type="button" class="smallbtn active" id="originalMode">Original · No crop</button>
-            <button type="button" class="smallbtn" id="rectangleMode">Crop to A4</button>
-            <button type="button" class="smallbtn" id="perspectiveMode">Perspective straighten</button>
+          <button class="replace" id="replaceBtn" type="button">Change</button>
+        </div>
+
+        <div class="crop-zone" id="cropZone">
+          <div class="crop-head">
+            <div>Scan &amp; straighten your document
+              <div class="hint">Move each corner onto the paper corners to remove perspective skew.</div>
+            </div>
+            <div class="orientation" aria-label="A4 page orientation">
+              <button type="button" class="active" data-orient="portrait">A4 Portrait</button>
+              <button type="button" data-orient="landscape">A4 Landscape</button>
+            </div>
           </div>
-          <div class="stage-wrap"><canvas id="preview" width="960" height="640" aria-label="Large selected picture preview. Cropping is optional. In crop mode drag the crop handles on the picture."></canvas></div>
-          <div class="crop-actions"><button type="button" class="smallbtn" id="resetCrop">Use original picture (no crop)</button><span id="cropStatus">Original picture selected · no crop will be applied</span></div>
-          <div class="scan-style"><span>SCAN LOOK (OPTIONAL)</span>
-            <button type="button" class="active" data-scan="color">Original color</button>
-            <button type="button" data-scan="enhanced">Enhanced scan</button>
+          <div class="crop-mode-row">
+            <button type="button" class="smallbtn active" id="perspectiveMode">Perspective straighten</button>
+            <button type="button" class="smallbtn" id="rectangleMode">Rectangle crop</button>
+          </div>
+          <div class="stage-wrap"><canvas id="preview" width="720" height="480"></canvas></div>
+          <div class="crop-actions"><button type="button" class="smallbtn" id="resetCrop">Reset crop</button><span id="cropStatus">Crop area ready</span></div>
+          <div class="scan-style"><span>Scan style</span>
+            <button type="button" data-scan="color">Original color</button>
+            <button type="button" class="active" data-scan="enhanced">Enhanced scan</button>
             <button type="button" data-scan="bw">Black &amp; white</button>
           </div>
-          <div class="crop-help">Choose “Crop to A4” for a simple crop, or “Perspective straighten” to align all four paper corners. Leave “Original · No crop” selected to print the complete picture without changing its edges.</div>
+          <div class="crop-help">Place all four handles on the paper corners for a flat scan.</div>
         </div>
       </div>
-    </div>
-    <div class="section">
-      <div class="section-title"><span class="num">02</span><h2>Select copies &amp; view total amount</h2></div>
-      <div class="pricebox copies-only">
-        <div class="muted">NUMBER OF COPIES</div>
-        <div class="counter">
-          <button type="button" id="minus" aria-label="Decrease copies">−</button>
-          <input id="copies" inputmode="numeric" type="number" min="1" value="1" aria-label="Number of copies">
-          <button type="button" id="plus" aria-label="Increase copies">+</button>
+
+      <!-- Step 02: Print Options & Copies -->
+      <div class="section">
+        <div class="section-title"><span class="num">02</span><h2>Print options &amp; copies</h2></div>
+        <div class="options-grid">
+          <div class="opt-card">
+            <label>Print Colour</label>
+            <div class="seg-row">
+              <button type="button" class="seg-btn active" data-color="bw">Black &amp; White</button>
+              <button type="button" class="seg-btn" data-color="color">Colour</button>
+            </div>
+          </div>
+          <div class="opt-card" id="duplexCard">
+            <label>Sides</label>
+            <div class="seg-row">
+              <button type="button" class="seg-btn active" data-duplex="0">One-Sided</button>
+              <button type="button" class="seg-btn" data-duplex="1">Two-Sided</button>
+            </div>
+          </div>
         </div>
-        <div class="amount-label">TOTAL PRINT AMOUNT</div>
-        <div class="bigcost" id="liveAmount" aria-live="polite">₹—</div>
+
+        <div class="pricebox" style="margin-top:12px">
+          <div>
+            <div class="muted">Total amount to pay</div>
+            <div class="bigcost" id="unitPrice" aria-live="polite">₹—</div>
+          </div>
+          <div class="counter">
+            <button type="button" id="minus" aria-label="Decrease copies">−</button>
+            <input id="copies" inputmode="numeric" type="number" min="1" value="1" aria-label="Copies">
+            <button type="button" id="plus" aria-label="Increase copies">+</button>
+          </div>
+        </div>
+        <div class="detail" id="estimate" aria-live="polite">Choose a document to see the amount.</div>
       </div>
-      <div class="detail" id="estimate" aria-live="polite">Choose a document to calculate the total amount.</div>
-    </div>
-    <div class="section print-options" id="printOptions">
-      <div class="section-title"><span class="num">03</span><h2>Print settings</h2></div>
-      <div class="option-group"><div class="option-title">PRINT COLOUR</div><div class="option-choices">
-        <label class="option-choice"><input type="radio" name="printColor" value="bw" checked><span><strong>Black &amp; White</strong><div class="option-sub">Canon MF240 Series</div></span></label>
-        <label class="option-choice"><input type="radio" name="printColor" value="color"><span><strong>Colour</strong><div class="option-sub">Epson L3210 Series</div></span></label>
-      </div></div>
-      <div class="option-group"><div class="option-title">PAGE ORIENTATION</div><div class="option-choices">
-        <label class="option-choice"><input type="radio" name="printOrientation" value="portrait" checked><span>↕ Portrait</span></label>
-        <label class="option-choice"><input type="radio" name="printOrientation" value="landscape"><span>↔ Horizontal</span></label>
-      </div></div>
-      <div class="option-group duplex-option" id="duplexOption"><div class="option-title">PAPER SIDES</div><div class="option-choices">
-        <label class="option-choice"><input type="radio" name="printDuplex" value="0" checked><span>One-sided</span></label>
-        <label class="option-choice"><input type="radio" name="printDuplex" value="1"><span>Two-sided</span></label>
-      </div></div>
-      <div class="detail" id="duplexHelp">Two-sided printing is controlled by the shop admin.</div>
+
+      <button id="submit" class="submit" type="button" disabled>Connecting to shop…</button>
+      <div class="notebox"><span>ⓘ</span><span id="queueModeNote">Checking shop server status…</span></div>
     </div>
 
-     <button id="submit" class="submit" type="button">Send to print queue →</button><div class="notebox"><span>ⓘ</span><span id="queueModeNote">Connecting to the print server to check the current print mode…</span></div>
+    <!-- Success Screen -->
+    <div id="success" class="success" role="status" aria-live="assertive">
+      <div class="success-icon">✓</div>
+      <h2>✓ Order received successfully!</h2>
+      <p id="successPrintMessage">Your document has reached the PC printing queue.</p>
+      <div class="order-id"><small>YOUR PRINT ORDER NUMBER</small><strong id="orderCode"></strong></div>
+      <div class="amountpanel"><div class="line total"><span>TOTAL AMOUNT TO PAY</span><b id="resultAmount">—</b></div></div>
+      <div class="pay" id="successPayPrompt">Pay at counter or via UPI below</div>
+      <a href="#" id="successUpiDirect" class="service-btn btn-upi hidden" style="margin-bottom:14px">
+        Pay Exact Amount via UPI App →
+      </a>
+      <p class="privacy-note"><strong>🔒 Privacy note:</strong> Your uploaded document file is stored temporarily on the shop PC for printing and automatically deleted after 3 hours.</p>
+      <button id="again" class="again" type="button">＋ Print another document</button>
+    </div>
   </div>
-  <div id="success" class="success" role="status" aria-live="assertive"><div class="success-icon">✓</div><h2>✓ Order received successfully!</h2><p id="successPrintMessage">Your document has reached the PC printing queue. Owner will release it for printing.</p><div class="order-id"><small>YOUR PRINT ORDER NUMBER</small><strong id="orderCode"></strong></div>
-    <div class="success-payment">
-      <button id="successPayBtn" class="success-pay" type="button">Pay via UPI</button>
-      <small id="successPaymentStatus">Pay the exact order amount using any supported UPI app. You can also pay at the counter.</small>
+
+  <!-- Shop Quick Contact & Payment Links (Dynamically populated per shop) -->
+  <section class="service-links" id="serviceLinksSection">
+    <h2 id="serviceHeading">Need help from this shop?</h2>
+    <div class="service-grid">
+      <a href="#" id="waBtn" class="service-btn btn-wa hidden" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.864-1.161.9-1.015.111-2.436-.453-3.83-1.847-1.393-1.392-1.956-2.813-1.846-3.829.036-.328.448-1 .901-1.16.233-.082.496-.024.664.15l.623.645c.168.174.195.426.06.626l-.323.477c-.135.2-.108.473.064.646l2.133 2.132c.173.172.446.2.646.064l.477-.323c.2-.135.451-.108.625.06l.645.624c.174.168.232.431.15.664z"/></svg>
+        <span id="waBtnText">WhatsApp Shop</span>
+      </a>
+      <a href="#" id="upiBtn" class="service-btn btn-upi hidden">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        Pay via UPI
+      </a>
+      <a href="#" id="reviewBtn" class="service-btn btn-review hidden" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        Rate Us 5 Stars
+      </a>
     </div>
-    <div class="pay-counter-banner"><strong>PAY AT COUNTER</strong><span>మీ డబ్బులు కౌంటర్‌లో చెల్లించండి</span></div>
-    <p>Show your order number and UPI payment confirmation (if paid online) at the counter.</p><p class="privacy-note"><strong>🔒 Privacy note:</strong> Your uploaded document file is stored temporarily for printing and automatically deleted after 3 hours.</p><div class="return-countdown" id="returnCountdown" aria-live="polite">
-      <div class="return-countdown-copy"><span>Returning to home in</span> <b id="returnSeconds">10</b> <span>seconds…</span></div>
-      <div class="return-progress-track" role="progressbar" aria-label="Time remaining before returning to home" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><span id="returnProgressBar"></span></div>
-    </div><button id="again" class="again" type="button">＋ Print another document</button></div>
-</div>
-<section class="service-links" aria-label="Sri Sai Online Services quick links">
-  <h2>Need help or want to support our shop?</h2>
-  <div class="service-grid">
-    <a href="https://wa.me/918247709435?text=Hello%20SRI%20SAI," class="service-btn btn-wa" target="_blank" rel="noopener noreferrer" aria-label="Message Sri Sai Online Services on WhatsApp">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.864-1.161.9-1.015.111-2.436-.453-3.83-1.847-1.393-1.392-1.956-2.813-1.846-3.829.036-.328.448-1 .901-1.16.233-.082.496-.024.664.15l.623.645c.168.174.195.426.06.626l-.323.477c-.135.2-.108.473.064.646l2.133 2.132c.173.172.446.2.646.064l.477-.323c.2-.135.451-.108.625.06l.645.624c.174.168.232.431.15.664z"/></svg>
-      Message on WhatsApp
-    </a>
-    <button type="button" id="upiBtn" class="service-btn btn-upi" aria-label="Pay Sri Sai Online Services using a UPI app">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-      <span id="upiBtnLabel">Pay via UPI</span>
-    </button>
-    <a href="https://g.page/r/CSJoCNdSV2ICEBM/review" class="service-btn btn-review" target="_blank" rel="noopener noreferrer" aria-label="Review Sri Sai Online Services on Google">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-      Rate Us 5 Stars
-    </a>
-  </div>
-  <div class="service-note">UPI opens a compatible payment app. Verify the payee name and amount before paying. Online payment is not automatically verified by this website.</div>
-</section>
-<div class="footer">Sri Sai Online Services • Scan • Print • UPI</div></main>
+    <div class="service-note" id="upiNote"></div>
+  </section>
 
-<div class="pay-modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
-  <div class="pay-modal-card">
-    <button type="button" class="pay-modal-close" id="payModalClose" aria-label="Close payment window">×</button>
-    <div class="pay-modal-icon" aria-hidden="true">₹</div>
-    <div class="pay-modal-eyebrow">SRI SAI ONLINE SERVICES</div>
-    <h2 id="payModalTitle">Enter payment amount</h2>
-    <p id="payModalDescription">No document is selected. Enter any amount you wish to pay, then continue to your UPI app.</p>
-    <label for="customPayAmount">Amount in Indian Rupees</label>
-    <div class="amount-input-wrap"><span>₹</span><input id="customPayAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00"></div>
-    <div class="quick-amounts" aria-label="Quick amount choices">
-      <button type="button" data-amount="10">₹10</button><button type="button" data-amount="50">₹50</button>
-      <button type="button" data-amount="100">₹100</button><button type="button" data-amount="500">₹500</button>
-    </div>
-    <button type="button" id="customPayConfirm" class="pay-confirm">Continue to UPI app →</button>
-    <p class="modal-footnote">Check the payee name and amount in your UPI app before confirming. Keep the payment success screen or UTR for reference.</p>
-  </div>
-</div>
+  <!-- Locked SaaS Attribution Footer -->
+  <div class="footer">Powered by <span>Sri Sai Print Service</span> • Multi-Shop Cloud Print System</div>
+</main>
 
-
-<div class="camera-modal" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+<div class="camera-modal" id="cameraModal" role="dialog" aria-modal="true">
   <div class="camera-card">
-    <div class="camera-modal-head"><div><strong id="cameraTitle">Capture document photo</strong><div class="camera-caption">Keep the document flat, bright and fully inside the frame.</div></div><button type="button" id="cameraClose" aria-label="Close camera">✕</button></div>
+    <div class="camera-modal-head"><div><strong>Capture document photo</strong><div class="camera-caption">Keep the document flat, bright and fully inside the frame.</div></div><button type="button" id="cameraClose">✕</button></div>
     <video id="cameraVideo" autoplay playsinline muted></video>
     <div id="cameraMessage" class="camera-caption">Position the document, then press Capture photo.</div>
     <div class="camera-actions"><button type="button" class="smallbtn" id="cameraCancel">Cancel</button><button type="button" class="smallbtn camera" id="capturePhoto">📸 Capture photo</button></div>
   </div>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB4lxvpaVEOnXDfCpdbHKrP85k1Cd7a3VA",
+  authDomain: "srisai-print-saas.firebaseapp.com",
+  projectId: "srisai-print-saas",
+  storageBucket: "srisai-print-saas.firebasestorage.app",
+  messagingSenderId: "275093315424",
+  appId: "1:275093315424:web:69ad2e609233a582048805",
+  measurementId: "G-T2XPHVMLFM"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 (() => {
   'use strict';
-  // GitHub Pages is static. It must call the PC through your HTTPS ngrok tunnel.
-  // IMPORTANT: If your ngrok address changes, update GITHUB_API_URL below.
-  const GITHUB_API_URL = 'https://grub-thinning-occupy.ngrok-free.dev';
-  const IS_GITHUB_PAGES = location.hostname === 'srisaionline.github.io';
-  const API_ROOT = IS_GITHUB_PAGES ? GITHUB_API_URL.replace(/\/+$/, '') : '';
-  const ngrokHeaders = () => API_ROOT ? {'ngrok-skip-browser-warning':'1'} : {};
-  const apiPath = path => API_ROOT + path;
   const $=id=>document.getElementById(id);
-  let config={pin_required:true,max_copies:25,max_file_mb:20};
-  let file=null,image=null,documentPages=null,quoteSequence=0,orientation='portrait',scanMode='color',cropRect=null,cropQuad=null,cropDrag=null,cropMode='none',rotationChanged=false,processedImageUrl=null;
-  let estimateSequence=0, estimateTimer=null, audioContext=null,cameraStream=null;
-  let printColorMode="bw", printOrientation="portrait", printDuplex=false, previewUrl=null, returnTimer=null, returnSeconds=10, returnStartedAt=0;
-  let currentEstimateAmount=null,lastOrderAmount=null,lastOrderId='',pendingPaymentAmount=null,estimateFailed=false;
-  const preview=$('preview'),ctx=preview.getContext('2d',{alpha:false});
+  const urlParams = new URLSearchParams(window.location.search);
+  const SHOP_ID = (urlParams.get('shop') || 'srisai-rampur').trim().toLowerCase();
+
+  let shopProfile = null;
+  let API_ROOT = '';
+  let config = {pin_required:true, max_copies:25, max_file_mb:20, duplex_enabled:false};
+  let file=null, image=null, documentPages=null, quoteSequence=0, orientation='portrait', scanMode='enhanced';
+  let colorMode='bw', duplexMode='0';
+  let cropRect=null, cropQuad=null, cropDrag=null, cropMode='perspective';
+  let estimateSequence=0, estimateTimer=null, audioContext=null, cameraStream=null, lastOrderAmount=0;
+
+  const preview=$('preview'), ctx=preview.getContext('2d',{alpha:false});
   const price=val=>'₹'+Number(val).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
   const err=msg=>{const box=$('error');box.textContent=msg;box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'nearest'});};
   const clearError=()=>{$('error').classList.remove('show');$('error').textContent='';};
+  const ngrokHeaders = () => API_ROOT ? {'ngrok-skip-browser-warning':'1'} : {};
+  const apiPath = path => API_ROOT + path;
+
+  // 1. Fetch Shop Profile from Firebase Firestore
+  async function loadShopFromCloud() {
+    try {
+      const snap = await getDoc(doc(db, 'shops', SHOP_ID));
+      if (!snap.exists()) {
+        $('shopBrandName').textContent = 'Shop Not Found';
+        err(`Shop ID "${SHOP_ID}" is not registered. Please scan a valid shop QR code.`);
+        $('submit').textContent = 'Shop Not Registered';
+        return false;
+      }
+      shopProfile = snap.data();
+
+      // Apply Shop Branding
+      const name = shopProfile.shop_name || 'Xerox & Print Center';
+      document.title = `${name} • Self-Service Print`;
+      $('shopBrandName').textContent = name;
+      $('serviceHeading').textContent = `Contact or Pay ${name}`;
+
+      // Check Subscription Status
+      if (shopProfile.is_active === false) {
+        err('This print station is currently suspended by the service provider.');
+        $('submit').textContent = 'Service Unavailable';
+        return false;
+      }
+      if (shopProfile.plan_type !== 'LIFETIME' && shopProfile.expiry_date) {
+        if (new Date(shopProfile.expiry_date) < new Date()) {
+          err('This shop’s print subscription has expired. Please inform the shopkeeper.');
+          $('submit').textContent = 'Subscription Expired';
+          return false;
+        }
+      }
+      const limit = Number(shopProfile.monthly_order_limit || 0);
+      const count = Number(shopProfile.current_month_count || 0);
+      if (limit > 0 && count >= limit) {
+        err('This shop has reached its monthly print order limit. Please inform the shopkeeper.');
+        $('submit').textContent = 'Monthly Limit Reached';
+        return false;
+      }
+
+      // Configure WhatsApp Button for this shop
+      const rawWa = String(shopProfile.whatsapp_number || '').replace(/\D/g, '');
+      if (rawWa) {
+        const waNum = rawWa.length === 10 ? '91' + rawWa : rawWa;
+        const msg = encodeURIComponent(`Hello ${name}, I am at your shop for printing.`);
+        $('waBtn').href = `https://wa.me/${waNum}?text=${msg}`;
+        $('waBtnText').textContent = `WhatsApp (${rawWa.slice(-10)})`;
+        $('waBtn').classList.remove('hidden');
+      }
+
+      // Configure UPI Toggle & Link for this shop
+      if (shopProfile.upi_enabled && shopProfile.upi_id) {
+        const upiId = encodeURIComponent(shopProfile.upi_id.trim());
+        const payee = encodeURIComponent(name.toUpperCase());
+        $('upiBtn').href = `upi://pay?pa=${upiId}&pn=${payee}&cu=INR`;
+        $('upiBtn').classList.remove('hidden');
+        $('upiNote').textContent = `UPI ID: ${shopProfile.upi_id} • Verify payee name "${name}" before paying.`;
+        $('successPayPrompt').textContent = 'Pay at counter or tap UPI below • మీ డబ్బులు కౌంటర్‌లో లేదా UPI ద్వారా చెల్లించండి';
+      } else {
+        $('upiBtn').classList.add('hidden');
+        $('upiNote').textContent = 'Please pay cash directly at the shop counter.';
+        $('successPayPrompt').textContent = 'Pay at counter • మీ డబ్బులు కౌంటర్‌లో చెల్లించండి';
+      }
+
+      // Optional Google Review Link
+      if (shopProfile.google_review_url) {
+        $('reviewBtn').href = shopProfile.google_review_url;
+        $('reviewBtn').classList.remove('hidden');
+      }
+
+      // Set Shop's Live Ngrok Tunnel URL
+      API_ROOT = String(shopProfile.tunnel_url || '').replace(/\/+$/, '');
+      if (!API_ROOT) {
+        err(`${name}'s print computer is currently offline. Please ask the shopkeeper to start Sri Sai Print Control.`);
+        $('submit').textContent = 'Shop PC Offline';
+        return false;
+      }
+      return true;
+    } catch (e) {
+      console.error(e);
+      err('Unable to load shop configuration from cloud. Check your internet connection.');
+      return false;
+    }
+  }
+
+  // 2. Connect to Shop's Local PC Server
+  async function loadConfig(){
+    if (!API_ROOT && !(await loadShopFromCloud())) return false;
+    try{
+      const response=await fetch(apiPath('/api/config'),{
+        cache:'no-store', headers:ngrokHeaders(), mode:'cors'
+      });
+      if(!response.ok)throw new Error('Unable to connect to print server.');
+      config=await response.json();
+      const directPrint = config.direct_print === true;
+      $('introPrintMode').textContent = directPrint
+        ? 'Upload a photo or PDF from your phone. Direct Print is ON: orders print automatically.'
+        : 'Upload a photo or PDF from your phone. Staff will release your order at the counter.';
+      $('queueModeNote').textContent = directPrint
+        ? 'Direct Print is ON. Your document prints automatically once sent.'
+        : 'Direct Print is OFF. Show your Order ID at the counter to release printing.';
+      $('limit').textContent=config.max_file_mb;
+      $('copies').max=config.max_copies;
+
+      // Toggle two-sided card visibility based on shop admin setting
+      $('duplexCard').style.display = config.duplex_enabled ? 'block' : 'none';
+      if (!config.duplex_enabled) {
+        duplexMode = '0';
+        document.querySelectorAll('[data-duplex]').forEach(b=>b.classList.toggle('active', b.dataset.duplex==='0'));
+      }
+
+      const needsPin = config.pin_required === true;
+      $('pinbox').classList.toggle('show',needsPin);
+      $('pin').disabled = !needsPin;
+      $('pin').required = needsPin;
+      if (!needsPin) $('pin').value = '';
+
+      $('submit').disabled = false;
+      $('submit').textContent = 'Send to print queue →';
+      updateEstimate();
+      return true;
+    }catch(e){
+      $('submit').disabled = true;
+      $('submit').textContent = 'Shop PC Offline';
+      err(`Could not reach ${shopProfile?.shop_name || 'the shop'}'s print PC. Ask staff to check their internet & print app.`);
+      return false;
+    }
+  }
+
+  // Color & Duplex button handlers
+  document.querySelectorAll('[data-color]').forEach(btn=>btn.addEventListener('click',()=>{
+    colorMode=btn.dataset.color;
+    document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('active',x===btn));
+    updateEstimate();
+  }));
+  document.querySelectorAll('[data-duplex]').forEach(btn=>btn.addEventListener('click',()=>{
+    duplexMode=btn.dataset.duplex;
+    document.querySelectorAll('[data-duplex]').forEach(x=>x.classList.toggle('active',x===btn));
+  }));
+
   const numCopies=()=>Math.max(1,Math.min(config.max_copies,Number.parseInt($('copies').value,10)||1));
   const setCopies=n=>{$('copies').value=Math.min(config.max_copies,Math.max(1,Number.parseInt(n,10)||1));updateEstimate();};
   $('minus').addEventListener('click',()=>setCopies(numCopies()-1));
@@ -558,176 +486,41 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
   $('copies').addEventListener('input',()=>updateEstimate());
   $('browseBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
   $('replaceBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
-  document.querySelectorAll('input[name="printColor"]').forEach(x=>x.addEventListener('change',()=>{printColorMode=x.value;updateEstimate();}));
-  document.querySelectorAll('input[name="printOrientation"]').forEach(x=>x.addEventListener('change',()=>{printOrientation=x.value;orientation=printOrientation;document.querySelectorAll('[data-orient]').forEach(b=>b.classList.toggle('active',b.dataset.orient===orientation));}));
-  document.querySelectorAll('input[name="printDuplex"]').forEach(x=>x.addEventListener('change',()=>{printDuplex=x.value==='1';}));
-  function cancelReturnTimer(){if(returnTimer){clearInterval(returnTimer);returnTimer=null;}}
-  function startReturnTimer(){
-    cancelReturnTimer();
-    const totalMs=10000;
-    returnStartedAt=Date.now();
-    returnSeconds=10;
-    const secondsEl=$('returnSeconds');
-    const progress=$('returnProgressBar');
-    const track=progress?.parentElement;
-    secondsEl.textContent='10';
-    if(progress)progress.style.width='100%';
-    if(track){track.setAttribute('aria-valuenow','10');}
-    $('returnCountdown').classList.remove('hidden');
-    returnTimer=setInterval(()=>{
-      const remaining=Math.max(0,totalMs-(Date.now()-returnStartedAt));
-      returnSeconds=Math.ceil(remaining/1000);
-      secondsEl.textContent=String(returnSeconds);
-      if(progress)progress.style.width=(remaining/totalMs*100)+'%';
-      if(track)track.setAttribute('aria-valuenow',String(returnSeconds));
-      if(remaining<=0){cancelReturnTimer();resetCustomerHome();}
-    },100);
-  }
-
   $('browseInput').onchange=e=>choose(e.target.files[0]);
+
   const dz=$('dropzone');
   dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dragging');});
   dz.addEventListener('dragleave',()=>dz.classList.remove('dragging'));
   dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dragging');choose(e.dataTransfer.files[0]);});
-  const UPI_VPA='8247709435@okbizaxis';
-  const UPI_PAYEE='SRI SAI ONLINE SERVICES';
-  function syncPaymentUI(){
-    const button=$('upiBtn');
-    const label=$('upiBtnLabel');
-    if(!button||!label)return;
 
-    if(!file){
-      label.textContent='Pay any amount';
-      button.disabled=false;
-      button.setAttribute('aria-label','Pay any amount using UPI');
-      return;
-    }
-
-    if(Number.isFinite(currentEstimateAmount)&&currentEstimateAmount>0){
-      label.textContent='Pay '+price(currentEstimateAmount)+' via UPI';
-      button.disabled=false;
-      button.setAttribute('aria-label','Pay '+price(currentEstimateAmount)+' using UPI');
-      return;
-    }
-
-    if(estimateFailed){
-      label.textContent='Amount unavailable';
-      button.disabled=true;
-      button.setAttribute('aria-label','Payment unavailable because the print amount could not be calculated');
-    }else{
-      label.textContent='Calculating amount…';
-      button.disabled=true;
-      button.setAttribute('aria-label','Please wait while the print amount is calculated');
-    }
-  }
-  function openCustomPayModal(){
-    $('customPayAmount').value='';
-    $('payModal').classList.add('show');
-    setTimeout(()=>$('customPayAmount').focus(),40);
-  }
-  function launchUpiPayment(amount,note){
-    const value=Number(amount);
-    if(!Number.isFinite(value)||value<=0){err('Please enter a valid payment amount.');return;}
-    const fixed=value.toFixed(2);
-    const params=new URLSearchParams({pa:UPI_VPA,pn:UPI_PAYEE,am:fixed,cu:'INR',tn:String(note||'Sri Sai Online Services').slice(0,80)});
-    const upiUrl='upi://pay?'+params.toString();
-    pendingPaymentAmount=Number(fixed);
-    const message='UPI payment for '+price(fixed)+'. Complete the payment in your UPI app. This page cannot verify payment automatically; please show the UPI success screen or UTR at the counter.';
-    $('successPaymentStatus').textContent=message;
-    $('payModal').classList.remove('show');
-    window.location.href=upiUrl;
-  }
-  function handleUpiButton(){
-    if(file){
-      if(!Number.isFinite(currentEstimateAmount)||currentEstimateAmount<=0){
-        err('Your print amount is still being calculated. Please wait for the amount to appear, then try UPI again.');
-        return;
-      }
-      launchUpiPayment(currentEstimateAmount,lastOrderId?'Print order '+lastOrderId:'Sri Sai print payment');
-    }else{
-      openCustomPayModal();
-    }
-  }
-  $('upiBtn').addEventListener('click',handleUpiButton);
-  $('successPayBtn').addEventListener('click',()=>{
-    cancelReturnTimer();$('returnCountdown').classList.add('hidden');
-    if(lastOrderAmount>0)launchUpiPayment(lastOrderAmount,'Print order '+lastOrderId);
-    else err('The order amount is unavailable. Please ask the counter owner.');
-  });
-  $('payModalClose').addEventListener('click',()=>$('payModal').classList.remove('show'));
-  $('payModal').addEventListener('click',e=>{if(e.target===$('payModal'))$('payModal').classList.remove('show');});
-  document.querySelectorAll('[data-amount]').forEach(button=>button.addEventListener('click',()=>{$('customPayAmount').value=button.dataset.amount;}));
-  $('customPayConfirm').addEventListener('click',()=>{
-    const amount=Number($('customPayAmount').value);
-    if(!Number.isFinite(amount)||amount<=0){
-      $('customPayAmount').setCustomValidity('Enter an amount greater than zero.');
-      $('customPayAmount').reportValidity();return;
-    }
-    $('customPayAmount').setCustomValidity('');
-    launchUpiPayment(amount,'Sri Sai Online Services payment');
-  });
-  $('customPayAmount').addEventListener('input',()=>$('customPayAmount').setCustomValidity(''));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')$('payModal').classList.remove('show');});
-  document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&pendingPaymentAmount){
-      cancelReturnTimer();$('returnCountdown').classList.add('hidden');
-      $('successPaymentStatus').textContent='Returned from UPI? Please check your UPI app to confirm the payment. Show its success screen or UTR at the counter; this website cannot confirm the transaction.';
-      pendingPaymentAmount=null;
-    }
-  });
-  // No individual rates, tiers or arithmetic are shown to customers.
-  // Server computes each total; a changed copy count gets a fresh quote.
   function updateEstimate(){
     const seq=++estimateSequence;
     clearTimeout(estimateTimer);
-    currentEstimateAmount=null;
-    estimateFailed=false;
-    $('liveAmount').textContent='₹—';
-    syncPaymentUI();
-
-    if(!file){
-      $('estimate').textContent='Choose a document to calculate the total amount.';
-      return;
-    }
-    if(!documentPages){
-      $('estimate').textContent='Reading the document and calculating the total…';
-      return;
-    }
-
+    if(!file){$('unitPrice').textContent='₹—';$('estimate').textContent='Choose a document to see your amount.';return;}
+    if(!documentPages){$('unitPrice').textContent='₹—';$('estimate').textContent='Checking document…';return;}
     const pages=documentPages, copies=numCopies();
-    $('estimate').textContent='Calculating your exact total…';
-    $('liveAmount').textContent='Calculating…';
-
+    const isPdf = file.name.toLowerCase().endsWith('.pdf');
+    $('unitPrice').textContent='Calculating…';
+    $('estimate').textContent='';
     estimateTimer=setTimeout(async()=>{
       try{
         const resp=await fetch(apiPath('/api/estimate'),{
-          method:'POST',
-          headers:{...ngrokHeaders(),'Content-Type':'application/json'},
-          body:JSON.stringify({pages,copies,color_mode:printColorMode,file_type:(file && file.name.toLowerCase().endsWith('.pdf'))?'pdf':'image'}),
-          mode:API_ROOT?'cors':'same-origin'
+          method:'POST',headers:{...ngrokHeaders(),'Content-Type':'application/json'},
+          body:JSON.stringify({pages,copies,color_mode:colorMode,file_type:isPdf?'pdf':'image'}),mode:'cors'
         });
         const data=await resp.json().catch(()=>({}));
-        if(seq!==estimateSequence)return;
-        if(!resp.ok)throw new Error(data.error||'Unable to calculate the amount');
-
-        currentEstimateAmount=Number(data.total_amount);
-        if(!Number.isFinite(currentEstimateAmount)||currentEstimateAmount<=0){
-          throw new Error('The server returned an invalid amount.');
-        }
-
-        $('liveAmount').textContent=price(currentEstimateAmount);
-        $('estimate').textContent='Exact total calculated. Change the number of copies to update the amount.';
-        syncPaymentUI();
+        if(seq!==estimateSequence) return;
+        if(!resp.ok) throw new Error(data.error||'Unable to calculate amount');
+        $('unitPrice').textContent=price(data.total_amount);
+        $('estimate').textContent=`${pages} page(s) × ${copies} cop${copies>1?'ies':'y'} • ${colorMode==='color'?'Colour':'Black & White'}`;
       }catch(e){
         if(seq!==estimateSequence)return;
-        currentEstimateAmount=null;
-        estimateFailed=true;
-        $('liveAmount').textContent='Unavailable';
-        $('estimate').textContent='Amount unavailable. Please check the print server connection.';
-        syncPaymentUI();
+        $('unitPrice').textContent='₹—';
+        $('estimate').textContent='Amount unavailable. Check connection.';
       }
     },120);
   }
+
   function unlockSuccessSound(){
     try{
       const AudioClass=window.AudioContext||window.webkitAudioContext;
@@ -737,7 +530,6 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
     }catch(_e){}
   }
   function playSuccessSound(){
-    // Short original three-note confirmation tone; never plays on failed uploads.
     try{
       if(!audioContext)return;
       const t=audioContext.currentTime+.02;
@@ -752,13 +544,15 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
       });
     }catch(_e){}
   }
+
   async function inspectPdf(input){
     const token=++quoteSequence;
     try{
-      const fd=new FormData();fd.append('document',input,input.name);fd.append('color_mode',printColorMode);
-      // No order is placed during inspection. Server verifies and counts real PDF pages.
+      const fd=new FormData();
+      fd.append('document',input,input.name);
+      fd.append('color_mode',colorMode);
       const response=await fetch(apiPath('/api/quote'),{
-        method:'POST',body:fd,headers:ngrokHeaders(),mode:API_ROOT?'cors':'same-origin'
+        method:'POST',body:fd,headers:ngrokHeaders(),mode:'cors'
       });
       const data=await response.json().catch(()=>({}));
       if(token!==quoteSequence||file!==input)return;
@@ -769,46 +563,40 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
     }catch(e){
       if(token!==quoteSequence||file!==input)return;
       documentPages=null;
-      $('estimate').textContent='Unable to calculate the total. Please check the print server and try again.';$('liveAmount').textContent='Unavailable';
-      $('fileMeta').textContent=(file.size/1024/1024).toFixed(2)+' MB · PDF · Page count unavailable';
-      currentEstimateAmount=null;estimateFailed=true;syncPaymentUI();
+      $('estimate').textContent='Unable to preview amount. PC will calculate on upload.';
+      $('unitPrice').textContent='₹—';
     }
   }
+
   function choose(input){
     clearError();if(!input)return;
     const ext=(input.name||'').toLowerCase().split('.').pop();
     if(!['pdf','jpg','jpeg','png','webp'].includes(ext)&&!(input.type||'').startsWith('image/')){err('Choose a PDF, JPG, PNG or WEBP image.');return;}
-    if(input.size>config.max_file_mb*1024*1024){err(`File exceeds ${config.max_file_mb} MB. Please choose a smaller file.`);return;}
+    if(input.size>config.max_file_mb*1024*1024){err(`File exceeds ${config.max_file_mb} MB.`);return;}
     if(input.size===0){err('This document is empty.');return;}
     const isPdf=ext==='pdf';
-    if(!isPdf && !['jpg','jpeg','png','webp'].includes(ext)){
-      err('This camera image format is not supported. Save it as JPG or PNG and try again.');return;
-    }
-    if(previewUrl)URL.revokeObjectURL(previewUrl);
-    if(processedImageUrl){URL.revokeObjectURL(processedImageUrl);processedImageUrl=null;}
-    previewUrl=URL.createObjectURL(input);
-    ++quoteSequence;file=input;image=null;cropRect=null;cropQuad=null;cropDrag=null;cropMode='none';rotationChanged=false;documentPages=isPdf?null:1;
+    if(image && image.src && image.src.startsWith('blob:'))URL.revokeObjectURL(image.src);
+    ++quoteSequence;file=input;image=null;cropRect=null;cropQuad=null;documentPages=isPdf?null:1;
     $('selected').classList.add('show');$('fileName').textContent=file.name;
-    $('fileMeta').textContent=(file.size/1024/1024).toFixed(2)+' MB · '+(isPdf?'PDF document':'Picture · Original image will be printed without cropping');
-    $('cropZone').classList.add('show');
-    $('imageTools').classList.toggle('hidden',isPdf);
-    $('pdfInlinePreview').classList.toggle('show',isPdf);
-    $('pdfInlinePreview').src=isPdf?previewUrl:'about:blank';
+    $('fileMeta').textContent=(file.size/1024/1024).toFixed(2)+' MB · '+(isPdf?'PDF document':'Image — A4 scan ready');
+    $('fileIcon').textContent=isPdf?'▤':'▧';
+    $('cropZone').classList.remove('show');
     if(isPdf){inspectPdf(input);paint();}else{
-      const img=new Image();const blobURL=previewUrl;
+      const img=new Image();const blobURL=URL.createObjectURL(input);
       img.onload=()=>{
-        if(file!==input)return;
-        image=img;orientation='portrait';scanMode='color';
+        if(file!==input){URL.revokeObjectURL(blobURL);return;}
+        image=img;orientation='portrait';scanMode='enhanced';
         document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('active',x.dataset.orient===orientation));
         document.querySelectorAll('[data-scan]').forEach(x=>x.classList.toggle('active',x.dataset.scan===scanMode));
-        setCropMode('none');paint();
-        $('fileMeta').textContent=(file.size/1024/1024).toFixed(2)+' MB · Picture · Original image · No crop';
+        $('cropZone').classList.add('show');initializeCrop();paint();
       };
-      img.onerror=()=>{file=null;currentEstimateAmount=null;estimateFailed=false;$('liveAmount').textContent='₹—';$('selected').classList.remove('show');syncPaymentUI();err('This image could not be opened. Please choose a JPG or PNG image.');};
+      img.onerror=()=>{URL.revokeObjectURL(blobURL);file=null;$('selected').classList.remove('show');err('Could not open image.');};
       img.src=blobURL;
     }
     updateEstimate();
   }
+
+  // Document Crop & Perspective Straighten Canvas Logic
   function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
   function imageBounds(){
     if(!image)return null;
@@ -818,52 +606,29 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
   }
   function rectToQuad(r){return [{x:r.x,y:r.y},{x:r.x+r.w,y:r.y},{x:r.x+r.w,y:r.y+r.h},{x:r.x,y:r.y+r.h}];}
   function quadBounds(q){const xs=q.map(p=>p.x),ys=q.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y};}
-  function initializeCrop(mode='rectangle'){
+  function initializeCrop(){
     const b=imageBounds();if(!b)return;
     const mx=Math.min(34,b.w*.055),my=Math.min(34,b.h*.055);
     cropRect={x:b.x+mx,y:b.y+my,w:Math.max(30,b.w-2*mx),h:Math.max(30,b.h-2*my)};
-    cropQuad=rectToQuad(cropRect);cropMode=mode;
-    updateCropButtons();
-    $('cropStatus').textContent=mode==='perspective'?'Perspective crop selected · move the four corners onto the paper edges':'A4 crop selected · adjust the crop frame';
-  }
-  function updateCropButtons(){
-    $('originalMode').classList.toggle('active',cropMode==='none');
-    $('rectangleMode').classList.toggle('active',cropMode==='rectangle');
-    $('perspectiveMode').classList.toggle('active',cropMode==='perspective');
+    cropQuad=rectToQuad(cropRect);cropMode='perspective';
+    $('perspectiveMode').classList.add('active');$('rectangleMode').classList.remove('active');
   }
   function pathForQuad(q){ctx.beginPath();ctx.moveTo(q[0].x,q[0].y);for(let i=1;i<q.length;i++)ctx.lineTo(q[i].x,q[i].y);ctx.closePath();}
   function paint(){
     ctx.fillStyle='#0b1220';ctx.fillRect(0,0,preview.width,preview.height);
-    if(!image){ctx.fillStyle='#c6d8ef';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillText('Choose or capture a document photo',preview.width/2,preview.height/2);return;}
+    if(!image)return;
     const b=imageBounds();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(image,b.x,b.y,b.w,b.h);
-    if(cropMode==='none'){$('cropStatus').textContent='Original picture selected · no crop will be applied';return;}
     if(cropMode==='perspective'&&cropQuad){
       const q=cropQuad;
       ctx.fillStyle='rgba(3,10,22,.62)';ctx.fillRect(0,0,preview.width,preview.height);
       ctx.save();pathForQuad(q);ctx.clip();ctx.drawImage(image,b.x,b.y,b.w,b.h);ctx.restore();
-      ctx.save();pathForQuad(q);ctx.clip();ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;
-      for(let t=1;t<3;t++){
-        const f=t/3;
-        const top={x:q[0].x+(q[1].x-q[0].x)*f,y:q[0].y+(q[1].y-q[0].y)*f};
-        const bottom={x:q[3].x+(q[2].x-q[3].x)*f,y:q[3].y+(q[2].y-q[3].y)*f};
-        ctx.beginPath();ctx.moveTo(top.x,top.y);ctx.lineTo(bottom.x,bottom.y);ctx.stroke();
-        const left={x:q[0].x+(q[3].x-q[0].x)*f,y:q[0].y+(q[3].y-q[0].y)*f};
-        const right={x:q[1].x+(q[2].x-q[1].x)*f,y:q[1].y+(q[2].y-q[1].y)*f};
-        ctx.beginPath();ctx.moveTo(left.x,left.y);ctx.lineTo(right.x,right.y);ctx.stroke();
-      }
-      ctx.restore();ctx.save();pathForQuad(q);ctx.strokeStyle='#54f0c0';ctx.lineWidth=4;ctx.stroke();ctx.restore();
-      const edges=[[0,1],[1,2],[2,3],[3,0]];
-      edges.forEach(([a,c])=>{const x=(q[a].x+q[c].x)/2,y=(q[a].y+q[c].y)/2;ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fillStyle='#a7ffe5';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#078e6e';ctx.stroke();});
+      ctx.save();pathForQuad(q);ctx.strokeStyle='#54f0c0';ctx.lineWidth=4;ctx.stroke();ctx.restore();
       q.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,12,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#078e6e';ctx.stroke();ctx.fillStyle='#075a49';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x,p.y);});
-      $('cropStatus').textContent='Perspective crop ready • drag corners 1–4 to fit the page';
     }else if(cropRect){
       const r=cropRect;ctx.fillStyle='rgba(3,10,22,.62)';ctx.fillRect(0,0,preview.width,preview.height);
       ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,r.h);ctx.clip();ctx.drawImage(image,b.x,b.y,b.w,b.h);ctx.restore();
-      ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,r.h);ctx.clip();ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;
-      for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(r.x+r.w*i/3,r.y);ctx.lineTo(r.x+r.w*i/3,r.y+r.h);ctx.stroke();ctx.beginPath();ctx.moveTo(r.x,r.y+r.h*i/3);ctx.lineTo(r.x+r.w,r.y+r.h*i/3);ctx.stroke();}ctx.restore();
       ctx.strokeStyle='#54f0c0';ctx.lineWidth=4;ctx.strokeRect(r.x,r.y,r.w,r.h);
-      [[r.x,r.y],[r.x+r.w/2,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h/2],[r.x+r.w,r.y+r.h/2],[r.x,r.y+r.h],[r.x+r.w/2,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#078e6e';ctx.stroke();});
-      $('cropStatus').textContent=`Rectangle crop • ${Math.round(r.w/b.scale)} × ${Math.round(r.h/b.scale)} source pixels`;
+      [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#078e6e';ctx.stroke();});
     }
   }
   function canvasPoint(e){const rect=preview.getBoundingClientRect();return{x:(e.clientX-rect.left)*preview.width/rect.width,y:(e.clientY-rect.top)*preview.height/rect.height};}
@@ -872,18 +637,16 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
   function hitRect(x,y){
     const r=cropRect,t=25;const points=[['nw',r.x,r.y],['ne',r.x+r.w,r.y],['sw',r.x,r.y+r.h],['se',r.x+r.w,r.y+r.h]];
     for(const [name,hx,hy] of points)if(Math.hypot(x-hx,y-hy)<=t)return name;
-    if(Math.abs(y-r.y)<=t&&x>=r.x-t&&x<=r.x+r.w+t)return 'n';if(Math.abs(y-(r.y+r.h))<=t&&x>=r.x-t&&x<=r.x+r.w+t)return 's';
-    if(Math.abs(x-r.x)<=t&&y>=r.y-t&&y<=r.y+r.h+t)return 'w';if(Math.abs(x-(r.x+r.w))<=t&&y>=r.y-t&&y<=r.y+r.h+t)return 'e';
     if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return 'move';return 'new';
   }
-  function pointSegmentDistance(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;if(!len)return Math.hypot(p.x-a.x,p.y-a.y);const t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/len,0,1);return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy));}
   function pointInQuad(p,q){let inside=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],b=q[j];if(((a.y>p.y)!==(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y+1e-12)+a.x))inside=!inside;}return inside;}
-  function hitQuad(x,y){const p={x,y},q=cropQuad;if(!q)return 'new';for(let i=0;i<4;i++)if(Math.hypot(x-q[i].x,y-q[i].y)<=29)return 'corner'+i;const edgeNames=['top','right','bottom','left'];for(let i=0;i<4;i++)if(pointSegmentDistance(p,q[i],q[(i+1)%4])<=18)return edgeNames[i];if(pointInQuad(p,q))return 'move';return 'new';}
+  function hitQuad(x,y){const p={x,y},q=cropQuad;if(!q)return 'new';for(let i=0;i<4;i++)if(Math.hypot(x-q[i].x,y-q[i].y)<=29)return 'corner'+i;if(pointInQuad(p,q))return 'move';return 'new';}
   function clampPoint(p,b){return{x:clamp(p.x,b.x,b.x+b.w),y:clamp(p.y,b.y,b.y+b.h)};}
   function validQuad(q){let sign=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],cross=(b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x);if(Math.abs(cross)<12)return false;const next=Math.sign(cross);if(sign&&next!==sign)return false;sign=next;}return true;}
   function moveQuadWithinBounds(q,dx,dy,b){const bounds=quadBounds(q);dx=clamp(dx,b.x-bounds.x,b.x+b.w-(bounds.x+bounds.w));dy=clamp(dy,b.y-bounds.y,b.y+b.h-(bounds.y+bounds.h));return q.map(p=>({x:p.x+dx,y:p.y+dy}));}
+
   preview.addEventListener('pointerdown',e=>{
-    if(!image||cropMode==='none')return;const p=canvasPoint(e),b=imageBounds();if(!insideBounds(p,b))return;
+    if(!image)return;const p=canvasPoint(e),b=imageBounds();if(!insideBounds(p,b))return;
     if(cropMode==='perspective'){
       const mode=hitQuad(p.x,p.y);cropDrag={perspective:true,mode,startX:p.x,startY:p.y,originalQuad:cropQuad.map(v=>({...v}))};
       if(mode==='new')cropQuad=[{...p},{...p},{...p},{...p}];
@@ -894,7 +657,7 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
     preview.setPointerCapture(e.pointerId);paint();
   });
   preview.addEventListener('pointermove',e=>{
-    if(!cropDrag||!image||cropMode==='none')return;const p=canvasPoint(e),b=imageBounds(),d=cropDrag,dx=p.x-d.startX,dy=p.y-d.startY;
+    if(!cropDrag||!image)return;const p=canvasPoint(e),b=imageBounds(),d=cropDrag,dx=p.x-d.startX,dy=p.y-d.startY;
     if(d.perspective){
       const o=d.originalQuad;let candidate;
       if(d.mode==='move')candidate=moveQuadWithinBounds(o,dx,dy,b);
@@ -902,18 +665,11 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
         const a=clampPoint({x:d.startX,y:d.startY},b),z=clampPoint(p,b),left=Math.min(a.x,z.x),right=Math.max(a.x,z.x),top=Math.min(a.y,z.y),bottom=Math.max(a.y,z.y);
         candidate=[{x:left,y:top},{x:right,y:top},{x:right,y:bottom},{x:left,y:bottom}];
       }else if(d.mode.startsWith('corner')){const idx=Number(d.mode.slice(6));candidate=o.map(v=>({...v}));candidate[idx]=clampPoint(p,b);}
-      else{
-        const edgeMap={top:[0,1],right:[1,2],bottom:[2,3],left:[3,0]},ids=edgeMap[d.mode];candidate=o.map(v=>({...v}));
-        if(ids){ids.forEach(idx=>candidate[idx]=clampPoint({x:o[idx].x+dx,y:o[idx].y+dy},b));}
-      }
       if(candidate&&validQuad(candidate))cropQuad=candidate;
     }else{
       const o=d.original,min=32;
       if(d.mode==='move')cropRect=cropWithinBounds({x:o.x+dx,y:o.y+dy,w:o.w,h:o.h},b);
-      else if(d.mode==='new'){
-        const px=clamp(p.x,b.x,b.x+b.w),py=clamp(p.y,b.y,b.y+b.h),sx=clamp(d.startX,b.x,b.x+b.w),sy=clamp(d.startY,b.y,b.y+b.h);
-        let left=Math.min(sx,px),top=Math.min(sy,py),right=Math.max(sx,px),bottom=Math.max(sy,py);if(right-left<min)right=Math.min(b.x+b.w,left+min);if(bottom-top<min)bottom=Math.min(b.y+b.h,top+min);cropRect={x:left,y:top,w:right-left,h:bottom-top};
-      }else{
+      else{
         let left=o.x,right=o.x+o.w,top=o.y,bottom=o.y+o.h;
         if(d.mode.includes('w'))left=clamp(o.x+dx,b.x,right-min);if(d.mode.includes('e'))right=clamp(o.x+o.w+dx,left+min,b.x+b.w);if(d.mode.includes('n'))top=clamp(o.y+dy,b.y,bottom-min);if(d.mode.includes('s'))bottom=clamp(o.y+o.h+dy,top+min,b.y+b.h);cropRect={x:left,y:top,w:right-left,h:bottom-top};
       }
@@ -921,46 +677,17 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
     paint();
   });
   function stopCropDrag(){if(cropDrag){cropDrag=null;paint();}}
-  preview.addEventListener('pointerup',stopCropDrag);preview.addEventListener('pointercancel',stopCropDrag);preview.addEventListener('lostpointercapture',stopCropDrag);
-  function setCropMode(mode){
-    if(!image)return;
-    if(mode==='none'){
-      cropRect=null;cropQuad=null;cropDrag=null;cropMode='none';updateCropButtons();
-      $('cropStatus').textContent='Original picture selected · no crop will be applied';paint();return;
-    }
-    if(cropMode==='none'||(!cropRect&&!cropQuad)){initializeCrop(mode);paint();return;}
-    if(mode==='perspective'&&cropRect)cropQuad=rectToQuad(cropRect);
-    else if(mode==='rectangle'&&cropQuad){const r=quadBounds(cropQuad);cropRect={...r};}
-    cropMode=mode;updateCropButtons();paint();
-  }
-  $('originalMode').addEventListener('click',()=>setCropMode('none'));
-  $('perspectiveMode').addEventListener('click',()=>setCropMode('perspective'));
-  $('rectangleMode').addEventListener('click',()=>setCropMode('rectangle'));
-  $('resetCrop').addEventListener('click',()=>setCropMode('none'));
-  async function rotatePicture(degrees){
-    if(!image)return;
-    try{
-      const source=image,canvas=document.createElement('canvas');
-      canvas.width=source.naturalHeight;canvas.height=source.naturalWidth;
-      const c=canvas.getContext('2d');c.translate(canvas.width/2,canvas.height/2);c.rotate(degrees*Math.PI/180);
-      c.drawImage(source,-source.naturalWidth/2,-source.naturalHeight/2);
-      const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not rotate this picture.')),'image/jpeg',0.96));
-      const url=URL.createObjectURL(blob),rotated=new Image();
-      await new Promise((resolve,reject)=>{rotated.onload=resolve;rotated.onerror=()=>reject(new Error('Could not load the rotated picture.'));rotated.src=url;});
-      if(processedImageUrl)URL.revokeObjectURL(processedImageUrl);
-      processedImageUrl=url;image=rotated;rotationChanged=true;setCropMode('none');
-      $('fileMeta').textContent=(file.size/1024/1024).toFixed(2)+' MB · Picture rotated · No crop';
-      paint();
-    }catch(e){err(e.message||'Unable to rotate picture.');}
-  }
-  $('rotateLeft').addEventListener('click',()=>rotatePicture(-90));
-  $('rotateRight').addEventListener('click',()=>rotatePicture(90));
-  document.querySelectorAll('[data-orient]').forEach(btn=>btn.addEventListener('click',()=>{orientation=btn.dataset.orient;printOrientation=orientation;document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('input[name="printOrientation"]').forEach(x=>x.checked=x.value===printOrientation);}));
+  preview.addEventListener('pointerup',stopCropDrag);preview.addEventListener('pointercancel',stopCropDrag);
+  $('perspectiveMode').addEventListener('click',()=>{cropMode='perspective';cropQuad=rectToQuad(cropRect);$('perspectiveMode').classList.add('active');$('rectangleMode').classList.remove('active');paint();});
+  $('rectangleMode').addEventListener('click',()=>{cropMode='rectangle';cropRect=quadBounds(cropQuad);$('rectangleMode').classList.add('active');$('perspectiveMode').classList.remove('active');paint();});
+  $('resetCrop').addEventListener('click',()=>{initializeCrop();paint();});
+  document.querySelectorAll('[data-orient]').forEach(btn=>btn.addEventListener('click',()=>{orientation=btn.dataset.orient;document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('active',x===btn));}));
   document.querySelectorAll('[data-scan]').forEach(btn=>btn.addEventListener('click',()=>{scanMode=btn.dataset.scan;document.querySelectorAll('[data-scan]').forEach(x=>x.classList.toggle('active',x===btn));}));
+
   function solveHomography(dst,src){
     const A=[],B=[];
     for(let i=0;i<4;i++){const u=dst[i].x,v=dst[i].y,x=src[i].x,y=src[i].y;A.push([u,v,1,0,0,0,-x*u,-x*v]);B.push(x);A.push([0,0,0,u,v,1,-y*u,-y*v]);B.push(y);}
-    for(let col=0;col<8;col++){let pivot=col;for(let r=col+1;r<8;r++)if(Math.abs(A[r][col])>Math.abs(A[pivot][col]))pivot=r;if(Math.abs(A[pivot][col])<1e-10)throw new Error('The four crop corners overlap. Move them onto the four document corners and try again.');[A[col],A[pivot]]=[A[pivot],A[col]];[B[col],B[pivot]]=[B[pivot],B[col]];const div=A[col][col];for(let c=col;c<8;c++)A[col][c]/=div;B[col]/=div;for(let r=0;r<8;r++){if(r===col)continue;const factor=A[r][col];for(let c=col;c<8;c++)A[r][c]-=factor*A[col][c];B[r]-=factor*B[col];}}
+    for(let col=0;col<8;col++){let pivot=col;for(let r=col+1;r<8;r++)if(Math.abs(A[r][col])>Math.abs(A[pivot][col]))pivot=r;if(Math.abs(A[pivot][col])<1e-10)throw new Error('Crop corners overlap.');[A[col],A[pivot]]=[A[pivot],A[col]];[B[col],B[pivot]]=[B[pivot],B[col]];const div=A[col][col];for(let c=col;c<8;c++)A[col][c]/=div;B[col]/=div;for(let r=0;r<8;r++){if(r===col)continue;const factor=A[r][col];for(let c=col;c<8;c++)A[r][c]-=factor*A[col][c];B[r]-=factor*B[col];}}
     return B;
   }
   function warpPerspectiveToA4(out,dx,dy,dw,dh,sourceCorners){
@@ -978,8 +705,7 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
     oc.putImageData(result,0,0);
   }
   async function croppedBlob(){
-    if(!image||(!cropRect&&!cropQuad))throw new Error('Choose a photo and adjust the crop area first.');
-    const b=imageBounds(),out=document.createElement('canvas');out.width=printOrientation==='portrait'?1654:2339;out.height=printOrientation==='portrait'?2339:1654;
+    const b=imageBounds(),out=document.createElement('canvas');out.width=orientation==='portrait'?1654:2339;out.height=orientation==='portrait'?2339:1654;
     const dc=out.getContext('2d',{alpha:false});dc.fillStyle='#fff';dc.fillRect(0,0,out.width,out.height);
     const margin=.035,maxW=out.width*(1-margin*2),maxH=out.height*(1-margin*2);let dx,dy,dw,dh;
     if(cropMode==='perspective'){
@@ -988,171 +714,111 @@ body{background:radial-gradient(ellipse at 8% 5%,rgba(126,87,194,.10),transparen
       warpPerspectiveToA4(out,dx,dy,dw,dh,sourceCorners);
     }else{
       const sx=clamp((cropRect.x-b.x)/b.scale,0,image.naturalWidth),sy=clamp((cropRect.y-b.y)/b.scale,0,image.naturalHeight),sw=clamp(cropRect.w/b.scale,1,image.naturalWidth-sx),sh=clamp(cropRect.h/b.scale,1,image.naturalHeight-sy);
-      const fit=Math.min(maxW/sw,maxH/sh);dw=Math.max(1,Math.round(sw*fit));dh=Math.max(1,Math.round(sh*fit));dx=Math.round((out.width-dw)/2);dy=Math.round((out.height-dh)/2);dc.imageSmoothingEnabled=true;dc.imageSmoothingQuality='high';dc.drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh);
+      const fit=Math.min(maxW/sw,maxH/sh);dw=Math.max(1,Math.round(sw*fit));dh=Math.max(1,Math.round(sh*fit));dx=Math.round((out.width-dw)/2);dy=Math.round((out.height-dh)/2);dc.drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh);
     }
-    if(scanMode==='bw'||printColorMode==='bw'||scanMode==='enhanced'){
+    if(scanMode!=='color'){
       const pixels=dc.getImageData(dx,dy,dw,dh),data=pixels.data;
-      for(let i=0;i<data.length;i+=4){
-        if(scanMode==='bw'){
-          const lum=.299*data[i]+.587*data[i+1]+.114*data[i+2];
-          const value=lum>=178?255:0;data[i]=data[i+1]=data[i+2]=value;
-        }else if(printColorMode==='bw'){
-          const lum=.299*data[i]+.587*data[i+1]+.114*data[i+2];
-          const value=lum>224?255:clamp((lum-128)*1.42+128,0,255);data[i]=data[i+1]=data[i+2]=value;
-        }else if(scanMode==='enhanced'){
-          for(let ch=0;ch<3;ch++)data[i+ch]=data[i+ch]>224?255:clamp((data[i+ch]-128)*1.18+128,0,255);
-        }
-      }
+      for(let i=0;i<data.length;i+=4){const lum=.299*data[i]+.587*data[i+1]+.114*data[i+2];let value;if(scanMode==='bw')value=lum>=178?255:0;else value=lum>224?255:clamp((lum-128)*1.42+128,0,255);data[i]=data[i+1]=data[i+2]=value;}
       dc.putImageData(pixels,dx,dy);
     }
-    return await new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(new Error('Unable to create the scanned A4 image.')),'image/jpeg',.94));
+    return await new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(new Error('Scan failed.')),'image/jpeg',.94));
   }
-  async function currentPictureBlob(){
-    if(cropMode==='perspective'||cropMode==='rectangle')return await croppedBlob();
-    if(!rotationChanged)return file;
-    const out=document.createElement('canvas');out.width=image.naturalWidth;out.height=image.naturalHeight;
-    out.getContext('2d').drawImage(image,0,0);
-    return await new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(new Error('Unable to prepare the rotated picture.')),'image/jpeg',0.96));
-  }
+
+  // Camera Handlers
   async function stopCamera(){
-    if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}
-    const video=$('cameraVideo');if(video)video.srcObject=null;
+    if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
     $('cameraModal').classList.remove('show');
   }
   async function openCamera(){
     clearError();
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('cameraInput').value='';$('cameraInput').click();return;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('cameraInput').click();return;}
     try{
       cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
       $('cameraVideo').srcObject=cameraStream;$('cameraModal').classList.add('show');
-      $('cameraMessage').textContent='Position all four document edges inside the view, then capture.';
       await $('cameraVideo').play().catch(()=>{});
-      $('capturePhoto').focus();
-    }catch(e){
-      await stopCamera();
-      err('Live camera could not open. Your device camera or file picker will open instead. If asked, allow camera access.');
-      $('cameraInput').value='';$('cameraInput').click();
-    }
+    }catch(e){await stopCamera();$('cameraInput').click();}
   }
-  $('cameraClose').addEventListener('click',stopCamera);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cameraStream)stopCamera();});
-  $('cameraCancel').addEventListener('click',stopCamera);
-  $('capturePhoto').addEventListener('click',()=>{
-    const video=$('cameraVideo');
-    if(!cameraStream||!video.videoWidth){$('cameraMessage').textContent='Camera is starting. Please wait a moment and try again.';return;}
-    const capture=document.createElement('canvas');capture.width=video.videoWidth;capture.height=video.videoHeight;
-    capture.getContext('2d',{alpha:false}).drawImage(video,0,0,capture.width,capture.height);
-    capture.toBlob(async blob=>{
-      if(!blob){err('Could not capture the photo. Please try again.');return;}
-      const capturedFile=new File([blob],`document-photo-${Date.now()}.jpg`,{type:'image/jpeg'});
-      await stopCamera();choose(capturedFile);
-    },'image/jpeg',.96);
-  });
-  $('cameraBtn').onclick=()=>{openCamera();};
+  $('cameraClose').onclick=stopCamera;$('cameraCancel').onclick=stopCamera;
+  $('capturePhoto').onclick=()=>{
+    const v=$('cameraVideo');if(!cameraStream||!v.videoWidth)return;
+    const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+    c.getContext('2d').drawImage(v,0,0);
+    c.toBlob(async b=>{const f=new File([b],`scan-${Date.now()}.jpg`,{type:'image/jpeg'});await stopCamera();choose(f);},'image/jpeg',.96);
+  };
+  $('cameraBtn').onclick=openCamera;
   $('cameraInput').onchange=e=>choose(e.target.files[0]);
-  window.addEventListener('pagehide',()=>{if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());});
-  async function loadConfig(){
-    try{
-      const response=await fetch(apiPath('/api/config'),{
-        cache:'no-store', headers:ngrokHeaders(), mode: API_ROOT ? 'cors' : 'same-origin'
-      });
-      if(!response.ok)throw new Error('Unable to connect to print server.');
-      config=await response.json();
-      const directPrint = config.direct_print === true;
-      $('introPrintMode').textContent = directPrint
-        ? 'Upload a photo or PDF from your phone. Direct Print is ON: orders are sent to the printer automatically without admin release.'
-        : 'Upload a photo or PDF from your phone. Direct Print is OFF: Owner must release your order before printing.';
-      $('queueModeNote').textContent = directPrint
-        ? 'Direct Print is ON. Your order will be sent to the printer automatically. Pay the calculated amount by UPI now or after order submission, or pay at the counter.'
-        : 'Direct Print is OFF. Your order waits for admin release. Pay the calculated amount by UPI now or after order submission, or pay at the counter.';
-      $('limit').textContent=config.max_file_mb;
-      $('copies').max=config.max_copies;
-      const duplexAllowed=config.duplex_enabled===true;
-      $('duplexOption').classList.toggle('enabled',duplexAllowed);
-      $('duplexHelp').textContent=duplexAllowed?'Two-sided printing is enabled by the shop. Choose one-sided or two-sided.':'Two-sided printing is currently disabled by the shop admin.';
-      if(!duplexAllowed){printDuplex=false;document.querySelector('input[name="printDuplex"][value="0"]').checked=true;}
-      const needsPin = config.pin_required === true;
-      $('pinbox').classList.toggle('show',needsPin);
-      $('pin').disabled = !needsPin;
-      $('pin').required = needsPin;
-      if (!needsPin) $('pin').value = '';
-      updateEstimate();
-      return true;
-    }catch(e){
-      err('Could not connect to the print server at '+(API_ROOT || location.origin)+'. Please ask Owner to check the PC app, ngrok and the configured tunnel URL.');
-      return false;
-    }
-  }
+
   $('pin').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);});
+
+  // 3. Submit Print Order to Shop's PC
   $('submit').addEventListener('click',async()=>{
-    unlockSuccessSound();
-    clearError();
+    unlockSuccessSound();clearError();
     if(!file){err('Please choose an image or PDF first.');return;}
-    // Always fetch current admin setting before accepting an order. If the admin
-    // changed the switch while the page was open, show/hide the gate correctly.
     if(!await loadConfig()) return;
     const c=numCopies();setCopies(c);
     if(config.pin_required && !/^\d{6}$/.test($('pin').value.trim())){
-      err('Enter the 6-digit customer PIN shown to the shopkeeper on the PC.');
-      $('pin').focus();return;
+      err('Enter the 6-digit customer PIN shown on the shop PC.');$('pin').focus();return;
     }
-    const button=$('submit');button.disabled=true;button.textContent='Uploading your document…';
+    const button=$('submit');button.disabled=true;button.textContent='Uploading document…';
     try{
       const form=new FormData();
       const isPdf=file.name.toLowerCase().endsWith('.pdf');
-      if(isPdf){form.append('document',file,file.name);}else{
-        const prepared=await currentPictureBlob();
-        const edited=(cropMode!=='none'||rotationChanged);
-        const outputName=edited?file.name.replace(/\.[^.]+$/,'')+(cropMode==='none'?'-rotated.jpg':'-A4.jpg'):file.name;
-        form.append('document',prepared,outputName);
-      }
+      if(isPdf){form.append('document',file,file.name);}
+      else{const cropped=await croppedBlob();form.append('document',cropped,file.name.replace(/\.[^.]+$/,'')+'-A4.jpg');}
       form.append('copies',String(c));
-      form.append('color_mode',printColorMode);
-      form.append('orientation',printOrientation);
-      form.append('duplex',printDuplex?'1':'0');
+      form.append('color_mode',colorMode);
+      form.append('orientation',orientation);
+      form.append('duplex',duplexMode);
       if(config.pin_required)form.append('pin',$('pin').value.trim());
+
       const res=await fetch(apiPath('/api/upload'),{
-        method:'POST', body:form, headers:ngrokHeaders(), mode: API_ROOT ? 'cors' : 'same-origin'
+        method:'POST', body:form, headers:ngrokHeaders(), mode:'cors'
       });
       const data=await res.json().catch(()=>({}));
-      if(!res.ok)throw new Error(data.error||'Upload failed. Please try again.');
+      if(!res.ok)throw new Error(data.error||'Upload failed.');
+
+      lastOrderAmount = Number(data.total_amount || 0);
       $('orderCode').textContent=data.order_id;
-      lastOrderId=String(data.order_id||'');lastOrderAmount=Number(data.total_amount);
-      $('successPayBtn').textContent='Pay '+price(lastOrderAmount)+' via UPI';
-      $('successPaymentStatus').textContent='Pay this exact order total using any supported UPI app, or pay at the counter. UPI payment is not automatically verified by this website.';
-      const directPrint = data.direct_print === true;
-      $('successPrintMessage').textContent = directPrint
-        ? 'Direct Print is ON. Your order is in the automatic print queue and will be sent to the printer when it is ready. You can pay the exact amount by UPI below or at the counter.'
-        : 'Direct Print is OFF. Your order is waiting in the PC print queue. Owner must release it before printing. You can pay the exact amount by UPI below or at the counter.';
+      $('resultAmount').textContent=price(lastOrderAmount);
+      $('successPrintMessage').textContent = data.direct_print
+        ? 'Direct Print is ON. Your document is printing automatically.'
+        : 'Direct Print is OFF. Show your Order Number at the counter to print.';
+
+      // Show exact-amount UPI link on success screen if UPI is ON for this shop
+      if (shopProfile?.upi_enabled && shopProfile?.upi_id && lastOrderAmount > 0) {
+        const upiId = encodeURIComponent(shopProfile.upi_id.trim());
+        const payee = encodeURIComponent((shopProfile.shop_name || 'PRINT SHOP').toUpperCase());
+        const note = encodeURIComponent(`Order ${data.order_id}`);
+        $('successUpiDirect').href = `upi://pay?pa=${upiId}&pn=${payee}&am=${lastOrderAmount.toFixed(2)}&cu=INR&tn=${note}`;
+        $('successUpiDirect').classList.remove('hidden');
+      } else {
+        $('successUpiDirect').classList.add('hidden');
+      }
+
       $('formBody').classList.add('hidden');$('intro').classList.add('hidden');
-      $('success').classList.add('show');playSuccessSound();startReturnTimer();
+      $('success').classList.add('show');playSuccessSound();
       window.scrollTo({top:0,behavior:'smooth'});
     }catch(e){
-      err(e.message||'Upload failed. Please ask the counter Owner.');
-      if(config.pin_required && /PIN/i.test(String(e.message||''))) $('pin').focus();
+      err(e.message||'Upload failed.');
+    }finally{
+      button.disabled=false;button.textContent='Send to print queue →';
     }
-    finally{button.disabled=false;button.textContent='Send to print queue →';}
   });
-  async function resetCustomerHome(){
-    cancelReturnTimer();
-    if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
-    ++quoteSequence;++estimateSequence;clearTimeout(estimateTimer);file=null;image=null;documentPages=null;currentEstimateAmount=null;lastOrderAmount=null;lastOrderId='';pendingPaymentAmount=null;estimateFailed=false;cropRect=null;cropQuad=null;cropDrag=null;cropMode='none';rotationChanged=false;if(processedImageUrl){URL.revokeObjectURL(processedImageUrl);processedImageUrl=null;}orientation='portrait';printOrientation='portrait';printColorMode='bw';printDuplex=false;scanMode='color';setCopies(1);$('pin').value='';
-    $('pdfInlinePreview').src='about:blank';$('pdfInlinePreview').classList.remove('show');$('imageTools').classList.remove('hidden');$('cropZone').classList.remove('show');updateCropButtons();
-    document.querySelectorAll('[data-orient]').forEach(x=>x.classList.toggle('active',x.dataset.orient===orientation));
-    document.querySelectorAll('[data-scan]').forEach(x=>x.classList.toggle('active',x.dataset.scan===scanMode));
-    document.querySelectorAll('input[name="printColor"]').forEach(x=>x.checked=x.value==='bw');
-    document.querySelectorAll('input[name="printOrientation"]').forEach(x=>x.checked=x.value==='portrait');
-    document.querySelectorAll('input[name="printDuplex"]').forEach(x=>x.checked=x.value==='0');
-    paint();$('selected').classList.remove('show');$('cropZone').classList.remove('show');
-    syncPaymentUI();$('success').classList.remove('show');$('formBody').classList.remove('hidden');$('intro').classList.remove('hidden');
+
+  $('again').addEventListener('click',async()=>{
+    file=null;image=null;documentPages=null;setCopies(1);$('pin').value='';
+    $('selected').classList.remove('show');$('cropZone').classList.remove('show');
+    $('success').classList.remove('show');$('formBody').classList.remove('hidden');$('intro').classList.remove('hidden');
     clearError();await loadConfig();window.scrollTo({top:0,behavior:'smooth'});
-  }
-  $('again').addEventListener('click',resetCustomerHome);
-  // Re-read the server setting when customers return to an already-open tab.
-  window.addEventListener('focus',()=>{if(!$('formBody').classList.contains('hidden'))loadConfig();});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden && !$('formBody').classList.contains('hidden'))loadConfig();});
-  loadConfig();
+  });
+
+  // Boot sequence: Load shop from Firebase -> Connect to Shop PC
+  (async () => {
+    if (await loadShopFromCloud()) {
+      await loadConfig();
+    }
+  })();
 })();
 </script>
 </body>
-</html>)
+</html>
