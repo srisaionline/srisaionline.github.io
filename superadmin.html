@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Admin • Sri Sai Print Service SaaS</title>
+<style>
+:root{
+  --bg:#0b1220;--panel:#142039;--panel2:#1b2b4b;--line:#26395e;
+  --fg:#eaf2ff;--mute:#94a8c4;--mint:#20c997;--blue:#4b95ff;--red:#ff6b80;--amber:#f5b041;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;font-weight:700;padding:9px 14px;transition:.15s}
+button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-mint{background:var(--mint);color:#09261d}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-red{background:var(--red);color:#2b0910}
+.btn-amber{background:var(--amber);color:#291a03}
+.btn-ghost{background:var(--panel2);color:var(--fg);border:1px solid var(--line)}
+.btn-sm{padding:6px 10px;font-size:12px}
+
+/* Login Screen */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{width:min(100%,410px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 50px #0006}
+.login-card h1{margin:0 0 6px;font-size:22px}
+.login-card p{margin:0 0 20px;color:var(--mute);font-size:13px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:10px 12px;border-radius:9px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mint)}
+
+/* Main App Layout */
+.hidden{display:none!important}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-badge{width:38px;height:38px;border-radius:10px;background:#20c99722;color:var(--mint);display:grid;place-items:center;font-size:20px;font-weight:900}
+.brand h2{margin:0;font-size:18px}
+.brand span{font-size:12px;color:var(--mute)}
+.wrap{max-width:1360px;margin:0 auto;padding:20px}
+
+/* KPI Strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat small{display:block;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.6px;text-transform:uppercase}
+.stat strong{display:block;font-size:26px;margin-top:6px}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{background:var(--panel);color:var(--mute);border:1px solid var(--line);padding:10px 16px;border-radius:10px}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Table */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;overflow:hidden}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:9px 12px;border-radius:9px;min-width:250px}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.6px;background:var(--panel2)}
+tr:hover td{background:#ffffff05}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.pill-on{background:#20c99725;color:var(--mint)}
+.pill-off{background:#ff6b8025;color:var(--red)}
+.pill-plan{background:#4b95ff25;color:#7cb3ff}
+.pill-warn{background:#f5b04125;color:var(--amber)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.actions-cell{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Complaints & Messages Grid */
+.grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+.ticket{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.ticket-meta{font-size:11px;color:var(--mute);margin-bottom:8px}
+.ticket-body{font-size:13px;line-height:1.5;margin-bottom:10px;white-space:pre-wrap}
+.reply-box{display:flex;gap:8px;margin-top:8px}
+.reply-box input{flex:1;background:var(--bg);border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:8px}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:#040812cc;display:grid;place-items:center;padding:16px;z-index:100;backdrop-filter:blur(4px)}
+.modal-card{width:min(100%,540px);max-height:90vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head h3{margin:0;font-size:18px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.row-2{grid-template-columns:1fr}}
+.alert{padding:10px 12px;border-radius:9px;font-size:12px;margin-bottom:14px;background:#ff6b8022;color:#ff9aa8;border:1px solid #ff6b8044}
+</style>
+</head>
+<body>
+
+<!-- SUPER ADMIN LOGIN -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <h1>◆ Sri Sai Super Admin</h1>
+    <p>Sign in with your Firebase Admin email &amp; password to manage Xerox shops, subscriptions, and support.</p>
+    <div id="loginError" class="alert hidden"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label>Admin Email</label>
+        <input type="email" id="adminEmail" required placeholder="admin@srisai.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="adminPass" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-mint" style="width:100%;padding:12px">Sign In to Super Admin →</button>
+    </form>
+  </div>
+</div>
+
+<!-- SUPER ADMIN DASHBOARD -->
+<div id="appView" class="hidden">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">◆</div>
+      <div>
+        <h2>Sri Sai Print Service • Super Admin</h2>
+        <span>Multi-Shop License, Auto-Cutoff &amp; Support Control</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span id="adminUserLabel" style="font-size:12px;color:var(--mute)"></span>
+      <button class="btn-mint btn-sm" id="addShopBtn">+ Register New Shop</button>
+      <button class="btn-ghost btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- KPI Summary -->
+    <div class="stats">
+      <div class="stat"><small>Total Registered Shops</small><strong id="kpiTotalShops">0</strong></div>
+      <div class="stat"><small>Active / Enabled Shops</small><strong id="kpiActiveShops" style="color:var(--mint)">0</strong></div>
+      <div class="stat"><small>PCs Online (Last 5m)</small><strong id="kpiOnlineShops" style="color:var(--blue)">0</strong></div>
+      <div class="stat"><small>Open Complaints</small><strong id="kpiOpenTickets" style="color:var(--amber)">0</strong></div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="shopsTab">Shops &amp; Subscriptions</button>
+      <button class="tab" data-tab="complaintsTab">Complaints &amp; Messages</button>
+    </div>
+
+    <!-- TAB 1: SHOPS MANAGEMENT -->
+    <div id="shopsTab" class="card">
+      <div class="toolbar">
+        <input type="text" id="searchShop" placeholder="Search shop name, ID, phone, or UPI...">
+        <button class="btn-ghost btn-sm" id="refreshShopsBtn">↻ Refresh List</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Shop &amp; ID</th>
+              <th>Contact / UPI</th>
+              <th>Plan &amp; Expiry</th>
+              <th>Monthly Usage / Cutoff</th>
+              <th>UPI Option</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="shopsTableBody">
+            <tr><td colspan="7" style="text-align:center;color:var(--mute);padding:24px">Loading shops...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: COMPLAINTS & BROADCASTS -->
+    <div id="complaintsTab" class="hidden">
+      <div class="grid-2">
+        <!-- Incoming Shop Complaints -->
+        <div class="card">
+          <div class="toolbar">
+            <h3 style="margin:0;font-size:16px">Incoming Shop Complaints</h3>
+            <button class="btn-ghost btn-sm" id="refreshTicketsBtn">↻ Refresh</button>
+          </div>
+          <div id="complaintsList">Loading complaints...</div>
+        </div>
+
+        <!-- Send Message / Broadcast to Shops -->
+        <div class="card">
+          <h3 style="margin:0 0 12px;font-size:16px">Send Message to Shop(s)</h3>
+          <p style="font-size:12px;color:var(--mute);margin:0 0 14px">
+            Messages appear inside the shop owner's Windows Print Control app.
+          </p>
+          <form id="broadcastForm">
+            <div class="field">
+              <label>Recipient Shop</label>
+              <select id="msgTargetShop">
+                <option value="ALL">ALL SHOPS (Broadcast)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Title / Subject</label>
+              <input type="text" id="msgTitle" required placeholder="e.g., New Update Available / Renewal Reminder">
+            </div>
+            <div class="field">
+              <label>Message</label>
+              <textarea id="msgBody" rows="4" required placeholder="Write your message to the shop owner..."></textarea>
+            </div>
+            <button type="submit" class="btn-blue" style="width:100%">Send Message →</button>
+          </form>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+          <h4 style="margin:0 0 10px;font-size:14px;color:var(--mute)">Recent Sent Messages</h4>
+          <div id="broadcastHistory" style="max-height:260px;overflow-y:auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD / EDIT SHOP MODAL -->
+<div id="shopModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">Manage Shop</h3>
+      <button type="button" class="btn-ghost btn-sm" id="closeModalBtn">✕</button>
+    </div>
+    <form id="shopForm">
+      <input type="hidden" id="editMode" value="create">
+      <div class="row-2">
+        <div class="field">
+          <label>Shop ID (URL slug, no spaces)</label>
+          <input type="text" id="fShopId" required placeholder="e.g. ravi-xerox" pattern="[a-z0-9\-]+">
+        </div>
+        <div class="field">
+          <label>License Key (for Desktop Login)</label>
+          <input type="text" id="fLicenseKey" required>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Shop Name</label>
+          <input type="text" id="fShopName" required placeholder="e.g. Ravi Xerox & Online">
+        </div>
+        <div class="field">
+          <label>Owner Name</label>
+          <input type="text" id="fOwnerName" placeholder="e.g. Ravi Kumar">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>WhatsApp Number (with 91)</label>
+          <input type="text" id="fWhatsapp" placeholder="919876543210">
+        </div>
+        <div class="field">
+          <label>UPI ID</label>
+          <input type="text" id="fUpiId" placeholder="9876543210@ybl">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Subscription Plan</label>
+          <select id="fPlanType">
+            <option value="TRIAL">TRIAL (7 Days)</option>
+            <option value="MONTHLY">MONTHLY (30 Days)</option>
+            <option value="YEARLY">YEARLY (365 Days)</option>
+            <option value="LIFETIME">LIFETIME (Never Expires)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Expiry Date (leave blank for Lifetime)</label>
+          <input type="date" id="fExpiryDate">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Monthly Order Limit (0 = Unlimited)</label>
+          <input type="number" id="fMonthLimit" min="0" value="0">
+        </div>
+        <div class="field">
+          <label>Current Month Usage Count</label>
+          <input type="number" id="fMonthCount" min="0" value="0">
+        </div>
+      </div>
+      <div class="field">
+        <label>Google Review URL (Optional)</label>
+        <input type="url" id="fReviewUrl" placeholder="https://g.page/r/...">
+      </div>
+      <div style="display:flex;gap:18px;margin:12px 0 18px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
+          <input type="checkbox" id="fIsActive" checked> Shop Account Active
+        </label>
+        <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
+          <input type="checkbox" id="fUpiEnabled" checked> Enable UPI Payment Button
+        </label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" class="btn-ghost" id="cancelModalBtn">Cancel</button>
+        <button type="submit" class="btn-mint">Save Shop Settings</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore, collection, doc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, query, orderBy
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB4lxvpaVEOnXDfCpdbHKrP85k1Cd7a3VA",
+  authDomain: "srisai-print-saas.firebaseapp.com",
+  projectId: "srisai-print-saas",
+  storageBucket: "srisai-print-saas.firebasestorage.app",
+  messagingSenderId: "275093315424",
+  appId: "1:275093315424:web:69ad2e609233a582048805",
+  measurementId: "G-T2XPHVMLFM"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+let allShops = [];
+let allComplaints = [];
+
+// Auth State Listener
+onAuthStateChanged(auth, user => {
+  if (user) {
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    $('adminUserLabel').textContent = user.email;
+    loadAllData();
+  } else {
+    $('appView').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+  }
+});
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginError').classList.add('hidden');
+  try {
+    await signInWithEmailAndPassword(auth, $('adminEmail').value.trim(), $('adminPass').value);
+  } catch (err) {
+    $('loginError').textContent = err.message;
+    $('loginError').classList.remove('hidden');
+  }
+});
+
+$('logoutBtn').onclick = () => signOut(auth);
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    $('shopsTab').classList.toggle('hidden', btn.dataset.tab !== 'shopsTab');
+    $('complaintsTab').classList.toggle('hidden', btn.dataset.tab !== 'complaintsTab');
+  });
+});
+
+function genLicenseKey() {
+  const part = () => Math.floor(1000 + Math.random() * 9000);
+  return `SSP-${part()}-${part()}`;
+}
+
+function addDaysISO(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function isOnline(lastSeen) {
+  if (!lastSeen) return false;
+  return (Date.now() - new Date(lastSeen).getTime()) < 5 * 60 * 1000;
+}
+
+async function loadAllData() {
+  await Promise.all([loadShops(), loadComplaints(), loadBroadcasts()]);
+}
+
+async function loadShops() {
+  const snap = await getDocs(collection(db, 'shops'));
+  allShops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  allShops.sort((a, b) => (a.shop_name || '').localeCompare(b.shop_name || ''));
+
+  // Update KPIs
+  $('kpiTotalShops').textContent = allShops.length;
+  $('kpiActiveShops').textContent = allShops.filter(s => s.is_active !== false).length;
+  $('kpiOnlineShops').textContent = allShops.filter(s => isOnline(s.last_seen)).length;
+
+  // Populate Broadcast Target Dropdown
+  const sel = $('msgTargetShop');
+  sel.innerHTML = '<option value="ALL">ALL SHOPS (Broadcast)</option>' +
+    allShops.map(s => `<option value="${s.shop_id}">${s.shop_name} (${s.shop_id})</option>`).join('');
+
+  renderShopsTable();
+}
+
+function renderShopsTable() {
+  const term = $('searchShop').value.trim().toLowerCase();
+  const filtered = allShops.filter(s =>
+    !term ||
+    (s.shop_name || '').toLowerCase().includes(term) ||
+    (s.shop_id || '').toLowerCase().includes(term) ||
+    (s.whatsapp_number || '').includes(term) ||
+    (s.upi_id || '').toLowerCase().includes(term)
+  );
+
+  const tbody = $('shopsTableBody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--mute);padding:24px">No shops found. Click "+ Register New Shop" to add one.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(s => {
+    const online = isOnline(s.last_seen);
+    const active = s.is_active !== false;
+    const upiOn = s.upi_enabled === true;
+    const limit = Number(s.monthly_order_limit || 0);
+    const count = Number(s.current_month_count || 0);
+    const expired = s.plan_type !== 'LIFETIME' && s.expiry_date && new Date(s.expiry_date) < new Date();
+    const customerUrl = `https://srisaionline.github.io/?shop=${encodeURIComponent(s.shop_id)}`;
+
+    return `
+      <tr>
+        <td>
+          <strong>${s.shop_name || 'Unnamed'}</strong>
+          <span class="pill ${online ? 'pill-on' : 'pill-off'}" style="margin-left:6px">${online ? 'ONLINE' : 'OFFLINE'}</span>
+          <div class="mono" style="color:var(--mute);margin-top:3px">ID: ${s.shop_id} • Key: ${s.license_key || '—'}</div>
+        </td>
+        <td>
+          <div>WA: ${s.whatsapp_number || '—'}</div>
+          <div class="mono" style="color:var(--mute)">UPI: ${s.upi_id || '—'}</div>
+        </td>
+        <td>
+          <span class="pill pill-plan">${s.plan_type || 'MONTHLY'}</span>
+          <div style="font-size:12px;margin-top:4px;color:${expired ? 'var(--red)' : 'var(--mute)'}">
+            ${s.plan_type === 'LIFETIME' ? 'Never Expires' : (s.expiry_date ? 'Exp: ' + s.expiry_date.slice(0, 10) : 'No Expiry')}
+          </div>
+        </td>
+        <td>
+          <strong>${count}</strong> / ${limit > 0 ? limit : '∞'}
+          ${limit > 0 && count >= limit ? '<div class="pill pill-warn">LIMIT CUTOFF</div>' : ''}
+        </td>
+        <td>
+          <button class="btn-sm ${upiOn ? 'btn-mint' : 'btn-ghost'}" onclick="window.toggleUpi('${s.shop_id}', ${!upiOn})">
+            ${upiOn ? 'UPI: ON' : 'UPI: OFF'}
+          </button>
+        </td>
+        <td>
+          <button class="btn-sm ${active ? 'btn-mint' : 'btn-red'}" onclick="window.toggleActive('${s.shop_id}', ${!active})">
+            ${active ? 'ACTIVE' : 'SUSPENDED'}
+          </button>
+        </td>
+        <td>
+          <div class="actions-cell">
+            <button class="btn-blue btn-sm" onclick="window.openEditShop('${s.shop_id}')">Edit / Plan</button>
+            <button class="btn-amber btn-sm" onclick="window.quickRenew('${s.shop_id}', 'MONTHLY')">+30d</button>
+            <button class="btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${customerUrl}');alert('Copied QR Link:\\n${customerUrl}')">Copy QR URL</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+$('searchShop').addEventListener('input', renderShopsTable);
+$('refreshShopsBtn').onclick = loadShops;
+
+// Quick Actions exposed to window
+window.toggleUpi = async (shopId, newState) => {
+  await updateDoc(doc(db, 'shops', shopId), { upi_enabled: newState });
+  await loadShops();
+};
+
+window.toggleActive = async (shopId, newState) => {
+  await updateDoc(doc(db, 'shops', shopId), { is_active: newState });
+  await loadShops();
+};
+
+window.quickRenew = async (shopId, plan) => {
+  const days = plan === 'YEARLY' ? 365 : 30;
+  const newExp = addDaysISO(days) + 'T23:59:59+05:30';
+  await updateDoc(doc(db, 'shops', shopId), {
+    plan_type: plan,
+    expiry_date: newExp,
+    is_active: true,
+    current_month_count: 0
+  });
+  await loadShops();
+};
+
+// Modal Controls
+$('addShopBtn').onclick = () => {
+  $('modalTitle').textContent = 'Register New Xerox Shop';
+  $('editMode').value = 'create';
+  $('fShopId').disabled = false;
+  $('fShopId').value = '';
+  $('fLicenseKey').value = genLicenseKey();
+  $('fShopName').value = '';
+  $('fOwnerName').value = '';
+  $('fWhatsapp').value = '';
+  $('fUpiId').value = '';
+  $('fPlanType').value = 'MONTHLY';
+  $('fExpiryDate').value = addDaysISO(30);
+  $('fMonthLimit').value = '500';
+  $('fMonthCount').value = '0';
+  $('fReviewUrl').value = '';
+  $('fIsActive').checked = true;
+  $('fUpiEnabled').checked = true;
+  $('shopModal').classList.remove('hidden');
+};
+
+window.openEditShop = (shopId) => {
+  const s = allShops.find(x => x.shop_id === shopId);
+  if (!s) return;
+  $('modalTitle').textContent = `Manage: ${s.shop_name}`;
+  $('editMode').value = 'edit';
+  $('fShopId').disabled = true;
+  $('fShopId').value = s.shop_id;
+  $('fLicenseKey').value = s.license_key || genLicenseKey();
+  $('fShopName').value = s.shop_name || '';
+  $('fOwnerName').value = s.owner_name || '';
+  $('fWhatsapp').value = s.whatsapp_number || '';
+  $('fUpiId').value = s.upi_id || '';
+  $('fPlanType').value = s.plan_type || 'MONTHLY';
+  $('fExpiryDate').value = s.expiry_date ? s.expiry_date.slice(0, 10) : '';
+  $('fMonthLimit').value = s.monthly_order_limit || 0;
+  $('fMonthCount').value = s.current_month_count || 0;
+  $('fReviewUrl').value = s.google_review_url || '';
+  $('fIsActive').checked = s.is_active !== false;
+  $('fUpiEnabled').checked = s.upi_enabled === true;
+  $('shopModal').classList.remove('hidden');
+};
+
+$('fPlanType').addEventListener('change', e => {
+  const p = e.target.value;
+  if (p === 'LIFETIME') $('fExpiryDate').value = '';
+  else if (p === 'TRIAL') $('fExpiryDate').value = addDaysISO(7);
+  else if (p === 'MONTHLY') $('fExpiryDate').value = addDaysISO(30);
+  else if (p === 'YEARLY') $('fExpiryDate').value = addDaysISO(365);
+});
+
+$('closeModalBtn').onclick = () => $('shopModal').classList.add('hidden');
+$('cancelModalBtn').onclick = () => $('shopModal').classList.add('hidden');
+
+$('shopForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const shopId = $('fShopId').value.trim().toLowerCase();
+  const plan = $('fPlanType').value;
+  const expDate = $('fExpiryDate').value;
+  const payload = {
+    shop_id: shopId,
+    license_key: $('fLicenseKey').value.trim(),
+    shop_name: $('fShopName').value.trim(),
+    owner_name: $('fOwnerName').value.trim(),
+    whatsapp_number: $('fWhatsapp').value.trim(),
+    upi_id: $('fUpiId').value.trim(),
+    plan_type: plan,
+    expiry_date: (plan === 'LIFETIME' || !expDate) ? null : `${expDate}T23:59:59+05:30`,
+    monthly_order_limit: Number($('fMonthLimit').value || 0),
+    current_month_count: Number($('fMonthCount').value || 0),
+    google_review_url: $('fReviewUrl').value.trim(),
+    is_active: $('fIsActive').checked,
+    upi_enabled: $('fUpiEnabled').checked
+  };
+  if ($('editMode').value === 'create') {
+    payload.created_at = new Date().toISOString();
+    payload.current_month_key = new Date().toISOString().slice(0, 7);
+    payload.tunnel_url = '';
+    await setDoc(doc(db, 'shops', shopId), payload);
+  } else {
+    await updateDoc(doc(db, 'shops', shopId), payload);
+  }
+  $('shopModal').classList.add('hidden');
+  await loadShops();
+});
+
+// Complaints & Support
+async function loadComplaints() {
+  const snap = await getDocs(query(collection(db, 'complaints'), orderBy('created_at', 'desc')));
+  allComplaints = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  $('kpiOpenTickets').textContent = allComplaints.filter(c => c.status !== 'RESOLVED').length;
+
+  const box = $('complaintsList');
+  if (!allComplaints.length) {
+    box.innerHTML = '<div style="color:var(--mute);font-size:13px">No complaints received yet.</div>';
+    return;
+  }
+
+  box.innerHTML = allComplaints.map(c => `
+    <div class="ticket">
+      <div class="ticket-head">
+        <strong>${c.subject || 'Support Request'}</strong>
+        <span class="pill ${c.status === 'RESOLVED' ? 'pill-on' : 'pill-warn'}">${c.status || 'OPEN'}</span>
+      </div>
+      <div class="ticket-meta">From: <b>${c.shop_name || c.shop_id}</b> (${c.shop_id}) • ${new Date(c.created_at).toLocaleString()}</div>
+      <div class="ticket-body">${c.message}</div>
+      ${c.admin_reply ? `<div style="background:#20c99718;padding:8px 10px;border-radius:8px;font-size:12px;margin-bottom:8px"><b>Your Reply:</b> ${c.admin_reply}</div>` : ''}
+      <div class="reply-box">
+        <input type="text" id="rep-${c.id}" placeholder="Write reply to shop owner..." value="${c.admin_reply || ''}">
+        <button class="btn-mint btn-sm" onclick="window.replyComplaint('${c.id}')">Reply &amp; Resolve</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.replyComplaint = async (ticketId) => {
+  const replyText = $(`rep-${ticketId}`).value.trim();
+  if (!replyText) return;
+  await updateDoc(doc(db, 'complaints', ticketId), {
+    admin_reply: replyText,
+    status: 'RESOLVED',
+    replied_at: new Date().toISOString()
+  });
+  await loadComplaints();
+};
+
+$('refreshTicketsBtn').onclick = loadComplaints;
+
+// Broadcast Messages
+async function loadBroadcasts() {
+  const snap = await getDocs(query(collection(db, 'broadcasts'), orderBy('created_at', 'desc')));
+  const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  $('broadcastHistory').innerHTML = msgs.slice(0, 10).map(m => `
+    <div style="background:var(--panel2);padding:10px;border-radius:9px;margin-bottom:8px;font-size:12px">
+      <div style="display:flex;justify-content:space-between">
+        <strong>${m.title}</strong>
+        <span class="pill pill-plan">${m.target_shop_id}</span>
+      </div>
+      <div style="color:var(--mute);margin-top:4px">${m.message}</div>
+    </div>
+  `).join('') || '<div style="color:var(--mute);font-size:12px">No messages sent yet.</div>';
+}
+
+$('broadcastForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  await addDoc(collection(db, 'broadcasts'), {
+    target_shop_id: $('msgTargetShop').value,
+    title: $('msgTitle').value.trim(),
+    message: $('msgBody').value.trim(),
+    created_at: new Date().toISOString()
+  });
+  $('msgTitle').value = '';
+  $('msgBody').value = '';
+  await loadBroadcasts();
+  alert('Message sent to shop desktop app!');
+});
+</script>
+</body>
+</html>
