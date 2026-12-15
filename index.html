@@ -3,157 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101e39">
+<meta name="theme-color" content="#312e81">
 <title>Sri Sai Print Service • Self-Service Printing</title>
-<!-- Standard UMD Firebase & PDF.js scripts (works both online and when opened locally) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-:root{--navy:#101e39;--navy2:#1b3158;--mint:#0ab68b;--mint-dark:#078e6e;--slate:#6b7890;--line:#e5eaf2;--bg:#f5f7fb;--ink:#17243c;--danger:#d7354c}
-*{box-sizing:border-box}html{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.52;cursor:not-allowed}
-.top{background:linear-gradient(125deg,#101c34 0%,#233f6b 100%);color:white;padding:22px 20px 86px}
-.top-inner{max-width:670px;margin:auto;display:flex;align-items:center;gap:13px}
-.brandmark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#ffffff1c;color:#63edc3;font-size:25px;flex:none}
-.eyebrow{font-size:11px;font-weight:850;letter-spacing:2px;color:#74dbc1;text-transform:uppercase}
-.brandname{font-size:21px;font-weight:800;letter-spacing:-.7px;line-height:1.25;margin-top:2px}
-.branddesc{font-size:12px;color:#c0d0ec;margin-top:3px}
-.container{width:min(100% - 30px,670px);margin:-64px auto 50px;position:relative}
-.surface{background:white;border:1px solid #e9eef6;border-radius:22px;box-shadow:0 18px 50px #1b315817;overflow:hidden}
-.intro{padding:25px 26px 21px;border-bottom:1px solid var(--line)}
-.intro h1{margin:2px 0 8px;font-size:25px;letter-spacing:-.7px}
+:root{
+  --indigo:#312e81;--violet:#6d28d9;--magenta:#db2777;--mint:#059669;--teal:#0d9488;
+  --amber:#f59e0b;--slate:#5b6782;--line:#e2e8f5;--bg:#f0f4ff;--ink:#131c31;--danger:#e11d48
+}
+*{box-sizing:border-box}
+html{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(180deg,#eef2ff 0%,#f5f3ff 50%,#ecfdf5 100%);color:var(--ink)}
+body{margin:0;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.52;cursor:not-allowed}
+
+/* Vibrant Multi-Gradient Header */
+.top{background:linear-gradient(125deg,#1e1b4b 0%,#4338ca 52%,#7e22ce 100%);color:white;padding:24px 20px 88px;position:relative;overflow:hidden}
+.top::after{content:'';position:absolute;right:-40px;top:-40px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#34d39940 0%,transparent 70%);pointer-events:none}
+.top-inner{max-width:670px;margin:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.brandmark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1e1b4b;font-size:26px;font-weight:900;flex:none;box-shadow:0 8px 20px #00000030}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:2.2px;color:#fde68a;text-transform:uppercase}
+.brandname{font-size:23px;font-weight:850;letter-spacing:-.5px;line-height:1.25;margin-top:2px;color:#ffffff;text-shadow:0 2px 10px #00000028}
+.branddesc{font-size:12px;color:#e0e7ff;margin-top:3px}
+
+.container{width:min(100% - 30px,670px);margin:-64px auto 50px;position:relative;z-index:2}
+.surface{background:white;border:1px solid #e0e7ff;border-radius:24px;box-shadow:0 20px 55px #312e811f;overflow:hidden}
+.intro{padding:24px 26px 20px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#ffffff 0%,#f8faff 100%)}
+.intro h1{margin:2px 0 7px;font-size:25px;letter-spacing:-.6px;background:linear-gradient(90deg,#1e1b4b,#6d28d9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .intro p{margin:0;color:var(--slate);font-size:13px;line-height:1.55}
-.steps{display:flex;gap:7px;margin-top:22px}
-.step{height:5px;background:#e7edf4;border-radius:8px;flex:1}
-.step.active{background:var(--mint)}
+.steps{display:flex;gap:7px;margin-top:20px}
+.step{height:6px;background:#e2e8f0;border-radius:8px;flex:1}
+.step.active{background:linear-gradient(90deg,#6d28d9,#10b981)}
+
 .formbody{padding:24px 26px 28px}
-.section{margin-bottom:27px}
-.section-title{display:flex;align-items:center;gap:11px;margin-bottom:12px}
-.num{background:#e7f8f3;color:#07856b;font-size:11px;font-weight:850;border-radius:9px;min-width:28px;height:28px;display:grid;place-items:center}
-.section-title h2{margin:0;font-size:15px;font-weight:780}
-.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.mode-tab{padding:11px 10px;border:1.5px solid #cdd7e6;background:#f9fbfe;color:#213f6f;border-radius:12px;font-size:13px;font-weight:800;text-align:center}
-.mode-tab.active{background:#101e39;color:white;border-color:#101e39;box-shadow:0 4px 12px #101e3924}
-.upload{border:2px dashed #becde0;background:#f9fbfe;border-radius:16px;padding:22px 18px;text-align:center;transition:.2s}
-.upload.dragging{border-color:var(--mint);background:#ebfff9}
-.upload-icon{margin:0 auto 10px;width:52px;height:52px;border-radius:15px;background:#eaf1fc;display:grid;place-items:center;font-size:24px}
-.upload strong{display:block;font-size:14px}
-.upload p{color:var(--slate);font-size:12px;line-height:1.5;margin:6px 0 15px}
+.section{margin-bottom:26px}
+.section-title{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.num{background:linear-gradient(135deg,#6d28d9,#4f46e5);color:white;font-size:11px;font-weight:850;border-radius:10px;min-width:30px;height:30px;display:grid;place-items:center;box-shadow:0 4px 10px #6d28d933}
+.section-title h2{margin:0;font-size:16px;font-weight:800;color:#1e1b4b}
+
+/* Colourful Mode Switch Tabs */
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
+.mode-tab{padding:12px 10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:13px;font-size:13px;font-weight:800;text-align:center;transition:.18s}
+.mode-tab.active{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;border-color:transparent;box-shadow:0 6px 16px #4f46e538}
+
+.upload{border:2px dashed #a5b4fc;background:linear-gradient(135deg,#f5f7ff 0%,#fdf4ff 100%);border-radius:18px;padding:24px 18px;text-align:center;transition:.2s}
+.upload.dragging{border-color:#10b981;background:#ecfdf5}
+.upload-icon{margin:0 auto 10px;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#e0e7ff,#fae8ff);color:#4f46e5;display:grid;place-items:center;font-size:25px}
+.upload strong{display:block;font-size:15px;color:#1e1b4b}
+.upload p{color:var(--slate);font-size:12px;line-height:1.5;margin:6px 0 16px}
 .choose-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
-.smallbtn{border-radius:10px;border:1px solid #cdd7e6;background:white;color:#213f6f;padding:10px 15px;font-size:12px;font-weight:800}
-.smallbtn.camera{background:#edf8f5;border-color:#bfe7dc;color:#07836b}
+.smallbtn{border-radius:11px;border:1px solid #c7d2fe;background:white;color:#3730a3;padding:10px 16px;font-size:12px;font-weight:800;box-shadow:0 2px 6px #312e810d}
+.smallbtn.camera{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7;color:#065f46}
+
+/* ID Card Slots */
 .id-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.id-slot{border:2px dashed #becde0;background:#f9fbfe;border-radius:14px;padding:15px 12px;text-align:center}
-.id-slot.has-file{border-style:solid;border-color:#0ab68b;background:#f2fcf9}
-.id-slot.editing{border-color:#245aa2;box-shadow:0 0 0 3px #245aa220}
-.id-slot h3{margin:0 0 4px;font-size:13px;color:var(--navy)}
-.id-slot p{margin:0 0 10px;font-size:11px;color:var(--slate)}
+.id-slot{border:2px dashed #a5b4fc;background:linear-gradient(135deg,#f8faff,#fdf4ff);border-radius:15px;padding:16px 12px;text-align:center}
+.id-slot.has-file{border-style:solid;border-color:#10b981;background:linear-gradient(135deg,#ecfdf5,#f0fdf4)}
+.id-slot.editing{border-color:#6d28d9;box-shadow:0 0 0 3px #6d28d926}
+.id-slot h3{margin:0 0 4px;font-size:14px;color:#1e1b4b}
+.id-slot p{margin:0 0 11px;font-size:11px;color:var(--slate)}
 .id-slot .choose-row{gap:6px}
-.id-slot .smallbtn{padding:8px 10px;font-size:11px}
-.selected{display:none;background:#f1f8ff;border:1px solid #d9e7fa;border-radius:12px;align-items:center;gap:10px;padding:13px;margin-top:12px}
+.id-slot .smallbtn{padding:8px 11px;font-size:11px}
+
+.selected{display:none;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:13px;align-items:center;gap:10px;padding:13px;margin-top:12px}
 .selected.show{display:flex}
-.fileicon{width:35px;height:35px;display:grid;place-items:center;background:white;border-radius:9px;font-size:17px;flex:none}
+.fileicon{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;border-radius:10px;font-size:17px;flex:none}
 .filetext{flex:1;min-width:0}
-.filename{font-size:13px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filename{font-size:13px;font-weight:800;color:#1e1b4b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .filemeta{font-size:11px;color:var(--slate);margin-top:3px}
-.replace{border:0;background:none;color:#245aa2;font-size:12px;font-weight:750}
-.crop-zone{display:none;margin:16px 0 0;padding:17px 12px 14px;border-radius:16px;background:#17243c;color:white}
+.replace{border:0;background:none;color:#6d28d9;font-size:12px;font-weight:800}
+
+.crop-zone{display:none;margin:16px 0 0;padding:17px 12px 14px;border-radius:18px;background:linear-gradient(145deg,#1e1b4b,#172554);color:white}
 .crop-zone.show{display:block}
 .crop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 4px 12px;font-size:12px;font-weight:800}
-.hint{color:#d8e7fd;font-size:11px;font-weight:400;margin-top:4px}
-.orientation{background:#ffffff1d;display:flex;padding:3px;border-radius:9px}
-.orientation button{border:none;background:transparent;color:#cad8eb;padding:8px 9px;border-radius:7px;font-size:11px;font-weight:750}
-.orientation button.active{background:white;color:#17243c}
+.hint{color:#c7d2fe;font-size:11px;font-weight:400;margin-top:4px}
+.orientation{background:#ffffff1d;display:flex;padding:3px;border-radius:10px}
+.orientation button{border:none;background:transparent;color:#cbd5e1;padding:8px 10px;border-radius:8px;font-size:11px;font-weight:750}
+.orientation button.active{background:white;color:#1e1b4b}
 .stage-wrap{display:flex;align-items:center;justify-content:center;min-height:0;padding:5px 0 9px}
-#preview{display:block;width:min(100%,720px);height:auto;aspect-ratio:3/2;background:#0b1220;border:1px solid #7185a5;border-radius:11px;touch-action:none;cursor:crosshair;box-shadow:0 8px 24px #0004}
+#preview{display:block;width:min(100%,720px);height:auto;aspect-ratio:3/2;background:#090d16;border:1px solid #818cf8;border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:0 8px 24px #0005}
 .crop-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:7px 2px 12px}
-#cropStatus{font-size:11px;color:#c6d8ef}
+#cropStatus{font-size:11px;color:#fde68a}
 .scan-style{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 2px 2px}
-.scan-style>span{font-size:11px;color:#c6d8ef;font-weight:800;margin-right:3px}
-.scan-style button{border:1px solid #ffffff38;background:#ffffff0d;color:#e6eefb;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:750}
-.scan-style button.active{background:#d8fff1;color:#075a49;border-color:#8de7c8}
+.scan-style>span{font-size:11px;color:#c7d2fe;font-weight:800;margin-right:3px}
+.scan-style button{border:1px solid #ffffff38;background:#ffffff12;color:#e0e7ff;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}
+.scan-style button.active{background:#34d399;color:#064e3b;border-color:#6ee7b7}
 .crop-mode-row{display:flex;gap:8px;flex-wrap:wrap;margin:4px 2px 10px}
-.crop-mode-row .smallbtn{background:#ffffff12;color:#e7f1ff;border-color:#ffffff3b;flex:1 1 auto}
-.crop-mode-row .smallbtn.active{background:#d8fff1;color:#075a49;border-color:#8de7c8}
+.crop-mode-row .smallbtn{background:#ffffff14;color:#e0e7ff;border-color:#ffffff3b;flex:1 1 auto;box-shadow:none}
+.crop-mode-row .smallbtn.active{background:#fbbf24;color:#1e1b4b;border-color:#fde68a}
 
-/* Live Final Print Output Preview Box (Images, ID Cards, and PDFs) */
-.output-preview-box{display:none;margin-top:16px;padding:15px;border-radius:16px;background:#eef3fa;border:1px solid #d4dfee;text-align:center}
+/* Live Final Print Output Preview */
+.output-preview-box{display:none;margin-top:16px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#f0fdf4);border:1.5px solid #c7d2fe;text-align:center}
 .output-preview-box.show{display:block}
 .output-preview-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;text-align:left}
-.output-preview-head strong{font-size:13px;color:var(--navy);display:block}
+.output-preview-head strong{font-size:13px;color:#1e1b4b;display:block}
 .output-preview-head span{font-size:11px;color:var(--slate)}
-.output-canvas-wrap{background:#cfd8e6;padding:12px;border-radius:12px;display:flex;justify-content:center;align-items:center;overflow:hidden}
-#outputPreviewCanvas{max-width:100%;max-height:420px;height:auto;background:white;box-shadow:0 8px 24px #101e3926;border-radius:4px}
+.output-canvas-wrap{background:#cbd5e1;padding:12px;border-radius:12px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#outputPreviewCanvas{max-width:100%;max-height:420px;height:auto;background:white;box-shadow:0 8px 24px #1e1b4b26;border-radius:4px}
 .pdf-nav{display:none;align-items:center;justify-content:center;gap:12px;margin-top:10px}
 .pdf-nav.show{display:flex}
-.pdf-nav span{font-size:12px;font-weight:750;color:var(--navy)}
+.pdf-nav span{font-size:12px;font-weight:800;color:#1e1b4b}
 
-.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.opt-card{border:1px solid var(--line);background:#fafbfd;padding:12px;border-radius:12px}
-.opt-card label{display:block;font-size:11px;font-weight:800;color:var(--slate);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+/* Colourful Print Option Cards */
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.opt-card{border:1.5px solid #e0e7ff;background:linear-gradient(135deg,#f8faff,#fdf4ff);padding:13px;border-radius:14px}
+.opt-card label{display:block;font-size:11px;font-weight:850;color:#4338ca;margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px}
 .seg-row{display:flex;gap:6px}
-.seg-btn{flex:1;padding:9px 8px;border:1px solid #cdd7e6;background:white;color:#213f6f;border-radius:9px;font-size:12px;font-weight:750;text-align:center}
-.seg-btn.active{background:#101e39;color:white;border-color:#101e39}
-.pricebox{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:#fafbfd;padding:14px 16px;border-radius:13px;gap:15px}
-.muted{font-size:12px;color:var(--slate)}
-.bigcost{font-size:25px;font-weight:850;color:var(--navy);margin-top:3px;font-variant-numeric:tabular-nums}
-.counter{display:flex;align-items:center;gap:0;border:1px solid #d7e0ec;border-radius:11px;overflow:hidden;background:white}
-.counter button{border:0;background:#f4f7fb;width:40px;height:42px;font-size:19px;color:var(--navy)}
-.counter input{border:0;outline:none;text-align:center;width:50px;height:42px;font-weight:800;appearance:textfield;-moz-appearance:textfield}
+.seg-btn{flex:1;padding:10px 8px;border:1px solid #cbd5e1;background:white;color:#334155;border-radius:10px;font-size:12px;font-weight:800;text-align:center;transition:.15s}
+.seg-btn.active[data-color="bw"]{background:#1e293b;color:white;border-color:#1e293b}
+.seg-btn.active[data-color="color"]{background:linear-gradient(135deg,#ec4899,#8b5cf6,#3b82f6);color:white;border-color:transparent;box-shadow:0 4px 12px #8b5cf640}
+.seg-btn.active[data-duplex]{background:linear-gradient(135deg,#0d9488,#059669);color:white;border-color:transparent}
+
+.pricebox{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #a7f3d0;background:linear-gradient(135deg,#ecfdf5,#eff6ff);padding:15px 17px;border-radius:15px;gap:15px}
+.muted{font-size:12px;font-weight:700;color:#065f46}
+.bigcost{font-size:27px;font-weight:900;color:#1e1b4b;margin-top:3px;font-variant-numeric:tabular-nums}
+.counter{display:flex;align-items:center;gap:0;border:1.5px solid #c7d2fe;border-radius:12px;overflow:hidden;background:white}
+.counter button{border:0;background:#eef2ff;width:42px;height:44px;font-size:20px;font-weight:800;color:#4338ca}
+.counter input{border:0;outline:none;text-align:center;width:52px;height:44px;font-weight:850;color:#1e1b4b;appearance:textfield;-moz-appearance:textfield}
 .counter input::-webkit-inner-spin-button{-webkit-appearance:none}
 .detail{margin:10px 2px 0;font-size:12px;color:var(--slate);line-height:1.6}
-.pinbox{display:none;background:linear-gradient(130deg,#eefbf7,#f7fbff);border:1px solid #bce6d9;border-radius:16px;padding:18px 18px 17px;margin-bottom:24px}
+
+.pinbox{display:none;background:linear-gradient(135deg,#fef3c7,#ecfdf5);border:1.5px solid #fcd34d;border-radius:16px;padding:18px 18px 17px;margin-bottom:24px}
 .pinbox.show{display:block}
-.pin-gate-head{display:flex;gap:12px;align-items:center;margin-bottom:15px}
-.pin-icon{background:#dbf7eb;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;flex:none;font-size:19px}
-.pin-gate-head strong{display:block;font-size:15px;color:#0b4e43;line-height:1.4}
-.pin-gate-head span:not(.pin-icon){display:block;color:#507267;font-size:12px;line-height:1.5;margin-top:3px}
-.pinbox label{display:block;font-size:12px;font-weight:800;color:#174d41;margin-bottom:7px}
-.pinbox input{width:100%;height:56px;border:1.5px solid #8fc8b4;background:#fff;border-radius:12px;padding:0 15px;outline:0;font-size:19px;font-weight:750;letter-spacing:2px}
-.pinbox input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #0ab68b20}
-.submit{width:100%;height:55px;border:0;border-radius:13px;background:linear-gradient(95deg,#0ba980,#10c79a);color:white;font-size:15px;font-weight:850;box-shadow:0 6px 18px #0ab68b31}
+.pin-gate-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.pin-icon{background:#fde68a;border-radius:12px;width:42px;height:42px;display:grid;place-items:center;flex:none;font-size:20px}
+.pin-gate-head strong{display:block;font-size:15px;color:#78350f;line-height:1.4}
+.pin-gate-head span:not(.pin-icon){display:block;color:#92400e;font-size:12px;line-height:1.5;margin-top:2px}
+.pinbox label{display:block;font-size:12px;font-weight:800;color:#78350f;margin-bottom:7px}
+.pinbox input{width:100%;height:56px;border:2px solid #f59e0b;background:#fff;border-radius:12px;padding:0 15px;outline:0;font-size:20px;font-weight:800;letter-spacing:3px}
+
+.submit{width:100%;height:56px;border:0;border-radius:14px;background:linear-gradient(95deg,#059669 0%,#10b981 50%,#0d9488 100%);color:white;font-size:16px;font-weight:850;box-shadow:0 8px 22px #05966940}
 .submit:active{transform:translateY(1px)}
-.notebox{display:flex;gap:9px;align-items:flex-start;color:#718099;font-size:11px;line-height:1.5;margin:13px 3px 0}
-.error{display:none;border:1px solid #ffd2d7;background:#fff1f2;color:#b72c45;padding:12px 14px;border-radius:11px;font-size:12px;margin-bottom:14px;line-height:1.5}
+.notebox{display:flex;gap:9px;align-items:flex-start;color:#64748b;font-size:11px;line-height:1.5;margin:13px 3px 0}
+.error{display:none;border:1.5px solid #fda4af;background:#fff1f2;color:#be123c;padding:12px 14px;border-radius:12px;font-size:12px;font-weight:600;margin-bottom:14px;line-height:1.5}
 .error.show{display:block}
-.footer{text-align:center;margin:22px auto 0;color:#6f7f96;font-size:12px;font-weight:700}
-.footer span{color:#078e6e}
+.footer{text-align:center;margin:22px auto 0;color:#475569;font-size:12px;font-weight:800}
+.footer span{color:#6d28d9}
+
 .success{display:none;padding:30px 25px 35px;text-align:center}
 .success.show{display:block}
-.success-icon{width:82px;height:82px;display:grid;place-items:center;margin:4px auto 18px;font-size:36px;border-radius:50%;background:#dffaf1;color:#079976;animation:pop-in .42s ease-out both;box-shadow:0 0 0 9px #dffaf155}
+.success-icon{width:84px;height:84px;display:grid;place-items:center;margin:4px auto 18px;font-size:38px;border-radius:50%;background:linear-gradient(135deg,#10b981,#059669);color:white;animation:pop-in .42s ease-out both;box-shadow:0 0 0 10px #d1fae5}
 @keyframes pop-in{from{transform:scale(.55);opacity:.2}to{transform:scale(1);opacity:1}}
-.success h2{font-size:24px;margin:0 0 9px}
+.success h2{font-size:24px;margin:0 0 9px;color:#1e1b4b}
 .success p{color:var(--slate);font-size:13px;line-height:1.7;margin:0 0 17px}
-.order-id{border:1px dashed #adc8d2;background:#f7fcfc;border-radius:14px;padding:13px;margin:18px auto}
-.order-id small{color:#778b9b;font-size:11px;font-weight:800;letter-spacing:1.2px}
-.order-id strong{display:block;font-size:21px;margin-top:5px;word-break:break-word}
-.amountpanel{border-radius:16px;padding:19px;background:#14243e;color:white;margin:18px 0;text-align:left}
-.amountpanel .line{display:flex;justify-content:space-between;gap:15px;padding:7px 0;font-size:13px;color:#c5d4e8}
-.amountpanel .line.total b{font-size:27px;color:#64ebbf}
-.pay{font-weight:850;color:#126a53;font-size:14px;background:#e7f8f1;padding:14px;border-radius:12px;margin:16px 0}
-.again{background:white;border:1px solid #bfcce0;color:#233c61;font-weight:800;border-radius:12px;padding:13px 24px}
+.order-id{border:2px dashed #818cf8;background:#eef2ff;border-radius:15px;padding:14px;margin:18px auto}
+.order-id small{color:#4338ca;font-size:11px;font-weight:850;letter-spacing:1.2px}
+.order-id strong{display:block;font-size:22px;color:#1e1b4b;margin-top:5px;word-break:break-word}
+.amountpanel{border-radius:16px;padding:19px;background:linear-gradient(135deg,#1e1b4b,#312e81);color:white;margin:18px 0;text-align:left}
+.amountpanel .line{display:flex;justify-content:space-between;gap:15px;padding:7px 0;font-size:13px;color:#c7d2fe}
+.amountpanel .line.total b{font-size:28px;color:#34d399}
+.pay{font-weight:850;color:#065f46;font-size:14px;background:#d1fae5;padding:14px;border-radius:12px;margin:16px 0}
+.again{background:white;border:1.5px solid #c7d2fe;color:#3730a3;font-weight:800;border-radius:12px;padding:13px 24px}
 .hidden{display:none!important}
+
+/* Colourful Shop Action Buttons */
 .service-links{max-width:670px;margin:18px auto 0;padding:0 2px}
-.service-links h2{font-size:15px;color:#203858;margin:0 0 10px;text-align:center}
+.service-links h2{font-size:15px;color:#1e1b4b;margin:0 0 10px;text-align:center}
 .service-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.service-btn{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 14px;border-radius:12px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 5px 14px #1b315812;border:1px solid transparent}
+.service-btn{flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 14px;border-radius:13px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 6px 16px #312e8114;border:1px solid transparent}
 .service-btn svg{width:20px;height:20px;fill:currentColor;flex:none}
-.service-btn.btn-wa{background:#e7f8ee;color:#117344;border-color:#c6ebd3}
-.service-btn.btn-upi{background:#eaf1ff;color:#204e9b;border-color:#cfddfb}
-.service-btn.btn-review{background:#fff6df;color:#875b00;border-color:#f4e2ad}
-.service-note{text-align:center;font-size:11px;color:#77869b;margin:10px 0 0;line-height:1.5}
-.privacy-note{font-size:11px!important;line-height:1.55!important;color:#68778d!important;background:#f5f8fc;border:1px solid #e3eaf3;border-radius:10px;padding:10px 12px;margin:13px 0 17px!important;text-align:left}
-.privacy-note strong{color:#33445e}
-.camera-modal{display:none;position:fixed;inset:0;z-index:1000;background:#071326d9;padding:18px;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+.service-btn.btn-wa{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#14532d;border-color:#86efac}
+.service-btn.btn-upi{background:linear-gradient(135deg,#dbeafe,#e0e7ff);color:#1e3a8a;border-color:#93c5fd}
+.service-btn.btn-review{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f;border-color:#fcd34d}
+.service-note{text-align:center;font-size:11px;color:#64748b;margin:10px 0 0;line-height:1.5}
+.privacy-note{font-size:11px!important;line-height:1.55!important;color:#475569!important;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin:13px 0 17px!important;text-align:left}
+
+.camera-modal{display:none;position:fixed;inset:0;z-index:1000;background:#0f172ae0;padding:18px;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
 .camera-modal.show{display:flex}
-.camera-card{width:min(100%,560px);background:#fff;border-radius:18px;padding:16px;box-shadow:0 20px 70px #0006}
+.camera-card{width:min(100%,560px);background:#fff;border-radius:20px;padding:16px;box-shadow:0 20px 70px #0007}
 .camera-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
-.camera-modal-head strong{display:block;font-size:17px;color:#17243c}
-.camera-modal-head button{border:0;border-radius:9px;background:#f0f3f8;color:#263c5b;width:36px;height:36px;font-size:17px;flex:none}
-.camera-caption{font-size:12px;line-height:1.5;color:#66758b;margin-top:5px}
-#cameraVideo{display:block;width:100%;max-height:62vh;min-height:200px;object-fit:contain;background:#09101d;border-radius:12px}
+.camera-modal-head strong{display:block;font-size:17px;color:#1e1b4b}
+.camera-modal-head button{border:0;border-radius:9px;background:#eef2ff;color:#3730a3;width:36px;height:36px;font-size:17px;flex:none}
+.camera-caption{font-size:12px;line-height:1.5;color:var(--slate);margin-top:5px}
+#cameraVideo{display:block;width:100%;max-height:62vh;min-height:200px;object-fit:contain;background:#090d16;border-radius:12px}
 .camera-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}
-@media(max-width:520px){.top{padding-top:19px}.brandname{font-size:18px}.container{width:calc(100% - 20px)}.intro{padding:22px 20px 20px}.intro h1{font-size:23px}.formbody{padding:21px 17px 25px}.options-grid,.id-grid{grid-template-columns:1fr}.order-id strong{font-size:18px}}
+@media(max-width:520px){.top{padding-top:19px}.brandname{font-size:19px}.container{width:calc(100% - 20px)}.intro{padding:22px 20px 20px}.intro h1{font-size:23px}.formbody{padding:21px 17px 25px}.options-grid,.id-grid{grid-template-columns:1fr}.order-id strong{font-size:18px}}
 </style>
 </head>
 <body>
@@ -249,7 +276,7 @@
           <input id="idBackInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         </div>
 
-        <!-- CROP & SCAN FILTER EDITOR (Used for Normal Image & ID Card Front/Back) -->
+        <!-- CROP & SCAN FILTER EDITOR -->
         <div class="crop-zone" id="cropZone">
           <div class="crop-head">
             <div><span id="cropEditorTitle">Scan, crop, or print full image</span>
@@ -274,7 +301,7 @@
           </div>
         </div>
 
-        <!-- LIVE FINAL PRINT OUTPUT PREVIEW (For Images, ID Cards, AND PDFs) -->
+        <!-- LIVE FINAL PRINT OUTPUT PREVIEW (Images, ID Cards & PDFs) -->
         <div class="output-preview-box" id="outputPreviewBox">
           <div class="output-preview-head">
             <div>
@@ -301,7 +328,7 @@
             <label>Print Colour</label>
             <div class="seg-row">
               <button type="button" class="seg-btn active" data-color="bw">Black &amp; White</button>
-              <button type="button" class="seg-btn" data-color="color">Colour</button>
+              <button type="button" class="seg-btn" data-color="color">🌈 Colour</button>
             </div>
           </div>
           <div class="opt-card" id="duplexCard">
@@ -383,12 +410,10 @@
 (() => {
   'use strict';
 
-  // Configure PDF.js worker
   if (window.pdfjsLib) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
 
-  // Initialize Firebase via standard compat global (no ES module CORS failure on local disk)
   const firebaseConfig = {
     apiKey: "AIzaSyB4lxvpaVEOnXDfCpdbHKrP85k1Cd7a3VA",
     authDomain: "srisai-print-saas.firebaseapp.com",
@@ -405,22 +430,23 @@
   const urlParams = new URLSearchParams(window.location.search);
   const SHOP_ID = (urlParams.get('shop') || 'srisai-rampur').trim().toLowerCase();
 
+  // Capitalize first letter of each word (e.g., "balaji online" -> "Balaji Online")
+  function toTitleCase(str, fallback = 'Sri Sai Online Services') {
+    const clean = String(str || '').trim().replace(/\s+/g, ' ');
+    if (!clean) return fallback;
+    return clean.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+  }
+
   let shopProfile = null;
   let API_ROOT = '';
   let config = {pin_required:true, max_copies:25, max_file_mb:50, duplex_enabled:false};
 
-  // App Mode: 'normal' (Document/Photo) or 'idcard' (Front & Back)
   let appMode = 'normal';
-
-  // Normal mode state
   let file=null, image=null, documentPages=null, quoteSequence=0, orientation='portrait', scanMode='enhanced';
   let cropRect=null, cropQuad=null, cropDrag=null, cropMode='nocrop';
-
-  // PDF Preview state
   let pdfDocObj = null, pdfCurrentPage = 1, pdfTotalPages = 0;
 
-  // ID Card mode state (separate front & back crop states)
-  let activeIdSide = 'front'; // 'front' or 'back'
+  let activeIdSide = 'front';
   const idSides = {
     front: { file:null, image:null, cropMode:'perspective', cropRect:null, cropQuad:null },
     back:  { file:null, image:null, cropMode:'perspective', cropRect:null, cropQuad:null }
@@ -438,10 +464,6 @@
   const ngrokHeaders = () => API_ROOT ? {'ngrok-skip-browser-warning':'1'} : {};
   const apiPath = path => API_ROOT + path;
 
-  // ============================================================================
-  // CLOUD SHOP PROFILE & SERVER CONFIG
-  // ============================================================================
-
   async function loadShopFromCloud() {
     try {
       const snap = await db.collection('shops').doc(SHOP_ID).get();
@@ -453,7 +475,7 @@
       }
       shopProfile = snap.data();
 
-      const name = shopProfile.shop_name || 'Xerox & Print Center';
+      const name = toTitleCase(shopProfile.shop_name, 'Xerox & Print Center');
       document.title = `${name} • Sri Sai Print Service`;
       $('shopBrandName').textContent = name;
       $('serviceHeading').textContent = `Contact or Pay ${name}`;
@@ -489,7 +511,7 @@
 
       if (shopProfile.upi_enabled && shopProfile.upi_id) {
         const upiId = encodeURIComponent(shopProfile.upi_id.trim());
-        const payee = encodeURIComponent(name.toUpperCase());
+        const payee = encodeURIComponent(name);
         $('upiBtn').href = `upi://pay?pa=${upiId}&pn=${payee}&cu=INR`;
         $('upiBtn').classList.remove('hidden');
         $('upiNote').textContent = `UPI ID: ${shopProfile.upi_id} • Verify payee name "${name}" before paying.`;
@@ -527,6 +549,9 @@
       });
       if(!response.ok)throw new Error('Unable to connect to print server.');
       config=await response.json();
+      if (config.shop_name) {
+        $('shopBrandName').textContent = toTitleCase(config.shop_name);
+      }
       const directPrint = config.direct_print === true;
       $('introPrintMode').textContent = directPrint
         ? 'Upload a document, photo, or ID card. Direct Print is ON: orders print automatically.'
@@ -556,14 +581,11 @@
     }catch(e){
       $('submit').disabled = true;
       $('submit').textContent = 'Shop PC Offline';
-      err(`Could not reach ${shopProfile?.shop_name || 'the shop'}'s print PC. Ask staff to check their internet & print app.`);
+      const displayShop = toTitleCase(shopProfile?.shop_name, 'the shop');
+      err(`Could not reach ${displayShop}'s print PC. Ask staff to check their internet & print app.`);
       return false;
     }
   }
-
-  // ============================================================================
-  // MODE TABS: NORMAL DOCUMENT/PHOTO VS ID CARD (FRONT & BACK)
-  // ============================================================================
 
   function switchAppMode(mode) {
     appMode = mode;
@@ -590,7 +612,6 @@
         $('outputPreviewBox').classList.remove('show');
       }
     } else {
-      // ID Card Mode is always A4 Portrait top-aligned
       orientation = 'portrait';
       const activeObj = idSides[activeIdSide];
       if (activeObj.image) {
@@ -612,10 +633,6 @@
 
   $('tabNormalMode').onclick = () => switchAppMode('normal');
   $('tabIdMode').onclick = () => switchAppMode('idcard');
-
-  // ============================================================================
-  // PRINT OPTIONS & COPIES
-  // ============================================================================
 
   document.querySelectorAll('[data-color]').forEach(btn=>btn.addEventListener('click',()=>{
     colorMode=btn.dataset.color;
@@ -647,7 +664,7 @@
       if (!idSides.front.image && !idSides.back.image) {
         $('unitPrice').textContent='₹—';$('estimate').textContent='Upload Front and Back of your ID card.';return;
       }
-      pages = 1; // Combined onto 1 A4 sheet
+      pages = 1;
       isPdf = false;
     }
 
@@ -673,10 +690,6 @@
     },120);
   }
 
-  // ============================================================================
-  // NORMAL DOCUMENT & PDF UPLOAD + PDF.JS LIVE PREVIEW
-  // ============================================================================
-
   $('browseBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
   $('replaceBtn').onclick=()=>{$('browseInput').value='';$('browseInput').click();};
   $('browseInput').onchange=e=>chooseNormalFile(e.target.files[0]);
@@ -691,7 +704,6 @@
     pdfDocObj = null;
     $('pdfNavControls').classList.remove('show');
 
-    // Render visual PDF preview via PDF.js in browser
     if (window.pdfjsLib) {
       try {
         const arrayBuf = await input.arrayBuffer();
@@ -707,11 +719,10 @@
         await renderPdfPreviewPage(1);
         updateEstimate();
       } catch (pdfErr) {
-        console.warn('PDF.js preview fallback to server quote:', pdfErr);
+        console.warn('PDF.js preview fallback:', pdfErr);
       }
     }
 
-    // Also verify page count with shop server
     try{
       const fd=new FormData();
       fd.append('document',input,input.name);
@@ -795,10 +806,6 @@
     updateEstimate();
   }
 
-  // ============================================================================
-  // ID CARD (FRONT & BACK) HANDLERS
-  // ============================================================================
-
   $('idFrontBrowse').onclick = () => {$('idFrontInput').value=''; $('idFrontInput').click();};
   $('idBackBrowse').onclick  = () => {$('idBackInput').value='';  $('idBackInput').click();};
   $('idFrontInput').onchange  = e => chooseIdCardSide('front', e.target.files[0]);
@@ -843,7 +850,6 @@
     const slot = idSides[side];
     if (!slot.image) return;
 
-    // Load this side's image & crop state into the active editor canvas
     image = slot.image;
     $('cropEditorTitle').textContent = `Crop ID Card — ${side.toUpperCase()} Side (8.5 cm × 5.5 cm)`;
     $('cropZone').classList.add('show');
@@ -870,10 +876,6 @@
     if (cropRect) slot.cropRect = {...cropRect};
     if (cropQuad) slot.cropQuad = cropQuad.map(p=>({...p}));
   }
-
-  // ============================================================================
-  // SHARED CANVAS CROP, PERSPECTIVE WARP & LIVE OUTPUT PREVIEW RENDERER
-  // ============================================================================
 
   function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
   function imageBoundsFor(imgObj){
@@ -915,24 +917,24 @@
   function pathForQuad(q){ctx.beginPath();ctx.moveTo(q[0].x,q[0].y);for(let i=1;i<q.length;i++)ctx.lineTo(q[i].x,q[i].y);ctx.closePath();}
 
   function paint(){
-    ctx.fillStyle='#0b1220';ctx.fillRect(0,0,preview.width,preview.height);
+    ctx.fillStyle='#090d16';ctx.fillRect(0,0,preview.width,preview.height);
     if(!image)return;
     const b=imageBounds();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(image,b.x,b.y,b.w,b.h);
     if(cropMode==='nocrop'){
-      ctx.strokeStyle='#54f0c0';ctx.lineWidth=3;ctx.strokeRect(b.x+1.5,b.y+1.5,b.w-3,b.h-3);
+      ctx.strokeStyle='#34d399';ctx.lineWidth=3;ctx.strokeRect(b.x+1.5,b.y+1.5,b.w-3,b.h-3);
       return;
     }
     if(cropMode==='perspective'&&cropQuad){
       const q=cropQuad;
       ctx.fillStyle='rgba(3,10,22,.62)';ctx.fillRect(0,0,preview.width,preview.height);
       ctx.save();pathForQuad(q);ctx.clip();ctx.drawImage(image,b.x,b.y,b.w,b.h);ctx.restore();
-      ctx.save();pathForQuad(q);ctx.strokeStyle='#54f0c0';ctx.lineWidth=4;ctx.stroke();ctx.restore();
-      q.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,12,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#078e6e';ctx.stroke();ctx.fillStyle='#075a49';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x,p.y);});
+      ctx.save();pathForQuad(q);ctx.strokeStyle='#34d399';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+      q.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,12,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#059669';ctx.stroke();ctx.fillStyle='#064e3b';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x,p.y);});
     }else if(cropRect){
       const r=cropRect;ctx.fillStyle='rgba(3,10,22,.62)';ctx.fillRect(0,0,preview.width,preview.height);
       ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,r.h);ctx.clip();ctx.drawImage(image,b.x,b.y,b.w,b.h);ctx.restore();
-      ctx.strokeStyle='#54f0c0';ctx.lineWidth=4;ctx.strokeRect(r.x,r.y,r.w,r.h);
-      [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#078e6e';ctx.stroke();});
+      ctx.strokeStyle='#34d399';ctx.lineWidth=4;ctx.strokeRect(r.x,r.y,r.w,r.h);
+      [[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#059669';ctx.stroke();});
     }
   }
 
@@ -1060,11 +1062,6 @@
     targetCtx.putImageData(pixels, dx, dy);
   }
 
-  /**
-   * Builds the exact A4 output canvas (200 DPI: 1654 x 2339 px)
-   * - Normal Mode: Full image, perspective crop, or rectangle crop fitted on A4
-   * - ID Card Mode: Top-center aligned, each card 8.5 cm (669 px) × 5.5 cm (433 px) with center gap (48 px)
-   */
   function buildFinalA4Canvas() {
     const out = document.createElement('canvas');
     const isPortrait = appMode === 'idcard' ? true : (orientation === 'portrait');
@@ -1110,25 +1107,23 @@
       return out;
     }
 
-    // ID CARD MODE: A4 at 200 DPI (1654 x 2339 px)
-    // 1 cm = 78.74 px -> 8.5 cm = 669 px width, 5.5 cm = 433 px height
+    // ID CARD MODE: A4 at 200 DPI (1654 x 2339 px) -> 8.5 cm (669 px) × 5.5 cm (433 px) each with center gap
     const CARD_W = 669;
     const CARD_H = 433;
-    const CENTER_GAP = 48; // ~0.6 cm center gap between Front & Back
-    const TOP_MARGIN = 110; // ~1.4 cm top margin
+    const CENTER_GAP = 48;
+    const TOP_MARGIN = 110;
     const totalRowW = CARD_W * 2 + CENTER_GAP;
     const leftX = Math.round((out.width - totalRowW) / 2);
     const rightX = leftX + CARD_W + CENTER_GAP;
 
     const renderCardSlot = (slot, targetX, targetY) => {
       if (!slot.image) {
-        // Dashed placeholder on preview if second side not uploaded yet
         dc.save();
-        dc.strokeStyle = '#cbd5e1';
+        dc.strokeStyle = '#94a3b8';
         dc.lineWidth = 3;
         dc.setLineDash([12, 8]);
         dc.strokeRect(targetX, targetY, CARD_W, CARD_H);
-        dc.fillStyle = '#94a3b8';
+        dc.fillStyle = '#64748b';
         dc.font = 'bold 24px system-ui';
         dc.textAlign = 'center';
         dc.fillText(slot === idSides.front ? 'FRONT (8.5×5.5 cm)' : 'BACK (8.5×5.5 cm)', targetX + CARD_W / 2, targetY + CARD_H / 2);
@@ -1152,7 +1147,6 @@
         dc.drawImage(slot.image, sx, sy, sw, sh, targetX, targetY, CARD_W, CARD_H);
       }
       applyScanFilter(dc, targetX, targetY, CARD_W, CARD_H);
-      // Thin cutting guide border around each ID card
       dc.strokeStyle = '#94a3b8';
       dc.lineWidth = 2;
       dc.strokeRect(targetX, targetY, CARD_W, CARD_H);
@@ -1193,10 +1187,6 @@
       rendered.toBlob(blob => blob ? resolve(blob) : reject(new Error('Image export failed.')), 'image/jpeg', 0.94)
     );
   }
-
-  // ============================================================================
-  // CAMERA CAPTURE (Supports Normal Photo & ID Card Front/Back)
-  // ============================================================================
 
   async function stopCamera(){
     if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
@@ -1241,10 +1231,6 @@
   $('idFrontCam').onclick=()=>openCamera('front');
   $('idBackCam').onclick=()=>openCamera('back');
   $('cameraInput').onchange=e=>chooseNormalFile(e.target.files[0]);
-
-  // ============================================================================
-  // SOUND & ORDER SUBMISSION
-  // ============================================================================
 
   function unlockSuccessSound(){
     try{
@@ -1322,9 +1308,10 @@
         ? 'Direct Print is ON. Your document is printing automatically.'
         : 'Direct Print is OFF. Show your Order Number at the counter to print.';
 
+      const shopDisplayName = toTitleCase(shopProfile?.shop_name, 'Print Shop');
       if (shopProfile?.upi_enabled && shopProfile?.upi_id && lastOrderAmount > 0) {
         const upiId = encodeURIComponent(shopProfile.upi_id.trim());
-        const payee = encodeURIComponent((shopProfile.shop_name || 'PRINT SHOP').toUpperCase());
+        const payee = encodeURIComponent(shopDisplayName);
         const note = encodeURIComponent(`Order ${data.order_id}`);
         $('successUpiDirect').href = `upi://pay?pa=${upiId}&pn=${payee}&am=${lastOrderAmount.toFixed(2)}&cu=INR&tn=${note}`;
         $('successUpiDirect').classList.remove('hidden');
