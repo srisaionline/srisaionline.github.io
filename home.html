@@ -8,25 +8,22 @@
 <style>
 :root{
   --bg:#f8fafc;--ink:#0f172a;--slate:#475569;--indigo:#1e1b4b;--royal:#4338ca;
-  --violet:#6d28d9;--mint:#059669;--mint-light:#d1fae5;--amber:#d97706;--line:#e2e8f0
+  --violet:#6d28d9;--mint:#059669;--amber:#d97706;--line:#e2e8f0
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 body{margin:0;line-height:1.6}
 a{text-decoration:none}
 
-/* Navigation */
 .nav{position:sticky;top:0;z-index:50;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{max-width:1160px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px;color:var(--indigo)}
 .logo-badge{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px #4f46e533}
-.nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700;color:var(--slate)}
+.nav-links{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:700;color:var(--slate);flex-wrap:wrap}
 .nav-links a:hover{color:var(--royal)}
 .nav-cta{background:linear-gradient(135deg,#059669,#10b981);color:#fff;padding:10px 18px;border-radius:11px;font-size:13px;font-weight:800;box-shadow:0 6px 16px #05966930}
 
-/* Hero Section */
-.hero{background:linear-gradient(130deg,#0f172a 0%,#1e1b4b 45%,#4338ca 100%);color:#fff;padding:74px 20px 88px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#10b98133 0%,transparent 55%);pointer-events:none}
+.hero{background:linear-gradient(130deg,#0f172a 0%,#1e1b4b 45%,#4338ca 100%);color:#fff;padding:70px 20px 84px;text-align:center;position:relative;overflow:hidden}
 .hero-inner{max-width:860px;margin:auto;position:relative;z-index:1}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff30;color:#fde68a;padding:7px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.6px;margin-bottom:18px}
 .hero h1{margin:0 0 16px;font-size:clamp(30px,5vw,50px);line-height:1.15;font-weight:900;letter-spacing:-1px}
@@ -36,22 +33,18 @@ a{text-decoration:none}
 .btn-primary{background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:15px 28px;border-radius:14px;font-size:15px;font-weight:850;box-shadow:0 10px 26px #05966945;border:0;cursor:pointer}
 .btn-secondary{background:#ffffff1a;border:1px solid #ffffff40;color:#fff;padding:15px 26px;border-radius:14px;font-size:15px;font-weight:800}
 
-/* Sections */
-.wrap{max-width:1160px;margin:auto;padding:64px 20px}
-.sec-head{text-align:center;max-width:680px;margin:0 auto 44px}
+.wrap{max-width:1160px;margin:auto;padding:60px 20px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 40px}
 .sec-tag{font-size:12px;font-weight:900;letter-spacing:1.8px;color:var(--royal);text-transform:uppercase}
 .sec-head h2{margin:6px 0 10px;font-size:32px;font-weight:900;letter-spacing:-.6px;color:var(--indigo)}
 .sec-head p{margin:0;color:var(--slate);font-size:15px}
 
-/* Features Grid */
 .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #0f172a08;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 16px 38px #312e8114}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #0f172a08}
 .f-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:#eef2ff;color:var(--royal)}
 .card h3{margin:0 0 8px;font-size:18px;font-weight:850;color:var(--indigo)}
 .card p{margin:0;font-size:14px;color:var(--slate)}
 
-/* Roles Section */
 .roles-bg{background:linear-gradient(180deg,#eef2ff 0%,#f8fafc 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
 .role-card{background:#fff;border:1px solid #c7d2fe;border-radius:22px;padding:28px;box-shadow:0 12px 32px #312e810f}
@@ -63,7 +56,6 @@ a{text-decoration:none}
 .role-card ul{margin:0;padding-left:18px;color:var(--slate);font-size:14px}
 .role-card li{margin-bottom:8px}
 
-/* Pricing Grid */
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;align-items:stretch}
 .plan{background:#fff;border:2px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column;position:relative;box-shadow:0 12px 34px #0f172a0a}
 .plan.popular{border-color:#6d28d9;box-shadow:0 20px 45px #6d28d924;transform:scale(1.02)}
@@ -78,7 +70,6 @@ a{text-decoration:none}
 .plan-btn{width:100%;padding:14px;border-radius:13px;border:0;font-size:14px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,#4f46e5,#6d28d9);color:#fff;box-shadow:0 8px 20px #4f46e533}
 .plan.popular .plan-btn{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 8px 20px #05966938}
 
-/* Direct UPI Payment & Proof Section */
 .pay-banner{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;border-radius:26px;padding:36px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;margin-top:46px;box-shadow:0 20px 50px #1e1b4b30}
 .pay-banner h3{margin:0 0 10px;font-size:26px;font-weight:900}
 .pay-banner p{margin:0 0 16px;color:#c7d2fe;font-size:14.5px}
@@ -87,7 +78,19 @@ a{text-decoration:none}
 .qr-card #staticQr{display:flex;justify-content:center;margin:10px auto}
 .qr-card small{display:block;font-size:12px;font-weight:800;color:var(--indigo);margin-top:8px}
 
-/* Modal */
+/* Ngrok Help & Process Section */
+.ngrok-bg{background:#f1f5f9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ngrok-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:24px}
+.ng-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 24px #0f172a07}
+.ng-card h3{margin:0 0 12px;font-size:18px;color:var(--indigo)}
+.ng-card ol,.ng-card ul{margin:0;padding-left:18px;color:var(--slate);font-size:14px}
+.ng-card li{margin-bottom:8px}
+code{background:#eef2ff;color:#3730a3;padding:2px 6px;border-radius:6px;font-size:13px;font-weight:700}
+.err-table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px #0f172a07}
+.err-table th,.err-table td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:13.5px}
+.err-table th{background:#1e1b4b;color:#fff;font-weight:800}
+.err-table tr:last-child td{border-bottom:0}
+
 .modal{display:none;position:fixed;inset:0;z-index:100;background:#0f172ad9;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
 .modal-box{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:26px;text-align:center;box-shadow:0 25px 70px #0006;position:relative}
@@ -99,10 +102,9 @@ a{text-decoration:none}
 .wa-proof-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:13px;background:linear-gradient(135deg,#16a34a,#059669);color:#fff;font-weight:850;font-size:14px;margin-top:8px}
 .upi-app-btn{display:block;width:100%;padding:12px;border-radius:12px;background:#eef2ff;color:var(--royal);font-weight:800;font-size:13px;margin-top:8px}
 
-/* Footer */
 .footer{background:#0f172a;color:#94a3b8;text-align:center;padding:32px 20px;font-size:13px}
 .footer strong{color:#fff}
-@media(max-width:780px){.pay-banner{grid-template-columns:1fr;text-align:center}.plan.popular{transform:none}}
+@media(max-width:780px){.pay-banner,.ngrok-cols{grid-template-columns:1fr;text-align:center}.ng-card ol,.ng-card ul{text-align:left}.plan.popular{transform:none}}
 </style>
 </head>
 <body>
@@ -117,6 +119,7 @@ a{text-decoration:none}
       <a href="#features">Features</a>
       <a href="#roles">System Roles</a>
       <a href="#pricing">Pricing Plans</a>
+      <a href="#ngrok-guide">Ngrok Help &amp; Process</a>
       <a href="#payment">UPI Payment</a>
     </div>
     <a href="https://wa.me/918247709435?text=Hello%20Sri%20Sai%20Print%20Service%2C%20I%20want%20to%20activate%20a%20Shop%20ID%20%26%20License%20Key." target="_blank" rel="noopener" class="nav-cta">
@@ -211,7 +214,7 @@ a{text-decoration:none}
         <span class="role-badge rb-admin">3. SUPER ADMIN (CLOUD CONTROL)</span>
         <h3>Central Shop Licensing &amp; Renewals</h3>
         <ul>
-          <li>Create new Shop IDs &amp; License Keys and activate stations remotely.</li>
+          <li>Create, edit, or delete Shop IDs &amp; License Keys and activate stations remotely.</li>
           <li>Manage 1-Month, 4-Month, 1-Year, and Lifetime subscriptions &amp; limits.</li>
           <li>Broadcast notices to all shops and reply to support/renewal tickets.</li>
           <li>Push seamless over-the-air software updates to all connected shop PCs.</li>
@@ -229,7 +232,6 @@ a{text-decoration:none}
   </div>
 
   <div class="price-grid">
-    <!-- Plan 1: 99 / 1 Month -->
     <div class="plan">
       <div class="plan-name">Starter Plan</div>
       <div class="plan-price">₹99 <span>/ 1 Month</span></div>
@@ -244,7 +246,6 @@ a{text-decoration:none}
       <button class="plan-btn" onclick="openPayModal('1 Month Starter Plan', 99)">Pay ₹99 &amp; Activate →</button>
     </div>
 
-    <!-- Plan 2: 349 / 4 Months -->
     <div class="plan">
       <div class="plan-name">Value Saver</div>
       <div class="plan-price">₹349 <span>/ 4 Months</span></div>
@@ -259,7 +260,6 @@ a{text-decoration:none}
       <button class="plan-btn" onclick="openPayModal('4 Months Value Plan', 349)">Pay ₹349 &amp; Activate →</button>
     </div>
 
-    <!-- Plan 3: 999 / 1 Year -->
     <div class="plan popular">
       <span class="pop-tag">MOST POPULAR</span>
       <div class="plan-name">Annual Pro</div>
@@ -275,7 +275,6 @@ a{text-decoration:none}
       <button class="plan-btn" onclick="openPayModal('1 Year Annual Pro Plan', 999)">Pay ₹999 &amp; Activate →</button>
     </div>
 
-    <!-- Plan 4: 3999 / Lifetime -->
     <div class="plan">
       <div class="plan-name">Lifetime License</div>
       <div class="plan-price">₹3,999 <span>/ Lifetime</span></div>
@@ -291,7 +290,6 @@ a{text-decoration:none}
     </div>
   </div>
 
-  <!-- Direct UPI QR & Screenshot Proof Banner -->
   <div class="pay-banner" id="payment">
     <div>
       <h3>How to Activate or Extend Your Shop ID</h3>
@@ -314,12 +312,75 @@ a{text-decoration:none}
   </div>
 </section>
 
+<!-- Ngrok Help & Process Section -->
+<section class="ngrok-bg" id="ngrok-guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">TUNNEL SETUP &amp; TROUBLESHOOTING</div>
+      <h2>Ngrok Help, Workflow &amp; Error Solutions</h2>
+      <p>Follow the exact step-by-step flow across the Ngrok Website, CMD, and Sri Sai Print Control app.</p>
+    </div>
+
+    <div class="ngrok-cols">
+      <div class="ng-card">
+        <h3>1. Signup, CMD &amp; App Process</h3>
+        <ol>
+          <li><strong>Website Signup:</strong> Sign up or log in at <code>dashboard.ngrok.com</code>, go to <strong>Your Authtoken</strong>, and copy your token.</li>
+          <li><strong>CMD Setup &amp; Run:</strong> Open CMD in your app folder and run <code>ngrok config add-authtoken YOUR_TOKEN</code> (once), then run <code>ngrok http 5000</code> (or click <strong>Run Ngrok Now</strong> in the app).</li>
+          <li><strong>Actual URL Format:</strong> Look at the <strong>Forwarding</strong> line in CMD or <strong>Endpoints</strong> in the dashboard. It appears as <code>https://xxxx.ngrok-free.dev</code> or <code>https://xxxx.ngrok.app</code> (copy only the <code>https://</code> URL, not <code>-&gt; http://localhost:5000</code>).</li>
+          <li><strong>Where to Paste:</strong> Open <strong>🌐 Tunnel Server</strong> in <code>SriSaiPrintControl</code>, choose <strong>Server 2: Ngrok</strong>, paste the <code>https://</code> URL into <strong>Paste Ngrok URL</strong>, and click <strong>Save &amp; Lock Ngrok</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="ng-card">
+        <h3>2. Ngrok App &amp; Background Rules</h3>
+        <ul>
+          <li>Keep the Ngrok background window or process running while customers scan your QR code.</li>
+          <li>Once you save and lock an Ngrok URL in <code>SriSaiPrintControl</code>, the app stays locked to Ngrok and will not switch back to Cloudflare automatically.</li>
+          <li>If Ngrok stops or the app needs a fresh socket connection, click <strong>Restart App</strong> inside the <strong>Tunnel Server</strong> popup.</li>
+          <li>Each shop PC should use its own free Ngrok account so sessions do not conflict across shops.</li>
+        </ul>
+      </div>
+    </div>
+
+    <table class="err-table">
+      <thead>
+        <tr>
+          <th style="width:210px">Error / Symptom</th>
+          <th>What It Means &amp; What to Do</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ERR_NGROK_334</strong></td>
+          <td>The endpoint URL is already online on another agent or an old background <code>ngrok.exe</code> process. Close old <code>ngrok.exe</code> windows/processes or stop the active agent in the Ngrok dashboard, then start fresh.</td>
+        </tr>
+        <tr>
+          <td><strong>ERR_NGROK_108</strong></td>
+          <td>Simultaneous agent session limit reached on a free account. Stop other running Ngrok sessions on this or another PC using the same account.</td>
+        </tr>
+        <tr>
+          <td><strong>ERR_NGROK_3200</strong></td>
+          <td>The endpoint is offline because the local Ngrok agent stopped or you opened an old URL. Run <code>ngrok http 5000</code> and copy the active <code>https://</code> forwarding URL.</td>
+        </tr>
+        <tr>
+          <td><strong>Invalid / Missing Authtoken</strong></td>
+          <td>Copy your token from <strong>Your Authtoken</strong> in the Ngrok dashboard and run <code>ngrok config add-authtoken YOUR_TOKEN</code> in CMD.</td>
+        </tr>
+        <tr>
+          <td><strong>Domain / Reservation Error</strong></td>
+          <td>Avoid unreserved custom subdomains on a free plan; use your assigned <code>.ngrok-free.dev</code> URL or run <code>ngrok http 5000</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <footer class="footer">
   <strong>Sri Sai Print Service</strong> • Cloud QR Print &amp; Xerox Automation System<br>
   Admin WhatsApp Support &amp; Licensing: <strong>+91 8247709435</strong> • UPI: <strong>8247709435@okbizaxis</strong>
 </footer>
 
-<!-- Exact-Amount Plan Payment Modal -->
 <div class="modal" id="payModal" role="dialog" aria-modal="true">
   <div class="modal-box">
     <button class="close-x" onclick="closePayModal()">✕</button>
@@ -343,7 +404,6 @@ const UPI_ID = '8247709435@okbizaxis';
 const PAYEE = 'Sri Sai Print Service';
 const ADMIN_WA = '918247709435';
 
-// Render general UPI QR on page load
 new QRCode(document.getElementById('staticQr'), {
   text: `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE)}&cu=INR`,
   width: 175,
