@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sri Sai Print Control • Cloud QR Print & Xerox Automation Software</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#f8fafc;--ink:#0f172a;--slate:#475569;--indigo:#1e1b4b;--royal:#4338ca;
+  --violet:#6d28d9;--mint:#059669;--mint-light:#d1fae5;--amber:#d97706;--line:#e2e8f0
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0;line-height:1.6}
+a{text-decoration:none}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1160px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px;color:var(--indigo)}
+.logo-badge{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px #4f46e533}
+.nav-links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700;color:var(--slate)}
+.nav-links a:hover{color:var(--royal)}
+.nav-cta{background:linear-gradient(135deg,#059669,#10b981);color:#fff;padding:10px 18px;border-radius:11px;font-size:13px;font-weight:800;box-shadow:0 6px 16px #05966930}
+
+/* Hero Section */
+.hero{background:linear-gradient(130deg,#0f172a 0%,#1e1b4b 45%,#4338ca 100%);color:#fff;padding:74px 20px 88px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#10b98133 0%,transparent 55%);pointer-events:none}
+.hero-inner{max-width:860px;margin:auto;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff30;color:#fde68a;padding:7px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.6px;margin-bottom:18px}
+.hero h1{margin:0 0 16px;font-size:clamp(30px,5vw,50px);line-height:1.15;font-weight:900;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,#34d399,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin:0 auto 28px;max-width:680px;font-size:17px;color:#cbd5e1}
+.hero-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:15px 28px;border-radius:14px;font-size:15px;font-weight:850;box-shadow:0 10px 26px #05966945;border:0;cursor:pointer}
+.btn-secondary{background:#ffffff1a;border:1px solid #ffffff40;color:#fff;padding:15px 26px;border-radius:14px;font-size:15px;font-weight:800}
+
+/* Sections */
+.wrap{max-width:1160px;margin:auto;padding:64px 20px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 44px}
+.sec-tag{font-size:12px;font-weight:900;letter-spacing:1.8px;color:var(--royal);text-transform:uppercase}
+.sec-head h2{margin:6px 0 10px;font-size:32px;font-weight:900;letter-spacing:-.6px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--slate);font-size:15px}
+
+/* Features Grid */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #0f172a08;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 38px #312e8114}
+.f-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:#eef2ff;color:var(--royal)}
+.card h3{margin:0 0 8px;font-size:18px;font-weight:850;color:var(--indigo)}
+.card p{margin:0;font-size:14px;color:var(--slate)}
+
+/* Roles Section */
+.roles-bg{background:linear-gradient(180deg,#eef2ff 0%,#f8fafc 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
+.role-card{background:#fff;border:1px solid #c7d2fe;border-radius:22px;padding:28px;box-shadow:0 12px 32px #312e810f}
+.role-badge{display:inline-block;padding:5px 12px;border-radius:8px;font-size:11px;font-weight:900;letter-spacing:.8px;margin-bottom:12px}
+.rb-cust{background:#dbeafe;color:#1e40af}
+.rb-shop{background:#d1fae5;color:#065f46}
+.rb-admin{background:#fae8ff;color:#6b21a8}
+.role-card h3{margin:0 0 12px;font-size:20px;color:var(--indigo)}
+.role-card ul{margin:0;padding-left:18px;color:var(--slate);font-size:14px}
+.role-card li{margin-bottom:8px}
+
+/* Pricing Grid */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;align-items:stretch}
+.plan{background:#fff;border:2px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column;position:relative;box-shadow:0 12px 34px #0f172a0a}
+.plan.popular{border-color:#6d28d9;box-shadow:0 20px 45px #6d28d924;transform:scale(1.02)}
+.pop-tag{position:absolute;top:-13px;right:20px;background:linear-gradient(135deg,#6d28d9,#4f46e5);color:#fff;font-size:11px;font-weight:900;padding:5px 13px;border-radius:999px;letter-spacing:.6px}
+.plan-name{font-size:15px;font-weight:850;color:var(--slate);text-transform:uppercase;letter-spacing:.8px}
+.plan-price{font-size:40px;font-weight:950;color:var(--indigo);margin:10px 0 4px;line-height:1}
+.plan-price span{font-size:14px;font-weight:700;color:var(--slate)}
+.plan-sub{font-size:13px;color:var(--mint);font-weight:800;margin-bottom:18px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.plan li{font-size:13.5px;color:var(--slate);padding:7px 0;border-bottom:1px dashed #e2e8f0}
+.plan li::before{content:'✓ ';color:var(--mint);font-weight:900}
+.plan-btn{width:100%;padding:14px;border-radius:13px;border:0;font-size:14px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,#4f46e5,#6d28d9);color:#fff;box-shadow:0 8px 20px #4f46e533}
+.plan.popular .plan-btn{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 8px 20px #05966938}
+
+/* Direct UPI Payment & Proof Section */
+.pay-banner{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;border-radius:26px;padding:36px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;margin-top:46px;box-shadow:0 20px 50px #1e1b4b30}
+.pay-banner h3{margin:0 0 10px;font-size:26px;font-weight:900}
+.pay-banner p{margin:0 0 16px;color:#c7d2fe;font-size:14.5px}
+.upi-chip{display:inline-block;background:#ffffff1a;border:1px solid #fbbf24;color:#fde68a;padding:9px 16px;border-radius:11px;font-weight:850;font-size:15px;margin-bottom:18px}
+.qr-card{background:#fff;color:var(--ink);border-radius:20px;padding:20px;text-align:center}
+.qr-card #staticQr{display:flex;justify-content:center;margin:10px auto}
+.qr-card small{display:block;font-size:12px;font-weight:800;color:var(--indigo);margin-top:8px}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#0f172ad9;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:26px;text-align:center;box-shadow:0 25px 70px #0006;position:relative}
+.close-x{position:absolute;top:14px;right:14px;border:0;background:#f1f5f9;width:34px;height:34px;border-radius:10px;font-size:18px;font-weight:800;cursor:pointer}
+.modal-box h3{margin:4px 0 6px;font-size:22px;color:var(--indigo)}
+.modal-amt{font-size:32px;font-weight:950;color:var(--mint);margin:4px 0 12px}
+#modalQr{display:flex;justify-content:center;margin:12px auto;padding:12px;background:#f8fafc;border-radius:16px;border:2px dashed #cbd5e1;width:fit-content}
+.steps-list{text-align:left;background:#fef3c7;border:1px solid #fcd34d;border-radius:13px;padding:12px 14px;font-size:12.5px;color:#78350f;margin:14px 0}
+.wa-proof-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:13px;background:linear-gradient(135deg,#16a34a,#059669);color:#fff;font-weight:850;font-size:14px;margin-top:8px}
+.upi-app-btn{display:block;width:100%;padding:12px;border-radius:12px;background:#eef2ff;color:var(--royal);font-weight:800;font-size:13px;margin-top:8px}
+
+/* Footer */
+.footer{background:#0f172a;color:#94a3b8;text-align:center;padding:32px 20px;font-size:13px}
+.footer strong{color:#fff}
+@media(max-width:780px){.pay-banner{grid-template-columns:1fr;text-align:center}.plan.popular{transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-badge">▣</span>
+      <span>Sri Sai Print Service</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#roles">System Roles</a>
+      <a href="#pricing">Pricing Plans</a>
+      <a href="#payment">UPI Payment</a>
+    </div>
+    <a href="https://wa.me/918247709435?text=Hello%20Sri%20Sai%20Print%20Service%2C%20I%20want%20to%20activate%20a%20Shop%20ID%20%26%20License%20Key." target="_blank" rel="noopener" class="nav-cta">
+      💬 WhatsApp: 8247709435
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="pill">⚡ ZERO-CABLE QR PRINTING FOR XEROX &amp; ONLINE SHOPS</div>
+    <h1>Turn Any Xerox Shop Into a <span>Smart QR Self-Service</span> Print Station</h1>
+    <p>Customers scan your shop QR standee, crop documents or Front+Back ID cards on their phone, pay via UPI, and print directly to your Colour or B&amp;W printer—no WhatsApp clutter or USB cables.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-primary">View Plans (Starting ₹99/mo) →</a>
+      <a href="https://wa.me/918247709435?text=Hello%20Admin%2C%20please%20share%20demo%20and%20Shop%20ID%20details%20for%20Sri%20Sai%20Print%20Control." target="_blank" rel="noopener" class="btn-secondary">
+        💬 Contact Admin: 8247709435
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="features">
+  <div class="sec-head">
+    <div class="sec-tag">POWERFUL CAPABILITIES</div>
+    <h2>Everything Built for Fast Counter Operations</h2>
+    <p>Engineered specifically for Indian MeeSeva centers, internet cafes, photo studios, and Xerox shops.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="card">
+      <div class="f-icon">🖨️</div>
+      <h3>Auto Colour &amp; B&amp;W Printer Routing</h3>
+      <p>Assign separate printers for Colour and Black &amp; White jobs. Orders automatically route to the right printer with hardware duplex detection.</p>
+    </div>
+    <div class="card">
+      <div class="f-icon">🪪</div>
+      <h3>1-Click Front &amp; Back ID Card Layout</h3>
+      <p>Customers capture or upload Front and Back of Aadhaar/PAN/Voter cards—automatically perspective-cropped and aligned at exact 8.5×5.5 cm on A4.</p>
+    </div>
+    <div class="card">
+      <div class="f-icon">💰</div>
+      <h3>Smart Tiered Billing &amp; UPI QR</h3>
+      <p>Automatic slab calculation for 1–3 pages, 4–9 pages, 10+ bulk pages, extra Xerox copies, and direct UPI payments to the shop owner's account.</p>
+    </div>
+    <div class="card">
+      <div class="f-icon">🔔</div>
+      <h3>Instant Desktop Toast &amp; Sound Alerts</h3>
+      <p>Receive an immediate bottom-right screen popup and audio chime the moment a customer submits a print job from their phone.</p>
+    </div>
+    <div class="card">
+      <div class="f-icon">🔒</div>
+      <h3>Daily 6-Digit Counter PIN &amp; Auto-Delete</h3>
+      <p>Prevent spam uploads with an optional daily rotating PIN, and protect customer privacy with automatic 3-hour document deletion.</p>
+    </div>
+    <div class="card">
+      <div class="f-icon">🌐</div>
+      <h3>2-in-1 Cloud Tunnel &amp; OTA Updates</h3>
+      <p>Built-in dual-server tunnel connectivity with zero router port-forwarding and one-click automatic software updates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="roles-bg" id="roles">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">3-TIER ARCHITECTURE</div>
+      <h2>Clear Roles Across Your Print Ecosystem</h2>
+      <p>Each role has a dedicated interface designed for speed, security, and zero confusion.</p>
+    </div>
+    <div class="role-grid">
+      <div class="role-card">
+        <span class="role-badge rb-cust">1. CUSTOMER PORTAL (MOBILE)</span>
+        <h3>Scan, Crop &amp; Send in 15 Seconds</h3>
+        <ul>
+          <li>Scan the shop's branded QR standee using any phone camera.</li>
+          <li>Upload PDFs, photos, or Front &amp; Back ID cards with live A4 print preview.</li>
+          <li>Choose Colour/B&amp;W, One/Two-Sided, and copy count with instant price display.</li>
+          <li>Pay exact amount directly to the shop's UPI ID or cash at counter.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="role-badge rb-shop">2. SHOP COUNTER DESK (WINDOWS PC)</span>
+        <h3>Full Queue &amp; Printer Control</h3>
+        <ul>
+          <li>Live print queue with Direct Auto-Print or manual staff release mode.</li>
+          <li>Separate Colour &amp; B&amp;W printer mapping plus WhatsApp Downloads watcher.</li>
+          <li>One-click printable branded Shop QR Standee generator &amp; daily sales reports.</li>
+          <li>Switch between Dark Mode, White, White Smoke, and Light Blue themes.</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="role-badge rb-admin">3. SUPER ADMIN (CLOUD CONTROL)</span>
+        <h3>Central Shop Licensing &amp; Renewals</h3>
+        <ul>
+          <li>Create new Shop IDs &amp; License Keys and activate stations remotely.</li>
+          <li>Manage 1-Month, 4-Month, 1-Year, and Lifetime subscriptions &amp; limits.</li>
+          <li>Broadcast notices to all shops and reply to support/renewal tickets.</li>
+          <li>Push seamless over-the-air software updates to all connected shop PCs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="pricing">
+  <div class="sec-head">
+    <div class="sec-tag">TRANSPARENT PRICING</div>
+    <h2>Choose Your Shop Subscription Plan</h2>
+    <p>Pay via UPI QR below and send your payment screenshot to Admin WhatsApp (<strong>8247709435</strong>) for instant Shop ID &amp; License Key activation or renewal.</p>
+  </div>
+
+  <div class="price-grid">
+    <!-- Plan 1: 99 / 1 Month -->
+    <div class="plan">
+      <div class="plan-name">Starter Plan</div>
+      <div class="plan-price">₹99 <span>/ 1 Month</span></div>
+      <div class="plan-sub">30 Days Full Access</div>
+      <ul>
+        <li>Unlimited Customer QR Scans</li>
+        <li>Colour &amp; B&amp;W Printer Routing</li>
+        <li>ID Card Front &amp; Back A4 Tool</li>
+        <li>Direct UPI Collection to Your ID</li>
+        <li>WhatsApp Support (8247709435)</li>
+      </ul>
+      <button class="plan-btn" onclick="openPayModal('1 Month Starter Plan', 99)">Pay ₹99 &amp; Activate →</button>
+    </div>
+
+    <!-- Plan 2: 349 / 4 Months -->
+    <div class="plan">
+      <div class="plan-name">Value Saver</div>
+      <div class="plan-price">₹349 <span>/ 4 Months</span></div>
+      <div class="plan-sub">Save ₹47 • 120 Days Access</div>
+      <ul>
+        <li>Everything in Starter Plan</li>
+        <li>Branded Printable QR Standee</li>
+        <li>WhatsApp Downloads Auto-Watcher</li>
+        <li>Automatic Duplex Detection</li>
+        <li>Priority Renewal &amp; Support</li>
+      </ul>
+      <button class="plan-btn" onclick="openPayModal('4 Months Value Plan', 349)">Pay ₹349 &amp; Activate →</button>
+    </div>
+
+    <!-- Plan 3: 999 / 1 Year -->
+    <div class="plan popular">
+      <span class="pop-tag">MOST POPULAR</span>
+      <div class="plan-name">Annual Pro</div>
+      <div class="plan-price">₹999 <span>/ 1 Year</span></div>
+      <div class="plan-sub">365 Days • Best for Busy Shops</div>
+      <ul>
+        <li>Everything in Value Saver</li>
+        <li>1 Full Year Uninterrupted Service</li>
+        <li>Free OTA Software Upgrades</li>
+        <li>Monthly Sales &amp; Xerox Reports</li>
+        <li>Dedicated Setup Assistance</li>
+      </ul>
+      <button class="plan-btn" onclick="openPayModal('1 Year Annual Pro Plan', 999)">Pay ₹999 &amp; Activate →</button>
+    </div>
+
+    <!-- Plan 4: 3999 / Lifetime -->
+    <div class="plan">
+      <div class="plan-name">Lifetime License</div>
+      <div class="plan-price">₹3,999 <span>/ Lifetime</span></div>
+      <div class="plan-sub">One-Time Payment • Zero Renewals</div>
+      <ul>
+        <li>Permanent PC License (No Expiry)</li>
+        <li>Unlimited Monthly Print Orders</li>
+        <li>All Future Features Included Free</li>
+        <li>Custom Branded Shop QR Standee</li>
+        <li>VIP Direct Admin Support</li>
+      </ul>
+      <button class="plan-btn" onclick="openPayModal('Lifetime Unlimited Plan', 3999)">Pay ₹3,999 &amp; Activate →</button>
+    </div>
+  </div>
+
+  <!-- Direct UPI QR & Screenshot Proof Banner -->
+  <div class="pay-banner" id="payment">
+    <div>
+      <h3>How to Activate or Extend Your Shop ID</h3>
+      <p>1. Scan the official UPI QR code on the right (or click any plan above for an exact-amount QR).<br>
+         2. Complete payment to UPI ID below.<br>
+         3. Send the <strong>payment screenshot</strong> along with your <strong>Shop Name / Shop ID</strong> to our Admin WhatsApp number.</p>
+      <div class="upi-chip">Official UPI ID: 8247709435@okbizaxis</div>
+      <div>
+        <a href="https://wa.me/918247709435?text=Hello%20Sri%20Sai%20Print%20Service%20Admin%2C%20here%20is%20my%20payment%20screenshot%20for%20activation%20%2F%20plan%20extension." target="_blank" rel="noopener" class="btn-primary" style="display:inline-block">
+          📲 Send Payment Proof on WhatsApp (8247709435)
+        </a>
+      </div>
+    </div>
+    <div class="qr-card">
+      <strong>SCAN &amp; PAY VIA ANY UPI APP</strong>
+      <div id="staticQr"></div>
+      <small>8247709435@okbizaxis</small>
+      <span style="font-size:11px;color:#64748b">GPay • PhonePe • Paytm • BHIM</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>Sri Sai Print Service</strong> • Cloud QR Print &amp; Xerox Automation System<br>
+  Admin WhatsApp Support &amp; Licensing: <strong>+91 8247709435</strong> • UPI: <strong>8247709435@okbizaxis</strong>
+</footer>
+
+<!-- Exact-Amount Plan Payment Modal -->
+<div class="modal" id="payModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="close-x" onclick="closePayModal()">✕</button>
+    <div style="font-size:11px;font-weight:900;color:#6d28d9;letter-spacing:1.2px">SRI SAI PRINT SERVICE</div>
+    <h3 id="modalPlanName">Plan Name</h3>
+    <div class="modal-amt" id="modalPlanAmt">₹99</div>
+    <div id="modalQr"></div>
+    <div style="font-size:12px;font-weight:800;color:#0f172a">UPI ID: 8247709435@okbizaxis</div>
+    <div class="steps-list">
+      <strong>After Payment:</strong> Take a screenshot of your payment confirmation and click the green WhatsApp button below to send proof to Admin (<strong>8247709435</strong>) for your Shop ID &amp; License Key.
+    </div>
+    <a id="modalUpiLink" href="#" class="upi-app-btn">Open UPI App Directly →</a>
+    <a id="modalWaLink" href="#" target="_blank" rel="noopener" class="wa-proof-btn">
+      💬 Send Payment Screenshot to Admin (8247709435)
+    </a>
+  </div>
+</div>
+
+<script>
+const UPI_ID = '8247709435@okbizaxis';
+const PAYEE = 'Sri Sai Print Service';
+const ADMIN_WA = '918247709435';
+
+// Render general UPI QR on page load
+new QRCode(document.getElementById('staticQr'), {
+  text: `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE)}&cu=INR`,
+  width: 175,
+  height: 175,
+  colorDark: '#0f172a',
+  colorLight: '#ffffff',
+  correctLevel: QRCode.CorrectLevel.H
+});
+
+function openPayModal(planName, amount) {
+  document.getElementById('modalPlanName').textContent = planName;
+  document.getElementById('modalPlanAmt').textContent = `₹${amount.toLocaleString('en-IN')}`;
+
+  const upiUri = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(planName)}`;
+  const qrBox = document.getElementById('modalQr');
+  qrBox.innerHTML = '';
+  new QRCode(qrBox, {
+    text: upiUri,
+    width: 190,
+    height: 190,
+    colorDark: '#0f172a',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  document.getElementById('modalUpiLink').href = upiUri;
+  const waMsg = encodeURIComponent(
+    `Hello Sri Sai Print Service Admin,\nI have paid ₹${amount} for the *${planName}* to ${UPI_ID}.\nHere is my payment screenshot proof. Please share/extend my Shop ID & License Key.`
+  );
+  document.getElementById('modalWaLink').href = `https://wa.me/${ADMIN_WA}?text=${waMsg}`;
+  document.getElementById('payModal').classList.add('show');
+}
+
+function closePayModal() {
+  document.getElementById('payModal').classList.remove('show');
+}
+</script>
+</body>
+</html>
