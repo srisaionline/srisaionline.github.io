@@ -3,163 +3,320 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Logout - Sri Sai Online</title>
+  <title>SRI SAI PAN SERVICES</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    :root {
+      --primary: #3b2366;
+      --primary-hover: #2c194e;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --bg-top: #f1f4f9;
+      --bg-bottom: #e6ebf3;
+      --card-bg: #ffffff;
+      --text-main: #182032;
+      --text-muted: #5c667a;
+      --border: #dce2ec;
+      --surface: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: #f4f5f9;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
-    .card {
+
+    .container {
       width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(24, 32, 50, 0.08);
+      overflow: hidden;
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      color: #1f2430;
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, #583596 100%);
+      color: #ffffff;
+      padding: 22px 24px;
+      text-align: center;
     }
-    .subtitle {
-      margin: 0 0 20px;
+
+    .header-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(20px, 4vw, 24px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .header p {
+      margin: 6px 0 0;
       font-size: 13px;
-      color: #646c7e;
+      color: rgba(255, 255, 255, 0.85);
     }
-    .field {
-      margin-bottom: 14px;
+
+    .content {
+      padding: 22px 24px 26px;
     }
-    label {
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .container {
+        max-width: 540px;
+      }
+      .header,
+      .content {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+    }
+
+    .field label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: #2d3443;
+      color: var(--text-main);
       margin-bottom: 6px;
     }
-    input {
+
+    .field input {
       width: 100%;
-      padding: 11px 12px;
-      font-size: 14px;
-      border: 1px solid #cfd5e2;
-      border-radius: 8px;
-      background: #fff;
-      color: #1f2430;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
-    input:focus {
+
+    .field input:focus {
       outline: none;
-      border-color: #482b76;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 35, 102, 0.12);
     }
-    .btn-verify {
+
+    .btn {
       width: 100%;
-      padding: 11px 14px;
-      font-size: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
       font-weight: 700;
       border: none;
-      border-radius: 8px;
-      background: #482b76;
-      color: #fff;
+      border-radius: 10px;
       cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.05s ease, opacity 0.15s ease;
     }
-    .user-box {
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      margin-top: 6px;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .details-card {
       display: none;
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 8px;
-      background: #f8f9fc;
-      border: 1px solid #e4e8f0;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
     }
-    .user-box.active {
+
+    .details-card.visible {
       display: block;
     }
-    .detail-row {
+
+    .details-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .detail-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e6ebf2;
       font-size: 14px;
-      margin-bottom: 8px;
-      color: #2d3443;
     }
-    .detail-row:last-of-type {
+
+    .detail-item:last-of-type {
+      border-bottom: none;
       margin-bottom: 14px;
     }
-    .badge {
-      padding: 3px 9px;
+
+    .detail-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .detail-value {
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
     }
-    .badge-true { background: #dcfce7; color: #166534; }
-    .badge-false { background: #fee2e2; color: #991b1b; }
+
+    .status-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
     .btn-logout {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      border: none;
-      border-radius: 8px;
-      background: #e53935;
-      color: #fff;
-      cursor: pointer;
+      background: var(--danger);
+      color: #ffffff;
     }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+
+    .btn-logout:hover:not(:disabled) {
+      background: var(--danger-hover);
     }
-    .msg {
+
+    .notice {
       margin-top: 14px;
       font-size: 13px;
+      line-height: 1.45;
       min-height: 20px;
+      text-align: center;
       word-break: break-word;
     }
-    .msg.ok { color: #15803d; }
-    .msg.err { color: #b91c1c; }
+
+    .notice.success {
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .notice.error {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .notice.info {
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>PAN User Logout</h1>
-    <p class="subtitle">Enter User ID to verify details and logout.</p>
+  <main class="container">
+    <header class="header">
+      <div class="header-badge">Account Session Portal</div>
+      <h1>SRI SAI PAN SERVICES</h1>
+      <p>Verify user details by User ID to log out session</p>
+    </header>
 
-    <form id="verifyForm">
-      <div class="field">
-        <label for="userIdInput">User ID</label>
-        <input type="text" id="userIdInput" placeholder="Enter User ID" required autocomplete="off" />
+    <section class="content">
+      <form id="verifyForm" class="form-grid">
+        <div class="field">
+          <label for="userIdInput">User ID</label>
+          <input
+            type="text"
+            id="userIdInput"
+            placeholder="Enter User ID"
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label for="verifyInput">Verify Name or Password</label>
+          <input
+            type="text"
+            id="verifyInput"
+            placeholder="Enter registered name or password"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="submit" id="btnVerify" class="btn btn-primary">
+          Verify User
+        </button>
+      </form>
+
+      <div id="detailsCard" class="details-card">
+        <div class="details-title">Verified User Details</div>
+
+        <div class="detail-item">
+          <span class="detail-label">User ID</span>
+          <span id="displayUserId" class="detail-value">—</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Name</span>
+          <span id="displayName" class="detail-value">—</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Session Status</span>
+          <span id="displayStatus" class="status-pill status-inactive">Logged Out</span>
+        </div>
+
+        <button type="button" id="btnLogout" class="btn btn-logout">
+          Logout User
+        </button>
       </div>
 
-      <div class="field">
-        <label for="verifyDetailInput">Verify Name or Password (Optional)</label>
-        <input type="text" id="verifyDetailInput" placeholder="Enter name or password to verify" autocomplete="off" />
-      </div>
-
-      <button type="submit" id="btnVerify" class="btn-verify">Verify User</button>
-    </form>
-
-    <div id="userBox" class="user-box">
-      <div class="detail-row">
-        <span>User ID:</span>
-        <strong id="outUserId">-</strong>
-      </div>
-      <div class="detail-row">
-        <span>Name:</span>
-        <strong id="outName">-</strong>
-      </div>
-      <div class="detail-row">
-        <span>Login Status:</span>
-        <span id="outStatus" class="badge badge-false">false</span>
-      </div>
-
-      <button type="button" id="btnLogout" class="btn-logout">Logout</button>
-    </div>
-
-    <div id="msgBox" class="msg"></div>
-  </div>
+      <div id="noticeBox" class="notice info"></div>
+    </section>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -182,102 +339,102 @@
 
     const verifyForm = document.getElementById("verifyForm");
     const userIdInput = document.getElementById("userIdInput");
-    const verifyDetailInput = document.getElementById("verifyDetailInput");
+    const verifyInput = document.getElementById("verifyInput");
     const btnVerify = document.getElementById("btnVerify");
-    const userBox = document.getElementById("userBox");
-    const outUserId = document.getElementById("outUserId");
-    const outName = document.getElementById("outName");
-    const outStatus = document.getElementById("outStatus");
+    const detailsCard = document.getElementById("detailsCard");
+    const displayUserId = document.getElementById("displayUserId");
+    const displayName = document.getElementById("displayName");
+    const displayStatus = document.getElementById("displayStatus");
     const btnLogout = document.getElementById("btnLogout");
-    const msgBox = document.getElementById("msgBox");
+    const noticeBox = document.getElementById("noticeBox");
 
-    let verifiedUserId = null;
+    let activeUserId = null;
 
-    function setMessage(text, isError = false) {
-      msgBox.textContent = text;
-      msgBox.className = "msg " + (isError ? "err" : "ok");
+    function showNotice(message, type = "info") {
+      noticeBox.textContent = message;
+      noticeBox.className = `notice ${type}`;
     }
 
-    function setStatusBadge(isLoggedIn) {
-      const active = Boolean(isLoggedIn);
-      outStatus.textContent = active ? "Logged In (true)" : "Logged Out (false)";
-      outStatus.className = "badge " + (active ? "badge-true" : "badge-false");
+    function updateStatusBadge(loggedIn) {
+      const isOnline = Boolean(loggedIn);
+      displayStatus.textContent = isOnline ? "Logged In" : "Logged Out";
+      displayStatus.className = `status-pill ${isOnline ? "status-active" : "status-inactive"}`;
     }
 
-    function resetVerifiedView() {
-      verifiedUserId = null;
-      userBox.classList.remove("active");
-      outUserId.textContent = "-";
-      outName.textContent = "-";
-      setStatusBadge(false);
+    function clearVerification() {
+      activeUserId = null;
+      detailsCard.classList.remove("visible");
+      displayUserId.textContent = "—";
+      displayName.textContent = "—";
+      updateStatusBadge(false);
     }
 
     userIdInput.addEventListener("input", () => {
-      resetVerifiedView();
-      msgBox.textContent = "";
+      clearVerification();
+      showNotice("");
     });
 
-    verifyForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const userId = userIdInput.value.trim();
-      const verifyValue = verifyDetailInput.value.trim();
+    verifyForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const targetId = userIdInput.value.trim();
+      const checkValue = verifyInput.value.trim();
 
-      if (!userId) {
-        setMessage("Please enter a User ID.", true);
+      if (!targetId) {
+        showNotice("Please enter a User ID.", "error");
         return;
       }
 
-      resetVerifiedView();
+      clearVerification();
       btnVerify.disabled = true;
-      setMessage("Checking user details...");
+      showNotice("Verifying user details...", "info");
 
       try {
-        const snap = await getDoc(doc(db, "users", userId));
+        const snap = await getDoc(doc(db, "users", targetId));
         if (!snap.exists()) {
-          setMessage("User ID not found.", true);
+          showNotice("No user account found with this User ID.", "error");
           return;
         }
 
-        const data = snap.data() || {};
-        const name = typeof data.name === "string" && data.name.trim() ? data.name.trim() : "N/A";
-        const password = typeof data.password === "string" ? data.password : "";
+        const record = snap.data() || {};
+        const name = typeof record.name === "string" && record.name.trim() ? record.name.trim() : "N/A";
+        const password = typeof record.password === "string" ? record.password : "";
 
-        if (verifyValue) {
-          const matchesName = name !== "N/A" && name.toLowerCase() === verifyValue.toLowerCase();
-          const matchesPassword = password !== "" && password === verifyValue;
-          if (!matchesName && !matchesPassword) {
-            setMessage("Verification failed: Name or password did not match.", true);
+        if (checkValue) {
+          const nameMatched = name !== "N/A" && name.toLowerCase() === checkValue.toLowerCase();
+          const passMatched = password !== "" && password === checkValue;
+          if (!nameMatched && !passMatched) {
+            showNotice("Verification details did not match this account.", "error");
             return;
           }
         }
 
-        verifiedUserId = userId;
-        outUserId.textContent = userId;
-        outName.textContent = name;
-        setStatusBadge(data.isLoggedIn);
-        userBox.classList.add("active");
+        activeUserId = targetId;
+        displayUserId.textContent = targetId;
+        displayName.textContent = name;
+        updateStatusBadge(record.isLoggedIn);
+        detailsCard.classList.add("visible");
         btnLogout.disabled = false;
-        setMessage("User verified. Click Logout to set isLoggedIn to false.");
+        showNotice("User verified. Click Logout User to end active session.", "success");
       } catch (err) {
-        setMessage("Error verifying user: " + err.message, true);
+        showNotice(`Unable to verify user: ${err.message}`, "error");
       } finally {
         btnVerify.disabled = false;
       }
     });
 
     btnLogout.addEventListener("click", async () => {
-      if (!verifiedUserId) return;
+      if (!activeUserId) return;
 
       btnLogout.disabled = true;
-      setMessage("Logging out user...");
+      showNotice("Updating session status...", "info");
 
       try {
-        await updateDoc(doc(db, "users", verifiedUserId), { isLoggedIn: false });
-        setStatusBadge(false);
-        setMessage(`Logout successful for ${verifiedUserId} (isLoggedIn = false).`);
+        await updateDoc(doc(db, "users", activeUserId), { isLoggedIn: false });
+        updateStatusBadge(false);
+        showNotice(`User session has been logged out for ${activeUserId}.`, "success");
       } catch (err) {
         btnLogout.disabled = false;
-        setMessage("Logout failed: " + err.message, true);
+        showNotice(`Unable to complete logout: ${err.message}`, "error");
       }
     });
   </script>
