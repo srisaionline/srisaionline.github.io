@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Logout Control - Sri Sai Online</title>
+  <title>User Logout - Sri Sai Online</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body {
@@ -17,7 +17,7 @@
     }
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: #ffffff;
       border-radius: 12px;
       padding: 24px;
@@ -33,6 +33,9 @@
       font-size: 13px;
       color: #646c7e;
     }
+    .field {
+      margin-bottom: 14px;
+    }
     label {
       display: block;
       font-size: 13px;
@@ -40,68 +43,74 @@
       color: #2d3443;
       margin-bottom: 6px;
     }
-    select {
+    input {
       width: 100%;
       padding: 11px 12px;
-      font-size: 15px;
+      font-size: 14px;
       border: 1px solid #cfd5e2;
       border-radius: 8px;
       background: #fff;
       color: #1f2430;
-      margin-bottom: 14px;
     }
-    .status-box {
+    input:focus {
+      outline: none;
+      border-color: #482b76;
+    }
+    .btn-verify {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      background: #482b76;
+      color: #fff;
+      cursor: pointer;
+    }
+    .user-box {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 8px;
       background: #f8f9fc;
       border: 1px solid #e4e8f0;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      font-size: 14px;
-      color: #2d3443;
+    }
+    .user-box.active {
+      display: block;
+    }
+    .detail-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #2d3443;
+    }
+    .detail-row:last-of-type {
+      margin-bottom: 14px;
     }
     .badge {
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
     }
     .badge-true { background: #dcfce7; color: #166534; }
     .badge-false { background: #fee2e2; color: #991b1b; }
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
-    button {
-      flex: 1;
+    .btn-logout {
+      width: 100%;
       padding: 12px 14px;
       font-size: 14px;
       font-weight: 700;
       border: none;
       border-radius: 8px;
+      background: #e53935;
+      color: #fff;
       cursor: pointer;
-      transition: opacity 0.15s ease;
     }
     button:disabled {
       opacity: 0.5;
       cursor: not-allowed;
-    }
-    .btn-logout {
-      background: #e53935;
-      color: #fff;
-    }
-    .btn-toggle {
-      background: #482b76;
-      color: #fff;
-    }
-    .btn-refresh {
-      margin-top: 10px;
-      width: 100%;
-      background: #eef1f7;
-      color: #2d3443;
-      font-weight: 600;
     }
     .msg {
       margin-top: 14px;
@@ -116,23 +125,38 @@
 <body>
   <div class="card">
     <h1>PAN User Logout</h1>
-    <p class="subtitle">Select a user from Firestore <code>users</code> to update <code>isLoggedIn</code>.</p>
+    <p class="subtitle">Enter User ID to verify details and logout.</p>
 
-    <label for="userSelect">Select User</label>
-    <select id="userSelect">
-      <option value="">Loading users...</option>
-    </select>
+    <form id="verifyForm">
+      <div class="field">
+        <label for="userIdInput">User ID</label>
+        <input type="text" id="userIdInput" placeholder="Enter User ID" required autocomplete="off" />
+      </div>
 
-    <div class="status-box">
-      <span>Current <code>isLoggedIn</code>:</span>
-      <span id="statusBadge" class="badge badge-false">false</span>
+      <div class="field">
+        <label for="verifyDetailInput">Verify Name or Password (Optional)</label>
+        <input type="text" id="verifyDetailInput" placeholder="Enter name or password to verify" autocomplete="off" />
+      </div>
+
+      <button type="submit" id="btnVerify" class="btn-verify">Verify User</button>
+    </form>
+
+    <div id="userBox" class="user-box">
+      <div class="detail-row">
+        <span>User ID:</span>
+        <strong id="outUserId">-</strong>
+      </div>
+      <div class="detail-row">
+        <span>Name:</span>
+        <strong id="outName">-</strong>
+      </div>
+      <div class="detail-row">
+        <span>Login Status:</span>
+        <span id="outStatus" class="badge badge-false">false</span>
+      </div>
+
+      <button type="button" id="btnLogout" class="btn-logout">Logout</button>
     </div>
-
-    <div class="btn-row">
-      <button id="btnLogout" class="btn-logout" disabled>Logout (false)</button>
-      <button id="btnToggle" class="btn-toggle" disabled>Toggle True / False</button>
-    </div>
-    <button id="btnRefresh" class="btn-refresh" type="button">Refresh Users</button>
 
     <div id="msgBox" class="msg"></div>
   </div>
@@ -141,9 +165,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
     import {
       getFirestore,
-      collection,
-      getDocs,
       doc,
+      getDoc,
       updateDoc
     } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
@@ -152,125 +175,111 @@
       projectId: "sri-sai-online",
       storageBucket: "sri-sai-online.firebasestorage.app",
       messagingSenderId: "806153323392"
-      // Optional: add appId from Firebase Console > Project settings > Your apps (Web)
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const userSelect = document.getElementById("userSelect");
-    const statusBadge = document.getElementById("statusBadge");
+    const verifyForm = document.getElementById("verifyForm");
+    const userIdInput = document.getElementById("userIdInput");
+    const verifyDetailInput = document.getElementById("verifyDetailInput");
+    const btnVerify = document.getElementById("btnVerify");
+    const userBox = document.getElementById("userBox");
+    const outUserId = document.getElementById("outUserId");
+    const outName = document.getElementById("outName");
+    const outStatus = document.getElementById("outStatus");
     const btnLogout = document.getElementById("btnLogout");
-    const btnToggle = document.getElementById("btnToggle");
-    const btnRefresh = document.getElementById("btnRefresh");
     const msgBox = document.getElementById("msgBox");
 
-    let usersMap = new Map();
+    let verifiedUserId = null;
 
     function setMessage(text, isError = false) {
       msgBox.textContent = text;
       msgBox.className = "msg " + (isError ? "err" : "ok");
     }
 
-    function renderSelectedStatus() {
-      const id = userSelect.value;
-      const hasUser = Boolean(id && usersMap.has(id));
-      btnLogout.disabled = !hasUser;
-      btnToggle.disabled = !hasUser;
+    function setStatusBadge(isLoggedIn) {
+      const active = Boolean(isLoggedIn);
+      outStatus.textContent = active ? "Logged In (true)" : "Logged Out (false)";
+      outStatus.className = "badge " + (active ? "badge-true" : "badge-false");
+    }
 
-      if (!hasUser) {
-        statusBadge.textContent = "N/A";
-        statusBadge.className = "badge badge-false";
+    function resetVerifiedView() {
+      verifiedUserId = null;
+      userBox.classList.remove("active");
+      outUserId.textContent = "-";
+      outName.textContent = "-";
+      setStatusBadge(false);
+    }
+
+    userIdInput.addEventListener("input", () => {
+      resetVerifiedView();
+      msgBox.textContent = "";
+    });
+
+    verifyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const userId = userIdInput.value.trim();
+      const verifyValue = verifyDetailInput.value.trim();
+
+      if (!userId) {
+        setMessage("Please enter a User ID.", true);
         return;
       }
 
-      const currentVal = Boolean(usersMap.get(id).isLoggedIn);
-      statusBadge.textContent = String(currentVal);
-      statusBadge.className = "badge " + (currentVal ? "badge-true" : "badge-false");
-    }
-
-    async function loadUsers(preserveSelection = "") {
-      userSelect.disabled = true;
-      btnLogout.disabled = true;
-      btnToggle.disabled = true;
-      userSelect.innerHTML = '<option value="">Loading users...</option>';
+      resetVerifiedView();
+      btnVerify.disabled = true;
+      setMessage("Checking user details...");
 
       try {
-        const snap = await getDocs(collection(db, "users"));
-        usersMap.clear();
-        const items = [];
-
-        snap.forEach((docSnap) => {
-          const data = docSnap.data() || {};
-          const username = docSnap.id;
-          const name = typeof data.name === "string" ? data.name.trim() : "";
-          const isLoggedIn = Boolean(data.isLoggedIn);
-
-          usersMap.set(username, { username, name, isLoggedIn });
-          items.push({
-            id: username,
-            label: name ? `${name} (${username})` : username
-          });
-        });
-
-        items.sort((a, b) => a.label.localeCompare(b.label));
-
-        userSelect.innerHTML = '<option value="">-- Choose a user --</option>';
-        for (const item of items) {
-          const opt = document.createElement("option");
-          opt.value = item.id;
-          opt.textContent = item.label;
-          userSelect.appendChild(opt);
+        const snap = await getDoc(doc(db, "users", userId));
+        if (!snap.exists()) {
+          setMessage("User ID not found.", true);
+          return;
         }
 
-        if (preserveSelection && usersMap.has(preserveSelection)) {
-          userSelect.value = preserveSelection;
+        const data = snap.data() || {};
+        const name = typeof data.name === "string" && data.name.trim() ? data.name.trim() : "N/A";
+        const password = typeof data.password === "string" ? data.password : "";
+
+        if (verifyValue) {
+          const matchesName = name !== "N/A" && name.toLowerCase() === verifyValue.toLowerCase();
+          const matchesPassword = password !== "" && password === verifyValue;
+          if (!matchesName && !matchesPassword) {
+            setMessage("Verification failed: Name or password did not match.", true);
+            return;
+          }
         }
-        renderSelectedStatus();
+
+        verifiedUserId = userId;
+        outUserId.textContent = userId;
+        outName.textContent = name;
+        setStatusBadge(data.isLoggedIn);
+        userBox.classList.add("active");
+        btnLogout.disabled = false;
+        setMessage("User verified. Click Logout to set isLoggedIn to false.");
       } catch (err) {
-        userSelect.innerHTML = '<option value="">Failed to load users</option>';
-        setMessage("Error loading users: " + err.message, true);
+        setMessage("Error verifying user: " + err.message, true);
       } finally {
-        userSelect.disabled = false;
+        btnVerify.disabled = false;
       }
-    }
+    });
 
-    async function setLoggedInState(targetValue) {
-      const id = userSelect.value;
-      if (!id || !usersMap.has(id)) return;
+    btnLogout.addEventListener("click", async () => {
+      if (!verifiedUserId) return;
 
       btnLogout.disabled = true;
-      btnToggle.disabled = true;
-      setMessage("Updating...");
+      setMessage("Logging out user...");
 
       try {
-        await updateDoc(doc(db, "users", id), { isLoggedIn: targetValue });
-        usersMap.get(id).isLoggedIn = targetValue;
-        renderSelectedStatus();
-        setMessage(`Updated ${id}: isLoggedIn = ${targetValue}`);
+        await updateDoc(doc(db, "users", verifiedUserId), { isLoggedIn: false });
+        setStatusBadge(false);
+        setMessage(`Logout successful for ${verifiedUserId} (isLoggedIn = false).`);
       } catch (err) {
-        renderSelectedStatus();
-        setMessage("Update failed: " + err.message, true);
+        btnLogout.disabled = false;
+        setMessage("Logout failed: " + err.message, true);
       }
-    }
-
-    userSelect.addEventListener("change", () => {
-      msgBox.textContent = "";
-      renderSelectedStatus();
     });
-
-    btnLogout.addEventListener("click", () => setLoggedInState(false));
-
-    btnToggle.addEventListener("click", () => {
-      const id = userSelect.value;
-      if (!id || !usersMap.has(id)) return;
-      const nextVal = !Boolean(usersMap.get(id).isLoggedIn);
-      setLoggedInState(nextVal);
-    });
-
-    btnRefresh.addEventListener("click", () => loadUsers(userSelect.value));
-
-    loadUsers();
   </script>
 </body>
 </html>
